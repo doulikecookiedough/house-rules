@@ -5,6 +5,9 @@ description: Shape what to build and why before any issue exists (the goal, scop
 
 # Plan work
 
+**Starts from:** the human's description of new work.
+**Hands to:** [`write-issue`](../write-issue/SKILL.md), once the human approves the plan.
+
 This skill produces a plan, not code and not issues. The plan stays a proposal until the human approves it, and then `write-issue` records it.
 
 ## 1. Understand
