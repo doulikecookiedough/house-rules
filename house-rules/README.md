@@ -21,6 +21,7 @@ Everything else is read when a task needs it.
 | I need to… | Read |
 |---|---|
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
+| Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
 | Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
