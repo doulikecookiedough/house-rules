@@ -46,4 +46,4 @@ house-rules/
 └── project/           this repository's own additions, which take precedence
 ```
 
-When a file is added to the kit, the same commit adds its row to the table above.
+When a file is added to the kit, the next commit adds its row to the table above.
