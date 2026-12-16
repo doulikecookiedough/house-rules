@@ -52,3 +52,5 @@ house-rules/
 ```
 
 When a file is added to the kit, the next commit adds its row to the table above.
+
+Skills refer to each other by name. Inside `skills/`, each skill's Starts from and Hands to lines link to the skills next to it in the chain, and the commit that adds a skill links it from those neighbours. Everywhere else, a skill is named but not linked, and this file is the index.
