@@ -21,6 +21,9 @@ Everything else is read when a task needs it.
 | I need to… | Read |
 |---|---|
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
+| Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
+| Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
+| Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](project/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
