@@ -12,6 +12,7 @@ These rules apply to everyone who commits to the repository, human or agent.
 ## Size
 
 - **One concern per commit.** Tests go in the same commit as the code they test.
+- **One area per commit.** A commit that touches several areas usually holds several concerns. When one change needs follow-on edits elsewhere, such as links to a new file, the change lands first and each follow-on gets its own commit. The one exception is registering a new area: it goes in the commit that first uses it.
 - **Five files is the limit.** Aim for two to four. A change, its test, a fixture and a migration already make four. A commit that needs six or more usually holds two concerns.
 - **More than five files needs a reason,** given to the human before committing when paired, and in the pull request when delegated. Good reasons include a rename that touches many files, a move, or generated files that must change together.
 
