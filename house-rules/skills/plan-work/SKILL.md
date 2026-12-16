@@ -14,6 +14,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 
 - **Restate the goal** in one sentence, and why it matters: the problem, and who it is for.
 - **Read what exists:** the relevant code, the project's planning documents and related issues, so the plan neither duplicates nor contradicts them.
+- **When the plan starts from an existing issue,** read it with its comments and triage note, and keep what its author observed, such as the steps to reproduce a bug.
 - **If the request is unclear,** ask before shaping anything, in the shape set out in [How to ask](../../collaboration.md#how-to-ask).
 
 ## 2. Shape
