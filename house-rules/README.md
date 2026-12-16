@@ -16,6 +16,38 @@ This kit sets out how work is done in this repository, by people and agents alik
 
 Everything else is read when a task needs it.
 
+## How work flows
+
+Each skill starts from what the one before it produced.
+
+```mermaid
+flowchart TD
+    idea(["New work, described by the human"]) --> plan["plan-work"]
+    existing(["An existing issue"]) --> triage["triage-issues"]
+    triage -- "needs shaping" --> plan
+    plan -- "plan approved" --> write["write-issue"]
+    write -- "human says start" --> implement["implement-issue"]
+    triage -- "ready, human says start" --> implement
+    implement --> review["review-code"]
+    review --> pr["open-pr"]
+    pr --> merge(["The human reviews and merges"])
+```
+
+Small work takes the same path, quickly: a one-slice plan and its issue are approved together.
+
+### Example: new work
+
+1. **"Customers should be able to download an invoice as a PDF."** `plan-work` reads the invoice code and proposes a plan with two slices, both yellow.
+2. **"Approved."** `write-issue` shows a parent issue and two slice issues. One yes creates them as #30, #31 and #32.
+3. **"Start on #31."** `implement-issue` proposes a commit plan. The issue is yellow, so the human approves the plan before building starts.
+4. `review-code` reviews the branch, `open-pr` opens the pull request, and the human reviews and merges it.
+
+### Example: an existing issue
+
+1. **"Triage the open issues."** `triage-issues` shows a table of twelve issues, each with a zone, a verdict and any gaps. One yes labels them and leaves a triage note on each.
+2. **"Let's do #18."** Its verdict was "needs work", because it has no "Done when". `plan-work` starts from #18 and fills the gap with the human, and `write-issue` updates #18 in place once the human approves the new text.
+3. From there, the work continues as in the first example, from step 3.
+
 ## I need to…
 
 | I need to… | Read |
