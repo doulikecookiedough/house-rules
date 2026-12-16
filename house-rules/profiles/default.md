@@ -34,7 +34,6 @@ The most specific setting wins:
 
   Diagrams are written in Mermaid, so they render on GitHub and diff as text.
 - **GitHub bodies aren't hard-wrapped.** Each paragraph or bullet is a single line.
-- **Commit messages are one line.**
 
 ## Teaching
 
