@@ -11,4 +11,5 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `router` | `README.md` in the kit, which routes agents to the right file |
 | `rules` | `rules/` |
 | `skills` | `skills/` |
+| `standards` | `standards/` |
 | `templates` | `templates/` |
