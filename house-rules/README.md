@@ -12,7 +12,7 @@ This kit sets out how work is done in this repository, by people and agents alik
 
    Where they differ, the most specific wins.
 3. Read `collaboration.md`.
-4. Gather bearings: read the last handback, check what has changed since, and propose the next step.
+4. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
 Everything else is read when a task needs it.
 
@@ -27,7 +27,7 @@ Everything else is read when a task needs it.
 | Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
 | Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
-| End a session | [Agents are stateless](collaboration.md#agents-are-stateless), then leave a handback |
+| End a session | Leave a [handback](templates/handback.md) |
 
 If a task isn't listed, stop and ask, following [Handing decisions back](collaboration.md#handing-decisions-back).
 
@@ -39,6 +39,8 @@ house-rules/
 ├── collaboration.md   how the human, agents and the codebase work together
 ├── profiles/          how the human likes to work
 ├── rules/             rules for everyone who works in the repository
+├── skills/            step-by-step procedures, one folder per task
+├── templates/         the shape of what agents write
 └── project/           this repository's own additions, which take precedence
 ```
 
