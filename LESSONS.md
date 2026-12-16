@@ -1,0 +1,75 @@
+# Lessons
+
+Each rule in house-rules exists because something went wrong without it. This log records what happened, why it mattered and what changed, newest first. Entries describe the system, not who slipped. A lesson whose fix isn't built yet is marked **Pending**.
+
+*Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
+
+## 2026-12-16 · A rule contradicted the router
+
+- **What happened:** Adding the one-area rule exposed a line in the kit's README that required a new file and its router row to land in the same commit, which is exactly the bundling the new rule forbids.
+- **Why it mattered:** When two files disagree, an agent follows whichever one it read last, and its behaviour stops being predictable.
+- **What changed:** The router row now lands in the commit after the file. A file without a row is only undiscovered, while a row without a file is a broken link, so the file goes first. See the [README](house-rules/README.md).
+
+## 2026-12-16 · Related changes were bundled into one commit
+
+- **What happened:** A new standard, a profile link to it and a router row for it went into one four-file commit because they were related. The human asked for it to be split.
+- **Why it mattered:** Each change touched a different area and might need reverting on its own. "Related" had stretched the meaning of "one concern".
+- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules/commits.md#size).
+
+## Before house-rules
+
+These lessons come from months of pairing with an agent on a production web application, before any of this was written down.
+
+### The process lived in the agent's private notes
+
+- **What happened:** Dozens of working rules, covering commit format, approvals and review thresholds, existed only in one agent's private memory on one machine.
+- **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
+- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless).
+
+### Written rules competed with tool defaults
+
+- **What happened:** A preference against AI attribution lines in commits existed only as an instruction, competing with the tool's built-in default.
+- **Why it mattered:** A rule that depends on being remembered fails the first time it isn't.
+- **What changed:** **Pending.** A commit-message hook will enforce it.
+
+### Patches led to review spirals
+
+- **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
+- **Why it mattered:** Each round cost a full review, and the cause stayed in place.
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/collaboration.md#stop-and-rethink-the-approach-may-be-wrong).
+
+### The builder couldn't fully check its own work
+
+- **What happened:** An independent review found that a user could sign a document different from the one they had reviewed, a concurrency gap the builder had missed.
+- **Why it mattered:** The builder's blind spots are, by definition, invisible to the builder.
+- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+
+### Checks tested the easy case
+
+- **What happened:** A pre-deploy check rendered a typical document and passed, while the longest possible content overflowed its page.
+- **Why it mattered:** A check that only covers the easy case passes exactly when it is least needed.
+- **What changed:** **Pending.** A testing standard will require checks to cover the worst case.
+
+### Some decisions weren't the agent's to make
+
+- **What happened:** Legal and domain questions surfaced in the middle of a build.
+- **Why it mattered:** An agent working alone would have had to guess, and a confident guess on a legal document is the worst kind of bug.
+- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/collaboration.md#handing-decisions-back).
+
+### Parallel agents collided
+
+- **What happened:** Agents in parallel working copies switched branches under each other and shared one test database.
+- **Why it mattered:** Tests failed for reasons unrelated to the change, and a push could leave from the wrong branch.
+- **What changed:** Each issue gets one branch and one agent, each with its own working copy and test database. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+
+### Long sessions lost context
+
+- **What happened:** Decisions made in conversation vanished when a session ran out of room and the older conversation was summarized.
+- **Why it mattered:** The next session could undo a decision nobody had written down.
+- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless) and the [handback template](house-rules/templates/handback.md).
+
+### The human became the bottleneck
+
+- **What happened:** Approving every commit kept quality high, but the largest pull requests grew to dozens of commits.
+- **Why it mattered:** A pull request too big to review carefully gets reviewed carelessly.
+- **What changed:** Delegated work has two checkpoints, and pull requests stay small. See [Ways of working](house-rules/collaboration.md#ways-of-working).
