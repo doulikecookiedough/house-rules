@@ -24,6 +24,7 @@ Everything else is read when a task needs it.
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
 | Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
 | Ask the human a question | [How to ask](collaboration.md#how-to-ask) |
+| Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards/diagrams.md) |
 | Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
 | Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
@@ -40,6 +41,7 @@ house-rules/
 ├── profiles/          how the human likes to work
 ├── rules/             rules for everyone who works in the repository
 ├── skills/            step-by-step procedures, one folder per task
+├── standards/         the quality bar for what gets written
 ├── templates/         the shape of what agents write
 └── project/           this repository's own additions, which take precedence
 ```
