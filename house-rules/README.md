@@ -20,6 +20,7 @@ Everything else is read when a task needs it.
 
 | I need to… | Read |
 |---|---|
+| Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](project/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
