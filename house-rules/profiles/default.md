@@ -27,12 +27,7 @@ The most specific setting wins:
 
 - **The point first.** Conversation is concise.
 - **Pull requests are written for a reviewer arriving cold.** A short summary comes first, then the context needed to review the change without the conversation that produced it. *Known as: the [inverted pyramid](https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)).*
-- **Diagrams wherever they help,** in issues, pull requests and reviews alike:
-  - a diagram for a flow, a state change or a structure;
-  - a table for a comparison;
-  - prose for reasoning.
-
-  Diagrams are written in Mermaid, so they render on GitHub and diff as text.
+- **Diagrams wherever they help,** in conversation as well as in issues, pull requests and reviews, not only where the [diagram standards](../standards/diagrams.md) require one.
 - **GitHub bodies aren't hard-wrapped.** Each paragraph or bullet is a single line.
 
 ## Teaching
