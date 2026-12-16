@@ -8,4 +8,5 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `layout` | Moving or renaming files and folders across the kit |
 | `profiles` | `profiles/` |
 | `project` | `project/` |
+| `router` | `README.md` in the kit, which routes agents to the right file |
 | `rules` | `rules/` |

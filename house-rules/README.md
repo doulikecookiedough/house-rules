@@ -1,0 +1,45 @@
+# House rules
+
+This kit sets out how work is done in this repository, by people and agents alike. Agents start here.
+
+## At the start of every session
+
+1. Read this file.
+2. Read the profiles, most general first:
+   1. `profiles/default.md`;
+   2. `~/.house-rules/profile.md`, if it exists;
+   3. anything in `project/`.
+
+   Where they differ, the most specific wins.
+3. Read `collaboration.md`.
+4. Gather bearings: read the last handback, check what has changed since, and propose the next step.
+
+Everything else is read when a task needs it.
+
+## I need to…
+
+| I need to… | Read |
+|---|---|
+| Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
+| Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
+| Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
+| Ask the human a question | [How to ask](collaboration.md#how-to-ask) |
+| Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
+| Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
+| Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
+| End a session | [Agents are stateless](collaboration.md#agents-are-stateless), then leave a handback |
+
+If a task isn't listed, stop and ask, following [Handing decisions back](collaboration.md#handing-decisions-back).
+
+## What's here
+
+```
+house-rules/
+├── README.md          where to start, and where to look
+├── collaboration.md   how the human, agents and the codebase work together
+├── profiles/          how the human likes to work
+├── rules/             rules for everyone who works in the repository
+└── project/           this repository's own additions, which take precedence
+```
+
+When a file is added to the kit, the same commit adds its row to the table above.
