@@ -5,7 +5,7 @@ description: Shape what to build and why before any issue exists (the goal, scop
 
 # Plan work
 
-**Starts from:** the human's description of new work.
+**Starts from:** the human's description of new work, or an existing issue picked to be built, often after [`triage-issues`](../triage-issues/SKILL.md).
 **Hands to:** [`write-issue`](../write-issue/SKILL.md), once the human approves the plan.
 
 This skill produces a plan, not code and not issues. The plan stays a proposal until the human approves it, and then `write-issue` records it.
