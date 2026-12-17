@@ -12,25 +12,38 @@ A handback records where a session left off, so the next session can start from 
 ```markdown
 ## Handback · YYYY-MM-DD
 
-**Where things stand:** the branch, whether it is clean, and open pull requests with their CI status.
-**Done:** what this session finished, with commit hashes.
-**Decided:** each decision made, with where it is recorded.
-**Open questions:** what is waiting on the human.
-**Next step:** the single proposed next action.
-**Watch for:** anything else the next session must know.
+**Next step:** the single proposed next action
+**Open questions:** what is waiting on the human
+
+**Where things stand:** the branch, whether it is clean, and open pull requests with their CI status
+**Done:**
+- what this session finished, with its commit hash
+
+**Decided:**
+- each decision made, with where it is recorded
+
+**Watch for:** anything else the next session must know
 ```
 
-A line with nothing to report reads "None".
+- **The text follows [Writing](../standards/writing.md).** The next step and the open questions come first, because they are what the next session acts on.
+- **Every line is a fact,** so a handback has no headings and fits on one screen.
+- **Nothing to report reads "none".**
 
 ## Example
 
 ```markdown
 ## Handback · 2026-12-16
 
-**Where things stand:** branch `feature-12-invoice-totals`, clean; pull request #14 open, CI passing.
-**Done:** validated invoice totals (a1b2c3d); added the logo preview to the settings page (d4e5f6a).
-**Decided:** totals round half up, recorded in #12.
-**Open questions:** whether credit notes count toward the total.
-**Next step:** add the credit-note case once that question is answered.
-**Watch for:** the staging deploy needs the new environment variable.
+**Next step:** add the credit-note case once the open question is answered
+**Open questions:** whether credit notes count toward the total
+
+**Where things stand:** branch `feature-12-invoice-totals` is clean, and pull request #14 is open with CI passing
+**Done:**
+- validated invoice totals (a1b2c3d)
+- added the logo preview to the settings page (d4e5f6a)
+
+**Decided:**
+- totals round half up, recorded in #12
+
+**Watch for:** the staging deploy needs the new environment variable
 ```
