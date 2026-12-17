@@ -1,0 +1,55 @@
+---
+name: review-code
+description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings with Conventional Comments labels and P1, P2 and P3 priorities. Use when a build is ready for review, or when the human asks for a review.
+---
+
+# Review code
+
+**Starts from:** a branch from [`implement-issue`](../implement-issue/SKILL.md) that meets the Definition of Done apart from the review, or an open pull request the human names.
+**Hands to:** `open-pr` once nothing blocking is left, or back to [`implement-issue`](../implement-issue/SKILL.md) to answer the findings.
+
+This skill reads and reports. It never changes the code: the builder fixes what the review finds.
+
+## 1. Start fresh
+
+- **The reviewer is a different agent from the builder:** a new session, or a sub-agent given only the issue number and the branch, following [More than one agent](../../collaboration.md#more-than-one-agent).
+- **It reads** the issue, the diff against the base, the code around the diff, and the house rules.
+- **It doesn't read** the builder's conversation or reasoning. That is what keeps its view independent.
+- **Paired work is reviewed too.** The human saw the builder's reasoning at every step, so the reviewer is the only view that hasn't.
+
+## 2. Review
+
+Check, in this order, at the depth the zone calls for:
+
+1. **The issue.** Each "Done when" has evidence: a test, or a note that it was seen working. Nothing goes beyond the scope.
+2. **The source.** A patch where the cause could be fixed is a P1.
+3. **Correctness.** Logic, edges and failure paths. For red work, also races and steps that fail halfway.
+4. **Tests,** against [Testing](../../standards/testing.md), including how much testing the zone calls for.
+5. **Security and data.** Permissions, input handling, secrets and migrations.
+6. **Commits,** against [Commits](../../rules/commits.md).
+7. **Records.** Comments explain why, documentation is updated, and nothing carries meta-commentary.
+8. **Simplicity.** Dead code, duplication, and abstractions the change doesn't need.
+
+After finding a P1, finish the review anyway. A half-finished review hides the rest.
+
+## 3. Report
+
+- **Write the report in the shape of the [review template](../../templates/review.md),** P1 first.
+- **Teach in full.** Every finding says why it matters and the principle behind it, following [Teaching](../../collaboration.md#teaching).
+- **A P1 goes to the human first.** The human chooses whether the builder fixes it and continues, or the approach is rethought. Nothing is fixed until then.
+- **For an open pull request,** show the comments and wait for the human's yes before posting them.
+
+## 4. Re-review
+
+- **Review the fixes only,** in a new round.
+- **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking. Stop and hand the decision to the human, following [Stop and rethink](../../collaboration.md#stop-and-rethink-the-approach-may-be-wrong).
+- **Once nothing blocking is left,** hand over to `open-pr`: no P1 or P2 open, every P3 fixed or declined with a reason, and every question answered.
+
+## On GitHub
+
+| Step | Command |
+|---|---|
+| The diff against the base | `git diff origin/<base>...<branch>` |
+| The commits on the branch | `git log --oneline origin/<base>..<branch>` |
+| An open pull request's diff | `gh pr diff <number>` |
+| Post a review on a pull request | `gh pr review <number> --comment --body-file <file>` |

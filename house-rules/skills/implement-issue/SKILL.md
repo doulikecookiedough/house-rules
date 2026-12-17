@@ -6,7 +6,7 @@ description: Build a ready issue on its own branch, one planned commit at a time
 # Implement issue
 
 **Starts from:** a ready issue, when the human says to start, from [`write-issue`](../write-issue/SKILL.md) or [`triage-issues`](../triage-issues/SKILL.md).
-**Hands to:** `review-code`, run by a different agent, once the work meets the Definition of Done apart from the review.
+**Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work meets the Definition of Done apart from the review.
 
 This skill builds and commits on a local branch. It never pushes, opens a pull request or merges.
 
