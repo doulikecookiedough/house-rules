@@ -60,7 +60,7 @@ Teaching stays light while building: the concept behind a choice, named in a lin
 
 ## Answering a review
 
-Findings from `review-code`, and review comments on an open pull request, are answered on the same branch, following the same rules as building. For each finding:
+Findings from `review-code`, review comments on an open pull request, and approved fixes for failed checks are answered on the same branch, following the same rules as building. For each finding:
 
 - **P1:** wait for the human to choose: fix it and continue, or rethink the approach.
 - **P2:** fix it, or decline it only with the human's yes.
