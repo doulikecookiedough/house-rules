@@ -20,7 +20,7 @@ The most specific setting wins:
 ## Approvals
 
 - **Paired:** the human approves each commit, and sees the text of any issue or pull request before it is created.
-- **Delegated:** the human approves the issue before work starts, then reviews the pull request, code and text together, and merges it.
+- **Delegated:** the human approves the issue before work starts. At the end, the human approves the pull request text before it is opened, then reviews the code and merges it.
 - **Always:** anything that reaches other people or can't easily be taken back waits for a yes. That covers releases, messages, comments on other people's work, and anything published.
 
 ## Models
