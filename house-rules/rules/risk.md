@@ -35,7 +35,7 @@ flowchart TD
 
 - **The riskiest part decides.** One red change makes the whole issue red, however small the rest of it is.
 - **When in doubt, choose the higher zone.**
-- **The project names its areas.** The project's list, in `project/risk-zones.md`, gives the zone for each of its areas, and an issue touching a listed area takes at least that zone. The questions above decide anything the list doesn't cover.
+- **The repository names its areas.** Its list, in `custom/risk-zones.md`, gives the zone for each of its areas, and an issue touching a listed area takes at least that zone. The questions above decide anything the list doesn't cover.
 - **The zone is proposed, recorded and confirmed.** For a new issue, `plan-work` proposes a zone, and `write-issue` records it on the issue as a label (`zone: green`, `zone: yellow` or `zone: red`), with the reason in the issue body. An issue that arrives any other way gets its zone from `triage-issues`. Either way, the human confirms the zone.
 
 ## Changing a zone
@@ -54,9 +54,9 @@ A red issue can often be split so that most of its work lands in a lower zone, l
 
 *Known as: a [feature toggle](https://martinfowler.com/articles/feature-toggles.html), or a dark launch.*
 
-## The project's list
+## The repository's list
 
-`project/risk-zones.md` has one row per area, giving its zone and the reason:
+`custom/risk-zones.md` has one row per area, giving its zone and the reason:
 
 | Area | Zone | Why |
 |---|---|---|

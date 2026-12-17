@@ -5,10 +5,10 @@ These are the commit areas for the house-rules repository. A repository that cop
 | Area | Use for |
 |---|---|
 | `collaboration` | `collaboration.md` |
+| `custom` | `custom/` |
 | `layout` | Moving or renaming files and folders across the kit |
 | `lessons` | `LESSONS.md` at the repository root |
 | `profiles` | `profiles/` |
-| `project` | `project/` |
 | `router` | `README.md` in the kit, which routes agents to the right file |
 | `rules` | `rules/` |
 | `skills` | `skills/` |

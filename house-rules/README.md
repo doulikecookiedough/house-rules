@@ -8,7 +8,7 @@ This kit sets out how work is done in this repository, by people and agents alik
 2. Read the profiles, most general first:
    1. `profiles/default.md`;
    2. `~/.house-rules/profile.md`, if it exists;
-   3. anything in `project/`.
+   3. anything in `custom/`.
 
    Where they differ, the most specific wins.
 3. Read `collaboration.md`.
@@ -62,13 +62,13 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Write code: what matters, in order | [Code](standards/code.md) |
 | Reuse a pattern, refactor, or name something | [Reuse or refactor](standards/code.md#reuse-or-refactor) and [Names](standards/code.md#names) |
 | Keep code safe | [Security](standards/security.md) |
-| Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](project/checks.md) |
+| Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
 | Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
-| Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
-| Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](project/risk-zones.md) |
+| Commit | [Commits](rules/commits.md) and [this repository's commit areas](custom/commit-areas.md) |
+| Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](custom/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
 | Choose a model and effort | [Models](profiles/default.md#models) |
 | Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
@@ -92,7 +92,7 @@ house-rules/
 ├── skills/            step-by-step procedures, one folder per task
 ├── standards/         the quality bar for what gets written
 ├── templates/         the shape of what agents write
-└── project/           this repository's own additions, which take precedence
+└── custom/            this repository's own additions, which take precedence
 ```
 
 When a file is added to the kit, the next commit adds its row to the table above.

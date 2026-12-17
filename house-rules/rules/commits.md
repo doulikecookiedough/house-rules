@@ -23,7 +23,7 @@ area: description (#issue)
 ```
 
 - **One line,** with no body and no trailers.
-- **The area** comes from the project's list, in `project/commit-areas.md`.
+- **The area** comes from the repository's list, in `custom/commit-areas.md`.
 - **The description** starts with a lowercase verb saying what the commit does: add, fix, remove, rename, move, and so on.
 - **The issue number** ends the line when the work belongs to an issue.
 
@@ -35,7 +35,7 @@ layout: move the kit into a house-rules folder
 
 ## Areas
 
-The area names the part of the codebase a commit changes, usually a layer or a folder. Each project keeps its areas in a fixed list, and a commit uses an area from that list, spelled exactly as it appears there.
+The area names the part of the codebase a commit changes, usually a layer or a folder. Each repository keeps its areas in a fixed list, and a commit uses an area from that list, spelled exactly as it appears there.
 
 When no area fits, work through these steps in order:
 

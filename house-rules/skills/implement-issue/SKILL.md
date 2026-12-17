@@ -45,7 +45,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 For each commit:
 
 1. **Write the code and its test,** following [Code](../../standards/code.md), [Security](../../standards/security.md) and [Testing](../../standards/testing.md). For a bug, the test that reproduces it comes first.
-2. **Run the fast checks** listed in [this repository's checks](../../project/checks.md).
+2. **Run the fast checks** listed in [this repository's checks](../../custom/checks.md).
 3. **Commit,** following [Commits](../../rules/commits.md). When paired, show the diff and wait for a yes first.
 
 Throughout, watch for the signals to [stop and rethink](../../collaboration.md#stop-and-rethink-the-approach-may-be-wrong), the patch smell first, and to [stop and ask](../../collaboration.md#stop-and-ask-the-decision-isnt-the-agents). Red work found inside a lower-zone issue raises the zone and stops the work, following [Changing a zone](../../rules/risk.md#changing-a-zone).

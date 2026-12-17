@@ -21,7 +21,7 @@ This skill sorts and labels issues. It never rewrites one. An issue is reshaped 
 ## 2. Assess each issue
 
 - **Read it:** the body, its comments, linked pull requests, and enough of the code it touches to place it.
-- **Propose a zone and its reason,** following [Risk](../../rules/risk.md) and the project's list in [risk zones](../../project/risk-zones.md). When in doubt, choose the higher zone.
+- **Propose a zone and its reason,** following [Risk](../../rules/risk.md) and the repository's [risk zones](../../custom/risk-zones.md). When in doubt, choose the higher zone.
 - **Give it a verdict:**
   - **Ready:** once its zone is confirmed, it meets [Ready to build](../../templates/issue.md#ready-to-build) as it stands.
   - **Needs work:** list what is missing against Ready to build.

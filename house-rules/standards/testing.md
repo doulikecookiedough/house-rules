@@ -12,9 +12,9 @@ Checks are grouped by when they run, so it is always clear what must pass now.
 | **Full** | before a pull request, and in CI | every essential check, including slow ones: database, browser and integration tests, and security scans |
 | **Extended** | on demand, on a schedule, or before a release | optional checks that are slow, costly or depend on outside services, such as end-to-end tests against real providers, and performance tests |
 
-- **Every project defines all three tiers from day one,** even when they run the same command. When a tier grows, splitting it changes a command, not the tests.
+- **Every repository defines all three tiers from day one,** even when they run the same command. When a tier grows, splitting it changes a command, not the tests.
 - **Slow tests are tagged from the start,** with the test framework's tags or markers, so a split costs nothing when it comes.
-- **Each tier has a time budget,** set in `project/checks.md`. When a tier outgrows its budget, the agent proposes moving its slowest tests to the next tier.
+- **Each tier has a time budget,** set in `custom/checks.md`. When a tier outgrows its budget, the agent proposes moving its slowest tests to the next tier.
 - **A new test goes in the fastest tier it can run in.** Moving a test to a slower tier needs a reason, and never hides a flaky test. A flaky test is fixed or reported, because hiding it weakens a check.
 
 *Known as: the [test pyramid](https://martinfowler.com/bliki/TestPyramid.html), many fast tests and few slow ones, run in the stages of a [deployment pipeline](https://martinfowler.com/bliki/DeploymentPipeline.html).*

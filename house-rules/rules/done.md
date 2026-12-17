@@ -5,7 +5,7 @@ Work is done when it is ready to merge. This list is the bar every issue clears,
 ## Definition of Done
 
 - [ ] every "Done when" outcome in the issue is met, and ticked in the issue;
-- [ ] the full checks pass, following [Testing](../standards/testing.md) and the commands in `project/checks.md`;
+- [ ] the full checks pass, following [Testing](../standards/testing.md) and the commands in `custom/checks.md`;
 - [ ] a change that can be seen or run has been seen working, not only tested;
 - [ ] documentation that describes the changed behaviour is updated;
 - [ ] problems found outside the issue's scope are written up as issues, not fixed here;

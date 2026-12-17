@@ -10,7 +10,7 @@ The most specific setting wins:
 
 1. this file;
 2. the personal profile, which applies to every repository;
-3. the repository's `project/` folder, which applies to that repository only.
+3. the repository's `custom/` folder, which applies to that repository only.
 
 ## Pace
 
@@ -87,7 +87,7 @@ The tiers name sizes, not products, so this file never goes out of date. The per
 
 ## Concepts ledger
 
-The ledger lives at `~/.house-rules/ledger.md`, outside every repository, so it follows the human from project to project. It has one line per concept:
+The ledger lives at `~/.house-rules/ledger.md`, outside every repository, so it follows the human from repository to repository. It has one line per concept:
 
 ```
 - TOCTOU · last 2026-12-14 · angles: the double-booked seat; checking the door, then walking away
