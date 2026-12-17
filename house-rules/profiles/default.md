@@ -23,6 +23,39 @@ The most specific setting wins:
 - **Delegated:** the human approves the issue before work starts, then reviews the pull request, code and text together, and merges it.
 - **Always:** anything that reaches other people or can't easily be taken back waits for a yes. That covers releases, messages, comments on other people's work, and anything published.
 
+## Models
+
+The human chooses the model and its effort, which is how long the model thinks before it acts. This section suggests where to start; the personal profile holds the actual choices.
+
+- **One model per session,** chosen by the riskiest work expected in it. Everything in the session, `gather-bearings` included, uses that model.
+
+  | The session's riskiest work | Model | Effort |
+  |---|---|---|
+  | Planning, red work, or a review | deep | high |
+  | Yellow or green work | standard or deep | medium |
+
+- **Sub-agents are chosen separately.** A fast model only fetches: the main agent checks what it brings back before anything is decided.
+
+  | Sub-agent | Model | Effort |
+  |---|---|---|
+  | The reviewer | deep, ideally a different model from the builder | high |
+  | Bulk reading, such as scanning issues or searching code | fast or standard | low |
+
+- **These are floors, not ceilings.** A larger model or more effort is always fine; only cost argues against it.
+- **Models change only at a boundary:** a new session, or a zone raised partway through. The agent suggests the change once, and the human decides.
+- **The agent never changes a model or its effort itself,** unless the personal profile says to, for example for sub-agents.
+- **Reliability on this kind of work decides, not benchmarks.** Benchmarks measure the hardest tasks, and most work is conventional. If one kind of work keeps being sent back in review, it moves up a tier.
+
+The tiers name sizes, not products, so this file never goes out of date. The personal profile maps them to the models available now:
+
+```
+## Models
+- deep: <model>, high effort
+- standard: <model>, medium effort
+- fast: <model>
+- sub-agents: use these tiers without asking
+```
+
 ## Communication
 
 - **The point first.** Conversation is concise.
