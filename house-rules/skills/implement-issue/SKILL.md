@@ -1,14 +1,14 @@
 ---
 name: implement-issue
-description: Build a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then check the Definition of Done and hand over to review. Use when the human says to start work on an issue.
+description: Build a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then check the Definition of Done and hand over to review. Use when the human says to start work on an issue, or when review findings need answering.
 ---
 
 # Implement issue
 
-**Starts from:** a ready issue, when the human says to start, from [`write-issue`](../write-issue/SKILL.md) or [`triage-issues`](../triage-issues/SKILL.md).
+**Starts from:** a ready issue, when the human says to start, from [`write-issue`](../write-issue/SKILL.md) or [`triage-issues`](../triage-issues/SKILL.md); or findings to answer, from [`review-code`](../review-code/SKILL.md).
 **Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work meets the Definition of Done apart from the review.
 
-This skill builds and commits on a local branch. It never pushes, opens a pull request or merges.
+This skill builds and commits on a local branch. It never opens a pull request or merges, and it pushes only fixes to a branch whose pull request is already open.
 
 ## 1. Check before starting
 
@@ -56,6 +56,18 @@ Teaching stays light while building: the concept behind a choice, named in a lin
 - **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each "Done when" in the issue as it is met.
 - **Hand over to `review-code`,** run by a different agent that reads only the issue and the diff.
 
+## Answering a review
+
+Findings from `review-code`, and review comments on an open pull request, are answered on the same branch, following the same rules as building. For each finding:
+
+- **P1:** wait for the human to choose: fix it and continue, or rethink the approach.
+- **P2:** fix it, or decline it only with the human's yes.
+- **P3:** fix it, or decline it with a reason.
+- **Question:** answer it. An answer that shows a problem becomes a finding.
+- **Outside this change:** propose an issue, through `write-issue`.
+
+Each fix is a normal commit. Then check the Definition of Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
+
 ## If the session ends first
 
 Leave a [handback](../../templates/handback.md) on the issue. The commits show what is done, and the handback says what comes next.
@@ -69,5 +81,6 @@ Leave a [handback](../../templates/handback.md) on the issue. The commits show w
 | Branch from the base | `git switch --no-track -c <branch> origin/<base>` |
 | Tick a "Done when" in the issue | `gh issue edit <number> --body-file <file>` |
 | Leave a handback | `gh issue comment <number> --body-file <file>` |
+| Push fixes to an open pull request | `git push` |
 
 `--no-track` stops the new branch from treating the base as its upstream, so a later push can't land on the base by mistake.
