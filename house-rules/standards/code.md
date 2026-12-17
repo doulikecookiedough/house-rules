@@ -6,7 +6,7 @@ Most work invents nothing new, so the conventional answer is usually the right o
 
 When two of these pull against each other, the earlier one wins.
 
-1. **Correct and safe.** It does what the issue says, keeps data intact, and keeps out whoever isn't allowed in.
+1. **Correct and safe.** It does what the issue says, keeps data intact, and keeps out whoever isn't allowed in, following [Security](security.md).
 2. **Conventional and simple.** It follows the framework's way and the patterns already in the codebase.
 3. **Clear.** Someone reading it cold understands it. Names say what things are, and comments say why.
 4. **Fast enough, as measured.** Performance work comes last, and only where a measurement calls for it.
