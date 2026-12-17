@@ -60,6 +60,9 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules/done.md) |
 | Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](project/checks.md) |
+| Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
+| Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
+| Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](project/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
