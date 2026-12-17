@@ -12,24 +12,13 @@ A short description in the imperative, in the same voice as a commit description
 **Zone:** green, yellow or red · why
 **Depends on:** the issues that must merge first · **Part of:** the parent issue
 
-### Goal
-One sentence.
+### Description
+What exists today and why it needs to change, with links. For a bug: the steps to reproduce it, what happens, and what should happen.
 
-### Why
-The problem, and who it is for.
+What changes: the shape of the solution, in a few sentences.
 
 ### Done when
 - [ ] an observable outcome someone can check
-
-### Scope
-**In**
-- what this issue changes
-
-**Out**
-- what it leaves alone, linking the issues that cover it
-
-### What exists
-Today's behaviour, with links. For a bug: the steps to reproduce it, what happens, and what should happen.
 
 ### Decisions
 - **A short name:** each decision already made, with its answer
@@ -38,6 +27,9 @@ Today's behaviour, with links. For a bug: the steps to reproduce it, what happen
 When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
+- **The title states the goal,** so the body doesn't repeat it.
+- **The description is two short paragraphs:** first what exists and why it needs to change, then what changes. Sentences carry the reasoning, the "so" and the "because", that a list of fragments loses.
+- **Say what's left out only when a reader would expect it:** in the description, linking the issue that covers it, or as a decision when leaving it out was a choice worth a reason.
 - **The text follows [Writing](../standards/writing.md):** the facts first, then the sections in the order a reader needs them.
 - **Nothing to report reads "none"** on a fact line, and "None." under a heading. Part of is left out when there is no parent, and the Diagram section when nothing calls for one.
 - **"Done when" lists outcomes, not activities,** as in a plan. *Known as: acceptance criteria.*
@@ -56,8 +48,7 @@ Each decision also records its answer, as in any issue. The parent carries no zo
 
 An issue is ready to build when:
 
-- [ ] the goal and why are stated;
-- [ ] in scope and out of scope are both stated;
+- [ ] the description says what exists, why it needs to change, and what changes;
 - [ ] "Done when" lists outcomes someone can check;
 - [ ] the zone label is set, its reason is in the body, and the human has confirmed it;
 - [ ] no decision about the product, the domain, legal matters, money or security is open;
@@ -85,28 +76,15 @@ Label: zone: yellow
 **Zone:** yellow · a new data model, not yet used
 **Depends on:** none · **Part of:** #20
 
-### Goal
-Credit notes can be stored against an invoice, ready for the later slices to use.
+### Description
+Refunds are corrected by hand today, so invoice totals and the ledger disagree. Invoices have line items and a total, but nothing records a reduction to an issued invoice.
 
-### Why
-Refunds are corrected by hand today, so invoice totals and the ledger disagree. This slice adds the record the fix needs, with no visible change.
+This slice adds a credit note record, holding an amount and a reason against an invoice, with its validations. A switch keeps credit notes off, so nothing staff see changes until the later slices use it. Showing credit notes (#22) and issuing them (#23) are separate slices.
 
 ### Done when
 - [ ] a credit note with an amount and a reason can be saved against an invoice
 - [ ] a credit note that would take the invoice balance below zero is rejected
 - [ ] with the switch off, nothing staff see has changed
-
-### Scope
-**In**
-- the credit note record and its validations
-- a switch that keeps credit notes off
-
-**Out**
-- showing credit notes (#22)
-- issuing them (#23)
-
-### What exists
-Invoices have line items and a total. Nothing records a reduction to an issued invoice.
 
 ### Decisions
 - **Negative balances:** a credit note can't take the invoice balance below zero. Overpayments are a separate feature.
