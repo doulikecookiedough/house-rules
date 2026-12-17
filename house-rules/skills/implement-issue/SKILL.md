@@ -43,7 +43,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 
 For each commit:
 
-1. **Write the code and its test,** following [Testing](../../standards/testing.md). For a bug, the test that reproduces it comes first.
+1. **Write the code and its test,** following [Code](../../standards/code.md) and [Testing](../../standards/testing.md). For a bug, the test that reproduces it comes first.
 2. **Run the fast checks** listed in [this repository's checks](../../project/checks.md).
 3. **Commit,** following [Commits](../../rules/commits.md). When paired, show the diff and wait for a yes first.
 
