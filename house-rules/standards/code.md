@@ -34,6 +34,16 @@ When two of these pull against each other, the earlier one wins.
 - **When the third time arrives inside an issue,** the refactor comes first, in its own commit, and the change follows on top of it. A refactor that would reach beyond the issue, or grow large, becomes its own issue instead. *Known as: [preparatory refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html): make the change easy, then make the easy change.*
 - **A refactor never changes behaviour.** The tests pass, unchanged, before and after it, so a refactor and a behaviour change never share a commit. *Known as: [refactoring](https://refactoring.com/), in Martin Fowler's sense of the word.*
 
+## Names
+
+- **A name says what a thing is or does,** in the domain's own words: `invoice_total`, not `calc` or `data2`.
+- **One word for one idea, everywhere.** If the business calls them clients, the code never calls them customers. *Known as: a [ubiquitous language](https://martinfowler.com/bliki/UbiquitousLanguage.html).*
+- **Functions are verbs, things are nouns, and true-or-false values read as questions:** `issue_credit_note`, `credit_note`, `paid?` or `is_paid`.
+- **No abbreviations** beyond the ones the domain itself uses.
+- **A name's length follows its reach.** A loop counter can be `i`; a name used across the codebase says everything it needs to.
+- **A thing that is hard to name usually does too much,** and is a candidate for splitting.
+- **Casing and layout follow the language's own style guide,** enforced by its linter or formatter in the fast checks, never by hand.
+
 ## Performance
 
 - **The stack's known traps are avoided from the start,** such as running one database query for each row of a list. These are bugs, not optimisations.
