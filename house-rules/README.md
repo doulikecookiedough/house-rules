@@ -60,6 +60,8 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules/done.md) |
 | Write code: what matters, in order | [Code](standards/code.md) |
+| Reuse a pattern, refactor, or name something | [Reuse or refactor](standards/code.md#reuse-or-refactor) and [Names](standards/code.md#names) |
+| Keep code safe | [Security](standards/security.md) |
 | Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](project/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
 | Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
