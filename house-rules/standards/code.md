@@ -13,13 +13,26 @@ When two of these pull against each other, the earlier one wins.
 
 *Known as: "make it work, make it right, make it fast", attributed to Kent Beck.*
 
-## Conventional over clever
+## Boring over clever
 
 - **The framework's way first.** A convention the whole community knows is easier to read, review and hand over than a better idea only this codebase uses.
 - **Established tools over new ones.** A new library or technology needs a reason the established option can't meet, recorded where the decision is made. *Known as: [Choose Boring Technology](https://mcfunley.com/choose-boring-technology).*
 - **Plain code over code that writes code.** No metaprogramming or home-made mini-languages where plain code does the job.
+
+## Simplicity
+
+- **The simplest thing that meets the issue.** No options, settings or general cases the issue doesn't need. *Known as: [YAGNI](https://martinfowler.com/bliki/Yagni.html), "you aren't gonna need it".*
+- **The smallest structure that does the job:** a function before a class, and a class before a layer of them.
+- **Code the change makes unused is deleted** in the same change, not left for later.
+
+## Reuse or refactor
+
+- **Look before writing.** Search the codebase for a pattern that already does the job, and use it. Two ways of doing one thing is a cost every reader pays.
+- **Follow the existing pattern,** even where it would be designed differently today. Consistency beats a local improvement. If the pattern itself is the problem, propose fixing it as its own issue.
 - **A rule lives in one place.** A fact about the domain, such as a limit or who may do what, is written once and used everywhere. *Known as: [don't repeat yourself](https://en.wikipedia.org/wiki/Don%27t_repeat_yourself), which is about knowledge, not lines of code.*
 - **Similar-looking code is shared the third time, not the first.** Two similar pieces are cheaper to live with than the wrong shared abstraction. *Known as: the [rule of three](https://en.wikipedia.org/wiki/Rule_of_three_(computer_programming)).*
+- **When the third time arrives inside an issue,** the refactor comes first, in its own commit, and the change follows on top of it. A refactor that would reach beyond the issue, or grow large, becomes its own issue instead. *Known as: [preparatory refactoring](https://martinfowler.com/articles/preparatory-refactoring-example.html): make the change easy, then make the easy change.*
+- **A refactor never changes behaviour.** The tests pass, unchanged, before and after it, so a refactor and a behaviour change never share a commit. *Known as: [refactoring](https://refactoring.com/), in Martin Fowler's sense of the word.*
 
 ## Performance
 
