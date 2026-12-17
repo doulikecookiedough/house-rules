@@ -6,7 +6,7 @@ description: Turn an approved plan into issues in the house format (one issue fo
 # Write issue
 
 **Starts from:** a plan the human has approved, from [`plan-work`](../plan-work/SKILL.md).
-**Hands to:** `implement-issue`, when the human says to start.
+**Hands to:** [`implement-issue`](../implement-issue/SKILL.md), when the human says to start.
 
 This skill writes issues, then creates them or updates an existing one. It never starts the work.
 
