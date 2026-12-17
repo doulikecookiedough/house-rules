@@ -55,6 +55,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
+| Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards/writing.md) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
 | Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
