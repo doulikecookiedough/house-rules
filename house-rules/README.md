@@ -57,6 +57,9 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
 | Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
+| Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
+| Know when work is done | [Done](rules/done.md) |
+| Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](project/checks.md) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](project/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](project/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
