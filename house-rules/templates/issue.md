@@ -9,25 +9,37 @@ A short description in the imperative, in the same voice as a commit description
 ## Template
 
 ```markdown
-**Goal:** one sentence.
-**Why:** the problem, and who it is for.
-**What exists:** today's behaviour, with links. For a bug: the steps to reproduce it, what happens, and what should happen.
+**Zone:** green, yellow or red · why
+**Depends on:** the issues that must merge first · **Part of:** the parent issue
 
-**In scope:** …
-**Out of scope:** …
+### Goal
+One sentence.
 
-**Done when:**
+### Why
+The problem, and who it is for.
+
+### Done when
 - [ ] an observable outcome someone can check
 
-**Zone:** green, yellow or red, and why.
-**Decisions:** each decision already made, with its answer.
-**Depends on:** the issues that must merge first.
-**Part of:** the parent issue, for a slice of a larger plan.
+### Scope
+**In**
+- what this issue changes
 
-**Diagram:** when the work involves a flow, a lifecycle, a race or a structure.
+**Out**
+- what it leaves alone, linking the issues that cover it
+
+### What exists
+Today's behaviour, with links. For a bug: the steps to reproduce it, what happens, and what should happen.
+
+### Decisions
+- **A short name:** each decision already made, with its answer
+
+### Diagram
+When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
-- **A line with nothing to report reads "None".** The Diagram and Part of lines are left out when they don't apply.
+- **The text follows [Writing](../standards/writing.md):** the facts first, then the sections in the order a reader needs them.
+- **Nothing to report reads "none"** on a fact line, and "None." under a heading. Part of is left out when there is no parent, and the Diagram section when nothing calls for one.
 - **"Done when" lists outcomes, not activities,** as in a plan. *Known as: acceptance criteria.*
 - **An open decision** is marked "Open", with a recommendation. Until it is settled, the issue isn't ready to build.
 
@@ -70,20 +82,32 @@ The [credit-note plan](plan.md#example) had three slices. Once it was approved, 
 Title: Add the credit note record, switched off
 Label: zone: yellow
 
-**Goal:** Credit notes can be stored against an invoice, ready for the later slices to use.
-**Why:** Refunds are corrected by hand today, so invoice totals and the ledger disagree. This slice adds the record the fix needs, with no visible change.
-**What exists:** Invoices have line items and a total. Nothing records a reduction to an issued invoice.
+**Zone:** yellow · a new data model, not yet used
+**Depends on:** none · **Part of:** #20
 
-**In scope:** the credit note record; its validations; a switch that keeps credit notes off.
-**Out of scope:** showing credit notes (#22); issuing them (#23).
+### Goal
+Credit notes can be stored against an invoice, ready for the later slices to use.
 
-**Done when:**
+### Why
+Refunds are corrected by hand today, so invoice totals and the ledger disagree. This slice adds the record the fix needs, with no visible change.
+
+### Done when
 - [ ] a credit note with an amount and a reason can be saved against an invoice
 - [ ] a credit note that would take the invoice balance below zero is rejected
 - [ ] with the switch off, nothing staff see has changed
 
-**Zone:** yellow. A new data model, not yet used.
-**Decisions:** A credit note can't take the invoice balance below zero; overpayments are a separate feature.
-**Depends on:** None.
-**Part of:** #20.
+### Scope
+**In**
+- the credit note record and its validations
+- a switch that keeps credit notes off
+
+**Out**
+- showing credit notes (#22)
+- issuing them (#23)
+
+### What exists
+Invoices have line items and a total. Nothing records a reduction to an issued invoice.
+
+### Decisions
+- **Negative balances:** a credit note can't take the invoice balance below zero. Overpayments are a separate feature.
 ```
