@@ -14,6 +14,7 @@ A record is read far more often than it is written, and mostly scanned. A reader
 
 ## Lists
 
+- **Reasoning goes in sentences.** A list suits parallel items that stand alone. An explanation needs its "so" and "because", which a list of fragments drops.
 - **One idea per bullet.** A bullet that holds two ideas becomes two bullets.
 - **Steps done in order are numbered.** A numbered list says the order matters, and a bulleted list says it doesn't.
 - **About 30 words at most.** A longer bullet is split, or its detail moves into sub-bullets.
@@ -36,22 +37,16 @@ Before, as one dense block:
 **Zone:** yellow. A new data model, not yet used.
 ```
 
-After, with the facts first, headings, and one idea per bullet:
+After, with the facts first, headings, the reasoning in sentences, and one idea per bullet:
 
 ```markdown
 **Zone:** yellow · a new data model, not yet used
 **Depends on:** none · **Part of:** #20
 
+### Description
+This slice adds the credit note record and its validations, behind a switch that keeps credit notes off. Showing credit notes (#22) and issuing them (#23) are separate slices.
+
 ### Done when
 - [ ] a credit note with an amount and a reason can be saved against an invoice
 - [ ] a credit note that would take the invoice balance below zero is rejected
-
-### Scope
-**In**
-- the credit note record and its validations
-- a switch that keeps credit notes off
-
-**Out**
-- showing credit notes (#22)
-- issuing them (#23)
 ```
