@@ -1,6 +1,6 @@
 ---
 name: plan-work
-description: Shape what to build and why before any issue exists (the goal, scope, what done means, and slices with risk zones and the decisions needed), then present it as a plan for the human to approve. Use when the human describes new work or asks to plan a feature, fix or change.
+description: Shape what to build and why before any issue exists (a description of what exists and what changes, what done means, and slices with risk zones and the decisions needed), then present it as a plan for the human to approve. Use when the human describes new work or asks to plan a feature, fix or change.
 ---
 
 # Plan work
@@ -19,7 +19,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 
 ## 2. Shape
 
-- **In scope and out of scope.** List what is out of scope explicitly. It is what stops work from creeping.
+- **Description.** Two short paragraphs: what exists and why it needs to change, then what changes. Name what is left out only where a reader would expect it, following the [issue template](../../templates/issue.md#template).
 - **Done when.** Write observable outcomes that someone can check, not activities.
 - **Slices.** Each slice ships on its own as one issue and one pull request. Order the slices and note what each depends on. Small work is a plan with one slice.
 
