@@ -14,24 +14,39 @@ A plan shapes what to build and why, before any issue exists. It stays a proposa
 ```markdown
 ## Plan · <goal in a few words>
 
-**Goal:** one sentence.
-**Why:** the problem, and who it is for.
-**What exists:** today's behaviour, with links.
+### Goal
+One sentence.
 
-**In scope:** …
-**Out of scope:** …
+### Why
+The problem, and who it is for.
 
-**Done when:**
+### Done when
 - [ ] an observable outcome someone can check
 
+### Slices
 | # | Slice | Zone | Why this zone | Depends on |
 |---|---|---|---|---|
 | 1 | … | … | … | — |
 
-**Decisions needed:** each with a recommendation, or "None".
-**Diagram:** when the work involves a flow, a lifecycle, a race or a structure.
+### Scope
+**In**
+- what the plan changes
+
+**Out**
+- what it leaves alone
+
+### What exists
+Today's behaviour, with links.
+
+### Decisions needed
+- **A short name:** the question, with a recommendation
+
+### Diagram
+When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
+- **The text follows [Writing](../standards/writing.md).** A plan has no zone of its own, so the slices table, where each slice's zone shows, comes straight after "Done when".
+- **Nothing to report reads "None."** under a heading. The Diagram section is left out when nothing calls for one.
 - **"Done when" lists outcomes, not activities.** Write "a reviewer can see the uploaded logo on the settings page", not "work on the logo".
 - **Small work is a plan with one slice.**
 - **A plan carries no time estimates.** Small slices make size obvious.
@@ -41,27 +56,40 @@ A plan shapes what to build and why, before any issue exists. It stays a proposa
 ````markdown
 ## Plan · Credit notes on invoices
 
-**Goal:** Staff can issue a credit note against an invoice.
-**Why:** Refunds are corrected by hand today, so invoice totals and the ledger disagree.
-**What exists:** Invoices have line items and a total. An issued invoice can't be reduced.
+### Goal
+Staff can issue a credit note against an invoice.
 
-**In scope:** a credit note against one invoice; showing it on the invoice page.
-**Out of scope:** refunds to a card; one credit note covering several invoices.
+### Why
+Refunds are corrected by hand today, so invoice totals and the ledger disagree.
 
-**Done when:**
+### Done when
 - [ ] staff can issue a credit note for part or all of an invoice
 - [ ] the invoice page shows each credit note and the reduced balance
 - [ ] an issued credit note can't be edited
 
+### Slices
 | # | Slice | Zone | Why this zone | Depends on |
 |---|---|---|---|---|
 | 1 | Credit note record and its validations, switched off | Yellow | New data model, not yet used | — |
 | 2 | Credit notes shown on the invoice page | Yellow | Changes a page staff rely on | 1 |
 | 3 | Issuing credit notes switched on | Red | Changes the balance of a financial record | 1, 2 |
 
-**Decisions needed:** Can a credit note exceed the invoice total? Recommend no: the balance never goes below zero, and overpayments are a separate feature.
+### Scope
+**In**
+- a credit note against one invoice
+- showing it on the invoice page
 
-**Diagram:**
+**Out**
+- refunds to a card
+- one credit note covering several invoices
+
+### What exists
+Invoices have line items and a total. An issued invoice can't be reduced.
+
+### Decisions needed
+- **Negative balances:** can a credit note exceed the invoice total? Recommend no: the balance never goes below zero, and overpayments are a separate feature.
+
+### Diagram
 
 ```mermaid
 stateDiagram-v2
