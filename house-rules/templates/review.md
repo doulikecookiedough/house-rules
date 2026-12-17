@@ -13,6 +13,7 @@ A review is an independent check of a change against its issue and the house rul
 ## Review · <branch or pull request> · round <n>
 
 **Verdict:** ready for a pull request, fix and re-review, or a P1 for the human to decide on.
+**Overall:** the change read as a whole: whether the approach fits the problem and the codebase, and anything missing.
 **Checked:** what this review covered, such as each "Done when", the tests against the testing standard, and the commits.
 
 **Findings:**
@@ -63,6 +64,7 @@ Praise never flatters. It names a specific choice and says why it is right, so i
 ## Review · feature-31-invoice-pdf-download · round 1
 
 **Verdict:** fix and re-review.
+**Overall:** The approach fits the issue and reuses the existing invoice renderer. The change reads as one piece across three commits, and nothing is missing beyond the findings below.
 **Checked:** both "Done when" outcomes; the tests against the testing standard; the commits.
 
 **Findings:**
