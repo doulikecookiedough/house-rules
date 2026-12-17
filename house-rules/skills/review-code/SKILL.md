@@ -17,7 +17,18 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 - **It doesn't read** the builder's conversation or reasoning. That is what keeps its view independent.
 - **Paired work is reviewed too.** The human saw the builder's reasoning at every step, so the reviewer is the only view that hasn't.
 
-## 2. Review
+## 2. Read the change as a whole
+
+Before checking any line, read the whole diff end to end as one change, and answer:
+
+- **Is it the right approach** for the problem the issue describes, or does it work around the problem?
+- **Does it fit the codebase?** It follows the patterns already there, or has a reason not to.
+- **Is anything missing** that the change implies: another place the same rule lives, a caller, a migration, a test, a doc?
+- **Does it read as one change,** with commits that tell its story in order?
+
+*Known as: taking a [broad view of the change](https://google.github.io/eng-practices/review/reviewer/navigate.html) before the details, from Google's code review guide.*
+
+## 3. Check the details
 
 Check, in this order, at the depth the zone calls for:
 
@@ -32,14 +43,14 @@ Check, in this order, at the depth the zone calls for:
 
 After finding a P1, finish the review anyway. A half-finished review hides the rest.
 
-## 3. Report
+## 4. Report
 
 - **Write the report in the shape of the [review template](../../templates/review.md),** P1 first.
 - **Teach in full.** Every finding says why it matters and the principle behind it, following [Teaching](../../collaboration.md#teaching).
 - **A P1 goes to the human first.** The human chooses whether the builder fixes it and continues, or the approach is rethought. Nothing is fixed until then.
 - **For an open pull request,** show the comments and wait for the human's yes before posting them.
 
-## 4. Re-review
+## 5. Re-review
 
 - **Review the fixes only,** in a new round.
 - **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking. Stop and hand the decision to the human, following [Stop and rethink](../../collaboration.md#stop-and-rethink-the-approach-may-be-wrong).

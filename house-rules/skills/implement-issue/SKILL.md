@@ -53,6 +53,7 @@ Teaching stays light while building: the concept behind a choice, named in a lin
 
 ## 5. Finish
 
+- **Read the whole diff as one change** before handing over, asking the questions `review-code` asks first: the approach, the fit, anything missing, and whether it reads as one change.
 - **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each "Done when" in the issue as it is met.
 - **Hand over to `review-code`,** run by a different agent that reads only the issue and the diff.
 
