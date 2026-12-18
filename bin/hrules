@@ -153,7 +153,7 @@ install_kit() {
 
   # With nothing uncommitted, the install's changes are the only changes, so
   # the developer can review them, or undo them all with git.
-  [ -z "$(git -C "$target" status --porcelain)" ] ||
+  [ -z "$(git -C "$target" status --porcelain --untracked-files=normal)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
 
   # Copy the kit as committed, not as it sits on disk, so an edit not yet

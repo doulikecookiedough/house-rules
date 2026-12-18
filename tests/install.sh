@@ -91,6 +91,11 @@ dir=$(new_repo dirty)
 printf 'changed\n' >> "$dir/README.md"
 expect_refusal "refuses uncommitted changes" "$dir" "uncommitted changes"
 
+dir=$(new_repo untracked)
+git -C "$dir" config status.showUntrackedFiles no
+printf 'new\n' > "$dir/notes.txt"
+expect_refusal "refuses untracked files, whatever git status is set to show" "$dir" "uncommitted changes"
+
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"
