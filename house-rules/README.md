@@ -6,7 +6,8 @@ This kit sets out how work is done in this repository, by people and agents alik
 
 1. Read this file.
 2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does, or its `upstream` remote in a fork.
-   - **If it doesn't,** say the kit isn't adopted, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the human's answer before any other work.
+   - **If it doesn't,** say the kit isn't adopted here, offer [`adopt-kit`](skills/adopt-kit/SKILL.md) to set it up first, and wait for the human's answer before any other work.
+     - **Say why it helps:** without this repository's own risk zones, commit areas and checks, the agent can't tell how careful to be in each part of the code, or what to run before a commit, so it has to ask each time.
    - **If the human declines,** carry on without reading `custom/`. Say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. Read the profiles, most general first:
    1. `profiles/default.md`;
