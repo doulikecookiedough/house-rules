@@ -50,6 +50,12 @@ These lessons come from months of pairing with an agent on a production web appl
 - **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
 - **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless).
 
+### Preferences were repeated every session
+
+- **What happened:** No instruction file held the human's preferences. Each session began with pairing, and with the human reminding the agent of them.
+- **Why it mattered:** Rules that lived only in reminders couldn't be reviewed, and each session kept only what it had been told that day.
+- **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. A copy would drift from its source, as two of the kit's own files did in the 2026-12-16 entry above. See [`adopt-kit`](house-rules/skills/adopt-kit/SKILL.md).
+
 ### Written rules competed with tool defaults
 
 - **What happened:** A preference against AI attribution lines in commits existed only as an instruction, competing with the tool's built-in default.
