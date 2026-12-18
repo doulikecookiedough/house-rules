@@ -35,7 +35,7 @@ Three rules follow:
 
 1. **If it isn't written down, it didn't happen.** Conversation can start work, but every decision ends up somewhere durable: the issue, the pull request, a commit, or the house rules. When a decision is made in conversation, the agent records it before acting on it.
 2. **Every session gathers bearings before it writes.** The agent reads where things stand with `gather-bearings` before changing anything. A request that only reads starts at once, as the [router](README.md#a-request-that-only-reads) explains.
-3. **A session that leaves something for the next one ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. Every session that wrote leaves one. A session that only read leaves one only for a review or an open question.
+3. **A session that leaves something for the next one ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. Every session that wrote leaves one, and the [router](README.md#a-request-that-only-reads) says when a session that only read does.
 
 | Channel | Examples | Lasts |
 |---|---|---|
