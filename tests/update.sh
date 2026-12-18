@@ -143,16 +143,18 @@ git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore local notes"
 printf 'Mine.\n' > "$dir/house-rules/skills/notes.local.md"
 expect_refusal "refuses an ignored file the update would delete" "$dir" \
-  "holds a file git ignores, house-rules/skills/notes.local.md" "$newer_hrules"
+  "holds a path git ignores, house-rules/skills/notes.local.md" "$newer_hrules"
 
 dir=$(installed_repo ignored-in-custom)
 printf '*.local.md\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore local notes"
 printf 'Mine.\n' > "$dir/house-rules/custom/notes.local.md"
+accented=$(printf 'caf\303\251.local.md')
+printf 'Mine too.\n' > "$dir/house-rules/custom/$accented"
 "$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
-check "keeps an ignored file in custom/ through an update" \
-  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(cat "$dir/house-rules/custom/notes.local.md")" = "Mine." ]'
+check "keeps ignored files in custom/ through an update, accented names included" \
+  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(cat "$dir/house-rules/custom/notes.local.md")" = "Mine." ] && [ "$(cat "$dir/house-rules/custom/$accented")" = "Mine too." ]'
 
 # --- Replacing the kit --------------------------------------------------------
 

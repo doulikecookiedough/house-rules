@@ -274,13 +274,15 @@ update_kit() {
   # The update replaces everything in house-rules/ but custom/, and git can't
   # bring back a file it ignores, so an ignored file there stops the update
   # rather than being deleted. A failing git stops it too, under set -e.
-  ignored_here=$(git -C "$target" ls-files --others --ignored --exclude-standard --directory -- house-rules)
-  lost=$(printf '%s\n' "$ignored_here" | grep -v '^house-rules/custom/' || true)
+  # Paths come unquoted, so a name with accents still matches custom/, and
+  # custom itself is matched as well as what's in it.
+  ignored_here=$(git -C "$target" -c core.quotePath=false ls-files --others --ignored --exclude-standard --directory -- house-rules)
+  lost=$(printf '%s\n' "$ignored_here" | grep -v -e '^house-rules/custom$' -e '^house-rules/custom/' || true)
   if [ -n "$lost" ]; then
     count=$(printf '%s\n' "$lost" | wc -l | tr -d ' ')
     first=$(printf '%s\n' "$lost" | sed -n 1p)
-    if [ "$count" -eq 1 ]; then what="a file git ignores, $first, which"; else what="$count files git ignores, such as $first, which"; fi
-    refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move it out of house-rules/, or into custom/, first"
+    if [ "$count" -eq 1 ]; then what="a path git ignores, $first, which"; else what="$count paths git ignores, such as $first, which"; fi
+    refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move or delete it first"
   fi
 
   # Swap the new kit in with three renames: the old kit into the staging
