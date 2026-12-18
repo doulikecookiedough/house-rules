@@ -53,15 +53,9 @@ trap cleanup EXIT
 # script, so each signal leaves through `exit`, which runs it.
 trap 'exit 1' HUP INT TERM
 
-install_kit() {
-  [ "$#" -le 1 ] || usage
-  target_arg=${1:-.}
-
-  # Check everything before changing anything, so a refusal leaves the
-  # repository exactly as it was.
-
-  # Only committed files are copied, and the version comes from the kit's
-  # history, so the folder above this script must be a clone of the kit.
+# Only committed files are copied, and the version comes from the kit's
+# history, so the folder above this script must be a clone of the kit, on main.
+check_kit_clone() {
   git -C "$kit_repo" cat-file -e HEAD:house-rules/README.md 2>/dev/null ||
     refuse "the folder above hrules, $kit_repo, isn't a house-rules clone"
 
@@ -71,14 +65,18 @@ install_kit() {
     refuse "the folder above hrules, $kit_repo, adopted house-rules; install from a clone of the kit itself"
   fi
 
-  # Only the kit's main branch is installed, so work not yet merged never
+  # Only the kit's main branch is copied, so work not yet merged never
   # reaches another repository.
   kit_branch=$(git -C "$kit_repo" symbolic-ref -q --short HEAD) || kit_branch=""
   [ "$kit_branch" = main ] ||
     refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; install copies only main, so unmerged work never reaches another repository (switch with: git -C $(quote "$kit_repo") switch main)"
+}
 
-  [ -d "$target_arg" ] || refuse "$target_arg is not a folder"
-  target=$(cd "$target_arg" && pwd -P)
+# Set target to the repository's top folder, given the path the developer
+# typed.
+resolve_target() {
+  [ -d "$1" ] || refuse "$1 is not a folder"
+  target=$(cd "$1" && pwd -P)
   [ -w "$target" ] || refuse "$target can't be written to"
 
   # The kit goes at the top of a git repository, so its changes show up in
@@ -89,23 +87,23 @@ install_kit() {
     refuse "$target is not in a git repository's working folder"
   [ -z "$(git -C "$target" rev-parse --show-prefix)" ] ||
     refuse "$target is a subfolder; run it on the repository's top folder, $(git -C "$target" rev-parse --show-toplevel)"
+}
 
-  # An existing kit is updated, not installed over.
-  [ ! -e "$target/house-rules" ] ||
-    refuse "$target already has house-rules"
-
-  # With nothing uncommitted, the copied kit is the only change, so it's all
-  # the developer reviews, and adopt-kit can start its branch from here.
+# With nothing uncommitted, the kit's change is the only change, so it's all
+# the developer reviews, and the last commit holds everything as it was.
+check_clean() {
   [ -z "$(git -C "$target" status --porcelain --untracked-files=normal)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
+}
 
-  # A kit file git ignores never reaches a commit, so a fresh clone wouldn't
-  # have it. Git is asked about every file the install would add, so a pattern
-  # such as *.md is caught as well as house-rules/. Those are the files the
-  # copy below keeps: the committed kit without custom/, plus VERSION.
-  # check-ignore exits 0 when something is ignored and 1 when nothing is. Any
-  # other status means git couldn't answer, and a check that couldn't run
-  # hasn't passed.
+# A kit file git ignores never reaches a commit, so a fresh clone wouldn't
+# have it. Git is asked about every file the copy would hold, so a pattern
+# such as *.md is caught as well as house-rules/. Those are the files
+# stage_kit keeps: the committed kit without custom/, plus VERSION.
+# check-ignore exits 0 when something is ignored and 1 when nothing is. Any
+# other status means git couldn't answer, and a check that couldn't run
+# hasn't passed.
+check_not_ignored() {
   kit_files=$(
     git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
     printf '%s\n' house-rules/VERSION
@@ -132,16 +130,17 @@ install_kit() {
       refuse "git couldn't check its ignore rules in $target${reason:+ (git: $reason)}, so nothing was changed"
       ;;
   esac
+}
 
-  # Copy the kit as committed, not as it sits on disk, so an edit not yet
-  # committed in the kit's clone never reaches another repository. custom/
-  # stays behind: it describes the kit's own repository, and the new one
-  # writes its own when it adopts the kit. The ignore check above asks about
-  # the same files, so a change to what's copied changes its list too.
+# Build the kit's copy in a staging folder beside its final place, as
+# $staging/house-rules, so it can be put in place with a rename. The kit is
+# copied as committed, not as it sits on disk, so an edit not yet committed
+# in the kit's clone never reaches another repository. custom/ stays behind:
+# it describes the kit's own repository, and the new one writes its own when
+# it adopts the kit. check_not_ignored asks about the same files, so a change
+# to what's copied changes its list too.
+stage_kit() {
   version=$(git -C "$kit_repo" describe --tags --always)
-
-  # Build the copy beside its final place, then rename it in one step, so an
-  # interrupted install never leaves half a kit where house-rules/ belongs.
   # The archive goes to a file rather than a pipe, so a failed export stops
   # the script instead of extracting nothing.
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
@@ -151,6 +150,26 @@ install_kit() {
   # needs no pathspec features, so it works with older versions of git.
   rm -rf "$staging/house-rules/custom"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
+}
+
+install_kit() {
+  [ "$#" -le 1 ] || usage
+
+  # Check everything before changing anything, so a refusal leaves the
+  # repository exactly as it was.
+  check_kit_clone
+  resolve_target "${1:-.}"
+
+  # An existing kit is updated, not installed over.
+  [ ! -e "$target/house-rules" ] ||
+    refuse "$target already has house-rules"
+
+  check_clean
+  check_not_ignored
+
+  # Put the copy in place with one rename, so an interrupted install never
+  # leaves half a kit where house-rules/ belongs.
+  stage_kit
   mv "$staging/house-rules" "$target/house-rules"
   rm -rf "$staging"
   staging=""
