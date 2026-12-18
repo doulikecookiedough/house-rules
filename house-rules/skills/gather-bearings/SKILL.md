@@ -39,7 +39,7 @@ In the conversation voice, in about five lines, cover:
 - anything stuck;
 - the proposed next step, as a question.
 
-When it runs partway through a session, before a write the human has just asked for, that write is the proposed next step.
+When it runs partway through a session, before a write the human has just asked for, that write is the proposed next step. A paired session still waits for the go, because the recap can turn up something that changes the request, such as uncommitted work or a pull request that has already merged.
 
 When there is nothing to report, say so plainly. Then:
 
