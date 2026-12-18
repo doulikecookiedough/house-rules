@@ -142,6 +142,14 @@ dir=$(new_repo 'back\cslash')
 printf 'changed\n' >> "$dir/README.md"
 expect_refusal "prints a path with a backslash in full" "$dir" 'back\cslash has uncommitted changes'
 
+for pattern in 'house-rules/' '*.md'; do
+  dir=$(new_repo "ignores-$(printf '%s' "$pattern" | tr -c 'a-z' '-')")
+  printf '%s\n' "$pattern" > "$dir/.gitignore"
+  git -C "$dir" add .gitignore
+  git_test -C "$dir" commit -q -m "ignore $pattern"
+  expect_refusal "refuses when .gitignore would hide kit files ($pattern)" "$dir" ".gitignore would hide"
+done
+
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"
