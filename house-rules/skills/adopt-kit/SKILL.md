@@ -46,7 +46,7 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
 
 ## 4. Point the instruction files at the kit
 
-- **Add the pointer block where it's missing,** at the top of each instruction file at the root, or create `AGENTS.md` if there is none. A file that already has the block is left alone, so adopting twice adds nothing.
+- **Add the pointer block where it's missing,** above everything else in the instruction file of each agent tool the team uses, creating that file if it doesn't exist yet. A file that already has the block is left alone, so adopting twice adds nothing.
 
   ```markdown
   <!-- house-rules:start -->
@@ -54,7 +54,7 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
   <!-- house-rules:end -->
   ```
 
-- **Change nothing else at the root.** List each place where an instruction file disagrees with the kit, quoting both, and the human settles each one.
+- **Change nothing else at the root.** List each place where the repository's working rules disagree with the kit, quoting both, and the human settles each one. A rule specific to this repository goes in `custom/`, a personal preference in `~/.house-rules/profile.md`, and a change to another file becomes an issue.
 
 *Known as: a [single source of truth](https://en.wikipedia.org/wiki/Single_source_of_truth). Each tool reads its own instruction file, and every file points to the same kit, so no copy can drift from the others.*
 
