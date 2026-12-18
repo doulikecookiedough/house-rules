@@ -106,12 +106,13 @@ install_kit() {
   # check-ignore exits 0 when something is ignored and 1 when nothing is. Any
   # other status means git couldn't answer, and a check that couldn't run
   # hasn't passed.
+  kit_files=$(
+    git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
+    printf '%s\n' house-rules/VERSION
+  )
   status=0
-  ignored=$(
-    { git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
-      printf '%s\n' house-rules/VERSION; } |
-      git -C "$target" check-ignore --stdin 2>/dev/null
-  ) || status=$?
+  ignored=$(printf '%s\n' "$kit_files" | git -C "$target" check-ignore --stdin 2>/dev/null) ||
+    status=$?
   case $status in
     0)
       # -v names the rule as source:line:pattern, then a tab, so the refusal
@@ -124,7 +125,12 @@ install_kit() {
       refuse "git would ignore $what, by the rule $rule; change it so the kit can be committed"
       ;;
     1) ;;
-    *) refuse "git couldn't check its ignore rules in $target, so nothing was changed" ;;
+    *)
+      # Ask again for git's own reason, which says what's in the way.
+      reason=$(printf '%s\n' "$kit_files" | git -C "$target" check-ignore --stdin 2>&1 >/dev/null |
+        sed -n '1{s/^fatal: //;p;}')
+      refuse "git couldn't check its ignore rules in $target${reason:+ (git: $reason)}, so nothing was changed"
+      ;;
   esac
 
   # Copy the kit as committed, not as it sits on disk, so an edit not yet

@@ -171,7 +171,7 @@ dir=$(new_repo dangling-link)
 ln -s missing "$dir/house-rules"
 git -C "$dir" add house-rules
 git_test -C "$dir" commit -q -m "add a dangling link"
-expect_refusal "refuses when git can't check its ignore rules" "$dir" "couldn't check its ignore rules"
+expect_refusal "refuses when git can't check its ignore rules, giving git's reason" "$dir" "beyond a symbolic link"
 
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
