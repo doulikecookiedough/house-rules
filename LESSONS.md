@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-17 · Comments on issues became noise
+
+- **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
+- **Why it mattered:** Each comment was one more thing to scan before reaching the current state, and one of them was wrong without anyone noticing.
+- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
+
 ## 2026-12-17 · A rewritten issue lost part of its scope
 
 - **What happened:** Moving the open issues into a new layout replaced one issue's list of parts with two paragraphs of prose, and seven parts of its scope fell out. A comment on the issue said the scope was unchanged. A separate review found the loss by comparing the old body with the new one.
