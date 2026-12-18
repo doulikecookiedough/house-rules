@@ -91,6 +91,18 @@ dir=$(new_repo dirty)
 printf 'changed\n' >> "$dir/README.md"
 expect_refusal "refuses uncommitted changes" "$dir" "uncommitted changes"
 
+dir=$(new_repo git-folder)
+expect_refusal "refuses the .git folder itself" "$dir/.git" "not in a git repository"
+
+dir=$(new_repo case-repo)
+if [ -d "$work/CASE-REPO" ]; then
+  if "$sh_cmd" "$hrules" install "$work/CASE-REPO" >/dev/null 2>&1 && [ -d "$dir/house-rules" ]; then
+    pass "accepts the top folder typed with other capitals, where the filesystem ignores them"
+  else
+    fail "accepts the top folder typed with other capitals, where the filesystem ignores them"
+  fi
+fi
+
 dir=$(new_repo untracked)
 git -C "$dir" config status.showUntrackedFiles no
 printf 'new\n' > "$dir/notes.txt"

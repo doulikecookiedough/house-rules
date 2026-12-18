@@ -108,11 +108,12 @@ install_kit() {
 
   # The kit goes at the top of a git repository, so its changes show up in
   # `git status` and can be reviewed and reverted like any other change.
-  top=$(git -C "$target" rev-parse --show-toplevel 2>/dev/null) ||
-    refuse "$target is not in a git repository"
-  top=$(cd "$top" && pwd -P)
-  [ "$top" = "$target" ] ||
-    refuse "$target is a subfolder; run it on the repository's top folder, $top"
+  # Git itself answers both questions, so the answer doesn't depend on how the
+  # path was typed, such as its capitals on a filesystem that ignores them.
+  [ "$(git -C "$target" rev-parse --is-inside-work-tree 2>/dev/null)" = true ] ||
+    refuse "$target is not in a git repository's working folder"
+  [ -z "$(git -C "$target" rev-parse --show-prefix)" ] ||
+    refuse "$target is a subfolder; run it on the repository's top folder, $(git -C "$target" rev-parse --show-toplevel)"
 
   # An existing kit is updated, not installed over.
   [ ! -e "$target/house-rules" ] ||
