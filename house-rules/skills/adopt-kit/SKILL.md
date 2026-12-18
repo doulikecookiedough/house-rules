@@ -41,8 +41,8 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
    - **Tracker:** GitHub issues, with labels
    ```
 
-3. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). Red is for code where a mistake could lose or corrupt a record that matters, misdirect money, weaken security or access, or be hard to undo. The pages and lists around such a record are usually yellow, which keeps red work small, and the human confirms where the line falls.
-4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). Each budget is the tier's measured time with room to grow, and CI's times stand in for the slower tiers when they can't be run here. A tier with nothing in it yet, or run only on demand, says so.
+3. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
+4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
 
 ## 4. Point the instruction files at the kit
 
