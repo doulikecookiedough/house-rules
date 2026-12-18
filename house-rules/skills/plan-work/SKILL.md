@@ -19,7 +19,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 
 ## 2. Shape
 
-- **Description.** What exists and why it needs to change, then what changes, with a list of its parts or steps if it has several. Follow the [issue template](../../templates/issue.md#template) for its length and for what is left out.
+- **Description.** What exists and why it needs to change, then what changes, told as one story. Follow the [issue template](../../templates/issue.md#template) for its length and for linking related work.
 - **Done when.** Write observable outcomes that someone can check, not activities.
 - **Slices.** Each slice ships on its own as one issue and one pull request. Order the slices and note what each depends on. Small work is a plan with one slice.
 
