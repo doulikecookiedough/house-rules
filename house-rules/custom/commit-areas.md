@@ -15,3 +15,5 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `skills` | `skills/` |
 | `standards` | `standards/` |
 | `templates` | `templates/` |
+
+Older history also uses two spellings this list retires: `project`, now `custom`, and `docs`, now `collaboration`.
