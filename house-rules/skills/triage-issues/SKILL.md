@@ -5,7 +5,7 @@ description: Give issues that didn't come through write-issue a risk zone and a 
 
 # Triage issues
 
-**Starts from:** the issues the human names: one, several, or every open issue without a zone label.
+**Starts from:** the issues the human names: one, several, or every open issue without a zone label, as when [`adopt-kit`](../adopt-kit/SKILL.md) has just been merged.
 **Hands to:** [`implement-issue`](../implement-issue/SKILL.md) for an issue that is ready, or [`plan-work`](../plan-work/SKILL.md) for one that needs shaping.
 
 This skill sorts and labels issues. It never rewrites one. An issue is reshaped only when it is picked to be built, through `plan-work` and `write-issue`.
