@@ -10,9 +10,6 @@
 # so a mistake stops the script instead of running on with an empty value.
 set -eu
 
-# The kit's own repository is the folder above bin/.
-kit_repo=$(cd "$(dirname "$0")/.." && pwd -P)
-
 usage() {
   echo "usage: hrules install [path]" >&2
   exit 2
@@ -23,6 +20,14 @@ refuse() {
   echo "hrules: $1" >&2
   exit 1
 }
+
+# The script finds the kit next to itself, so it can't work through a link:
+# the link's own folder would be taken for the kit.
+[ ! -L "$0" ] ||
+  refuse "$0 is a link; put the kit's bin/ folder on PATH instead"
+
+# The kit's own repository is the folder above bin/.
+kit_repo=$(cd "$(dirname "$0")/.." && pwd -P)
 
 # The block each instruction file starts with. The markers let the script,
 # and later an update, find the block again without touching anything else.
@@ -80,9 +85,9 @@ install_kit() {
   # repository exactly as it was.
 
   # Only committed files are copied, and the version comes from the kit's
-  # history, so the kit beside this script must be a git clone.
-  git -C "$kit_repo" rev-parse --verify -q HEAD >/dev/null ||
-    refuse "the kit beside hrules, $kit_repo, isn't a git clone"
+  # history, so the folder above this script must be a clone of the kit.
+  git -C "$kit_repo" cat-file -e HEAD:house-rules/README.md 2>/dev/null ||
+    refuse "the folder above hrules, $kit_repo, isn't a house-rules clone"
 
   # Only the kit's main branch is installed, so work not yet merged never
   # reaches another repository.

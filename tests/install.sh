@@ -60,9 +60,9 @@ snapshot() {
 
 # A refusal fails, says why in one line, and changes nothing.
 expect_refusal() {
-  name=$1 dir=$2 why=$3
+  name=$1 dir=$2 why=$3 script=${4:-$hrules}
   before=$(snapshot "$dir")
-  if out=$("$sh_cmd" "$hrules" install "$dir" 2>&1); then
+  if out=$("$sh_cmd" "$script" install "$dir" 2>&1); then
     fail "$name: the install went ahead"
     return 0
   fi
@@ -115,6 +115,15 @@ expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, n
 git -C "$kit" checkout -q --detach
 expect_refusal "refuses while the kit clone is on no branch" "$dir" "is on no branch, not main"
 git -C "$kit" checkout -q main
+
+mkdir "$work/linked-bin"
+ln -s "$hrules" "$work/linked-bin/hrules"
+dir=$(new_repo through-link)
+expect_refusal "refuses to run through a link" "$dir" "is a link; put the kit's bin/ folder on PATH" "$work/linked-bin/hrules"
+
+mkdir -p "$work/loose/bin"
+cp "$hrules" "$work/loose/bin/hrules"
+expect_refusal "refuses when the folder above it isn't a kit clone" "$dir" "isn't a house-rules clone" "$work/loose/bin/hrules"
 
 if "$sh_cmd" "$hrules" >/dev/null 2>&1; then
   fail "shows usage without a command: it went ahead"
