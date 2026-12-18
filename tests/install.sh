@@ -158,8 +158,11 @@ fi
 
 printf 'UNCOMMITTED-EDIT\n' >> "$kit/house-rules/README.md"
 dir=$(new_repo from-dirty-kit)
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-if grep -q UNCOMMITTED-EDIT "$dir/house-rules/README.md"; then
+if ! "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+  fail "installs from a clone with uncommitted edits"
+elif [ ! -f "$dir/house-rules/README.md" ]; then
+  fail "installs from a clone with uncommitted edits: no kit copied"
+elif grep -q UNCOMMITTED-EDIT "$dir/house-rules/README.md"; then
   fail "copies the committed kit, not uncommitted edits in its clone"
 else
   pass "copies the committed kit, not uncommitted edits in its clone"
