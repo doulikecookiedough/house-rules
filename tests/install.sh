@@ -47,9 +47,14 @@ new_repo() {
   printf '%s\n' "$dir"
 }
 
-# Every file's checksum, so a test can tell whether anything changed.
+# Every path, and every readable file's checksum, so a test can tell whether
+# anything was added, removed or changed, folders and links included.
 snapshot() {
-  (cd "$1" && find . -path ./.git -prune -o -type f -exec cksum {} + | sort)
+  (
+    cd "$1"
+    find . -path ./.git -prune -o -print | sort
+    find . -path ./.git -prune -o -type f -exec cksum {} + 2>/dev/null | sort
+  ) || true
 }
 
 # A refusal fails, says why in one line, and changes nothing.
