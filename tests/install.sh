@@ -19,8 +19,12 @@ repo_root=$(cd "$(dirname "$0")/.." && pwd -P)
 sh_cmd=${TEST_SH:-sh}
 
 # Everything happens in a temporary folder, removed however the tests end.
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
+# Its name has a space in it, so every test also checks that paths with
+# spaces are quoted.
+base=$(mktemp -d)
+trap 'chmod -R u+w "$base" 2>/dev/null; rm -rf "$base"' EXIT
+work="$base/with space"
+mkdir "$work"
 
 # The tests run the script being written against a clone of the kit, so the
 # kit's state, committed or not, is whatever a test makes it.
