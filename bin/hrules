@@ -119,7 +119,7 @@ install_kit() {
   # reaches another repository.
   kit_branch=$(git -C "$kit_repo" symbolic-ref -q --short HEAD) || kit_branch=""
   [ "$kit_branch" = main ] ||
-    refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; install copies only main, so unmerged work never reaches another repository (switch with: git -C $kit_repo switch main)"
+    refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; install copies only main, so unmerged work never reaches another repository (switch with: git -C '$kit_repo' switch main)"
 
   [ -d "$target_arg" ] || refuse "$target_arg is not a folder"
   target=$(cd "$target_arg" && pwd -P)
