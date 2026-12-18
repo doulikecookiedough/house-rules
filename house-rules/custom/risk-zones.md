@@ -8,7 +8,7 @@ Nothing in this repository is red: it holds no records, money or access.
 |---|---|---|
 | `collaboration.md`, `profiles/`, `rules/`, `skills/`, `standards/`, `templates/` | Yellow | Changes how every agent behaves |
 | `README.md` in the kit | Yellow | Changes where agents look |
-| `AGENTS.md` at the repository root | Yellow | Points every agent at the kit |
+| `AGENTS.md` and any other agent instruction file at the repository root | Yellow | Points every agent at the kit |
 | `custom/` | Yellow | Changes this repository's own rules |
 | `LESSONS.md` | Green | Records history; no agent acts on it |
 | Typo and broken-link fixes anywhere | Green | Changes no meaning |
