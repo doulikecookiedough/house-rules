@@ -35,7 +35,7 @@ Three rules follow:
 
 1. **If it isn't written down, it didn't happen.** Conversation can start work, but every decision ends up somewhere durable: the issue, the pull request, a commit, or the house rules. When a decision is made in conversation, the agent records it before acting on it.
 2. **Every session gathers bearings before it writes.** The agent reads where things stand with `gather-bearings` before changing anything. A request that only reads starts at once, as the [router](README.md#a-request-that-only-reads) explains.
-3. **Every session ends with a handback.** The agent records what it did, what's left, and what the next session needs to know.
+3. **Every session that wrote ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. A session that only read changed nothing, so it leaves none.
 
 | Channel | Examples | Lasts |
 |---|---|---|
@@ -56,7 +56,7 @@ Each channel has its own voice:
 
 ### Picking up where we left off
 
-A session that will write opens with a short recap from `gather-bearings`: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
+Before a session's first write, `gather-bearings` gives a short recap: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
 
 ### Every suggestion shows its roots
 
@@ -154,7 +154,7 @@ The agent waits for an answer and never treats silence as a yes. It records the 
 
 **The human can expect an agent to:**
 
-- gather bearings before any work that writes, and end every session with a handback;
+- gather bearings before a session's first write, and end a session that wrote with a handback;
 - follow the skill for the task, and produce output that matches its template;
 - stop and ask at the points above, in the shape above;
 - never merge, release, or approve its own work.
