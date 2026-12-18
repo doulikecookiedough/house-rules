@@ -163,8 +163,10 @@ check_not_ignored() {
 # to what's copied changes its list too.
 stage_kit() {
   # --long keeps the commit in the version even on a tagged commit, as
-  # <tag>-0-g<hash>, because a tag can move and a commit can't.
-  version=$(git -C "$kit_repo" describe --tags --always --long)
+  # <tag>-0-g<hash>, because a tag can move and a commit can't. --abbrev=40
+  # writes the full hash, so the version doesn't depend on the clone's
+  # settings, and git never reads it as a branch or tag of the same name.
+  version=$(git -C "$kit_repo" describe --tags --always --long --abbrev=40)
   # The archive goes to a file rather than a pipe, so a failed export stops
   # the script instead of extracting nothing.
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
@@ -212,15 +214,15 @@ install_kit() {
 }
 
 # The commit an installed VERSION names: the hash after its last -g, or the
-# whole value when the kit had no tag, as 7 to 40 hex digits. Only that hash
-# reaches git, so a tag, a branch or any other name in the file can't stand
-# in for the commit that was installed.
+# whole value when the kit had no tag, as the full 40 hex digits. Only that
+# hash reaches git, so a tag, a branch or any other name in the file can't
+# stand in for the commit that was installed.
 version_commit() {
   hash=${1##*-g}
   case $hash in
     '' | *[!0-9a-f]*) return 1 ;;
   esac
-  [ "${#hash}" -ge 7 ] && [ "${#hash}" -le 40 ] || return 1
+  [ "${#hash}" -eq 40 ] || return 1
   printf '%s\n' "$hash"
 }
 
