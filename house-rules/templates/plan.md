@@ -5,9 +5,9 @@ A plan shapes what to build and why, before any issue exists. It stays a proposa
 ## Where it goes
 
 - **While it is being reviewed,** the plan lives in the conversation.
-- **Once approved,** `write-issue` records it straight away:
-  - **one slice:** the plan becomes that issue;
-  - **several slices:** a parent issue holds the plan, and each slice becomes its own issue, linked to the parent.
+- **Once approved,** `write-issue` records it straight away, as in [From a plan](issue.md#from-a-plan):
+  - **one slice:** the plan becomes that issue
+  - **several slices:** a parent issue holds the plan, and each slice becomes its own issue, linked to the parent
 
 ## Template
 

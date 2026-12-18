@@ -36,14 +36,14 @@ When the work involves a flow, a lifecycle, a race or a structure.
 - **"Done when" lists outcomes, not activities,** as in a plan. *Known as: acceptance criteria.*
 - **An open decision** is marked "Open", with a recommendation. Until it is settled, the issue isn't ready to build.
 
-## A parent issue
+## From a plan
 
-When a plan has several slices, a parent issue holds the approved plan word for word, with two changes:
+An approved plan becomes issues word for word, apart from these changes:
 
-- **the title replaces the plan's heading;**
-- **the slice table gains an Issue column,** linking each slice to its own issue.
-
-Each decision also records its answer, as in any issue. The parent carries no zone label: it is never built, and its table shows each slice's zone.
+- **The title replaces the plan's heading.**
+- **Decisions needed becomes Decisions,** and each decision records its answer.
+- **One slice:** the slice's row becomes the fact lines, with its zone on the Zone line and its dependencies on the Depends on line. The Slices table goes.
+- **Several slices:** the plan becomes a parent issue, and its slice table gains an Issue column linking each slice to its own issue. The parent carries no zone label: it is never built, and its table shows each slice's zone.
 
 ## Ready to build
 
