@@ -20,7 +20,7 @@ What changes, told as the next part of the story: how it will work, the choices 
 
 - **The title states the goal,** so the body doesn't repeat it.
 - **The description tells the story** in as many paragraphs as it needs, from what exists and why it needs to change to what changes. A reader can follow it from start to finish, because its sentences carry the "so" and the "because" that a list of points loses. Most issues need two or three paragraphs, and a larger one takes more.
-- **A settled choice is part of the story,** stated as how the thing works, with its reason. A question still open becomes a task, such as "Confirm with finance whether…", or is settled before the issue is ready to build.
+- **A question still open becomes a task,** such as "Confirm with finance whether…", or is settled before the issue is ready to build. A settled one is part of the story, as [Writing](../standards/writing.md) describes.
 - **Related issues are linked in the sentence they relate to:** the parent, anything that must merge first, and any issue that covers something a reader would expect to find here.
 - **The checklist is the work:** one item for each piece, concrete enough that someone can check it's done, and nothing else. "Work on the logo" can't be checked, while "Show the uploaded logo on the settings page" can. *Known as: acceptance criteria.*
 - **A diagram follows the paragraph it explains,** when the work involves a flow, a lifecycle, a race or a structure, following the [diagram standards](../standards/diagrams.md).
