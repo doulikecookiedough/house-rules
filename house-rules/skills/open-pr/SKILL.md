@@ -23,7 +23,7 @@ Check the whole [Definition of Done](../../rules/done.md), including the review'
 ## 3. Draft the text
 
 - **Write it in the shape of the [pull request template](../../templates/pull-request.md).**
-- **The review's outcome** comes from the conversation, or from the handback when the session has changed.
+- **From the review,** only a P1 and how it was resolved goes into the text. The rest stays in the review.
 - **Check it against the template's test:** someone a year from now, with only this pull request and its issue, can explain why the change was needed and why it is built this way.
 
 ## 4. Show the text, then stop
