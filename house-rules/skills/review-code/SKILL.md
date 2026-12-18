@@ -6,7 +6,7 @@ description: Review a change independently against its issue and the house rules
 # Review code
 
 **Starts from:** a branch from [`implement-issue`](../implement-issue/SKILL.md) that meets the Definition of Done apart from the review, an adoption branch from [`adopt-kit`](../adopt-kit/SKILL.md), or an open pull request the human names.
-**Hands to:** [`open-pr`](../open-pr/SKILL.md) once nothing blocking is left, or back to [`implement-issue`](../implement-issue/SKILL.md) to answer the findings.
+**Hands to:** [`open-pr`](../open-pr/SKILL.md) once nothing blocking is left, or back to [`implement-issue`](../implement-issue/SKILL.md) to answer the findings, or to [`adopt-kit`](../adopt-kit/SKILL.md) for an adoption.
 
 This skill reads and reports. It never changes the code: the builder fixes what the review finds.
 
