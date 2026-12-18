@@ -8,7 +8,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 **Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
-This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels.
+This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself and carrying out what the human settles in step 4, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels.
 
 ## 1. Read the kit
 
@@ -46,7 +46,7 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
 
 ## 4. Point the instruction files at the kit
 
-- **Add the pointer block where it's missing,** above everything else in the instruction file of each agent tool the team uses, creating that file if it doesn't exist yet. A file that already has the block is left alone, so adopting twice adds nothing.
+- **Add the pointer block where it's missing,** above everything else in the instruction file of each agent tool the team uses, creating that file if it doesn't exist yet. A file that already has the block is left alone, so adopting twice adds nothing. A file one person keeps outside version control gets no block, and an instruction file for a tool no one uses any more is listed for the human.
 
   ```markdown
   <!-- house-rules:start -->
@@ -54,7 +54,11 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
   <!-- house-rules:end -->
   ```
 
-- **Change nothing else at the root.** List each place where the repository's working rules disagree with the kit, quoting both, and the human settles each one. A rule specific to this repository goes in `custom/`, a personal preference in `~/.house-rules/profile.md`, and a change to another file becomes an issue.
+- **List each disagreement, and change nothing else at the root without a yes.** Quote both sides of each place where the repository's working rules disagree with the kit. The human settles each one, and the agent carries out the answer:
+  - a rule specific to this repository goes in a new file in `custom/`, which the router reads with the profiles
+  - a personal preference goes in the human's own `~/.house-rules/profile.md`
+  - a line the kit replaces comes out of the instruction file
+  - anything else becomes an issue, on this repository, or on house-rules' own for a change to the kit
 
 *Known as: a [single source of truth](https://en.wikipedia.org/wiki/Single_source_of_truth). Each tool reads its own instruction file, and every file points to the same kit, so no copy can drift from the others.*
 
