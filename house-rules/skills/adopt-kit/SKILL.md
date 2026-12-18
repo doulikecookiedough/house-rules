@@ -18,7 +18,7 @@ Read the whole kit, starting at the [router](../../README.md). The drafts follow
 
 The survey only reads: it installs nothing, commits nothing and creates nothing.
 
-- **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, the default branch, and the labels the tracker already has.
+- **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, the base branch that pull requests target, and the labels the tracker already has. The base branch is usually the default branch, and recent pull requests show whether it is.
 - **Its history:** every commit message, with how often each prefix is used and when it was last used, so an older spelling still in use isn't missed.
 - **Its code:** the folders and what lives in each, and the parts that hold records, money or access, or that are hard to undo.
 - **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes. Where the checks can't be run here, recent CI runs give their times.
@@ -26,9 +26,9 @@ The survey only reads: it installs nothing, commits nothing and creates nothing.
 
 ## 3. Draft `custom/`, one file at a time
 
-Fetch, then branch from the freshly fetched default branch. Draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
+Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
 
-The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit.
+The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
 Each file is short, and its shape is the one below, because a copied kit doesn't include house-rules' own.
 
@@ -84,11 +84,12 @@ A newer kit replaces every file in `house-rules/` except `custom/`, which belong
 
 | Step | Command |
 |---|---|
-| The remote's name | `git remote get-url origin` |
+| The repository's `owner/name` | `git remote get-url origin` |
 | The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
+| The branches recent pull requests target | `gh pr list --state all --limit 10 --json baseRefName` |
 | Every commit message, with its date | `git log --no-merges --format='%cs %s'` |
 | The CI workflows | `ls .github/workflows` |
 | Recent CI runs, then one run's step times | `gh run list --limit 5`, then `gh run view <run-id>` |
-| Branch from the default branch | `git switch --no-track -c chore-adopt-house-rules origin/<default branch>` |
+| Fetch, then branch from the base | `git fetch origin`, then `git switch --no-track -c chore-adopt-house-rules origin/<base>` |
 | Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
 | Check the labels | `gh label list --limit 100` |
