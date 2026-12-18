@@ -4,7 +4,7 @@ A review is an independent check of a change against its issue and the house rul
 
 ## Where it goes
 
-- **A branch before its pull request:** the conversation. `open-pr` summarises the outcome in the pull request body, and a handback carries it if the session ends first.
+- **A branch before its pull request:** the conversation. `open-pr` carries only a P1 into the pull request body, and a handback carries the review if the session ends first.
 - **An open pull request:** review comments on it, posted only after the human's yes.
 
 ## Template

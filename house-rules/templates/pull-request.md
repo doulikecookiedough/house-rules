@@ -26,10 +26,11 @@ Closes #<issue>.
 - **The text follows [Writing](../standards/writing.md).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
 - **The Summary has at most five bullets,** each a change in the imperative, like a commit line.
 - **What this does names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
-- **A P1 found in review, a departure from the approved plan, or a commit over five files** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
+- **A P1 found in review, a departure from the approved plan, a commit over five files or a new commit area** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
+- **What was seen working, where a test can't show it,** gets a sentence too, such as a page checked in the running app.
 - **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe. GitHub draws Mermaid diagrams in pull requests.
 - **After deploy is left out** when nothing needs doing.
-- **`Closes #<issue>` stays plain text,** so GitHub closes the issue when the pull request merges.
+- **`Closes #<issue>.` ends the body,** after what a reader checks first, and stays plain text so GitHub closes the issue when the pull request merges.
 
 ## Example
 
