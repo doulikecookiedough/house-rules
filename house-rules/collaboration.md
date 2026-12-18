@@ -116,7 +116,7 @@ stateDiagram-v2
     Delegated --> Autonomous: earned (not yet)
 ```
 
-- **Paired to delegated.** Once the hard parts are settled, the human can hand the rest to the agent. The switch is explicit. The agent writes a handoff into the issue covering the decisions made, the remaining scope, and what is out of scope, and the human confirms it. From then on the agent works from the issue, not from the conversation.
+- **Paired to delegated.** Once the hard parts are settled, the human can hand the rest to the agent. The switch is explicit. The agent updates the issue body with the decisions made and the remaining scope, including anything left out and why, and the human confirms it. From then on the agent works from the issue, not from the conversation.
 - **Delegated to paired.** When an agent reaches a stop condition, it asks, and work continues paired until the question is settled.
 
 ## Handing decisions back
