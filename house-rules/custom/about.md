@@ -4,4 +4,4 @@ The facts an agent needs about this repository before it works here. A repositor
 
 - **Repository:** `doulikecookiedough/house-rules`, as its `origin` remote names it
 - **Base branch:** `main`, the branch pull requests target
-- **Tracker:** GitHub issues, each with a zone label
+- **Tracker:** GitHub issues, with labels
