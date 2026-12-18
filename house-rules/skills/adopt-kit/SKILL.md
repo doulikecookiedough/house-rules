@@ -16,7 +16,7 @@ Read the whole kit, starting at the [router](../../README.md). The drafts follow
 
 ## 2. Survey the repository
 
-The survey only reads: it installs nothing, runs none of the repository's checks, commits nothing and creates nothing.
+The survey only reads: it installs nothing, runs none of the repository's checks without a yes, commits nothing and creates nothing.
 
 - **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, or the `upstream` remote's in a fork, the base branch that pull requests target, and the labels the tracker already has. The base branch is usually the default branch, and recent pull requests show whether it is.
 - **Its history:** every commit message, with how often each prefix is used and when it was last used, so an older spelling still in use isn't missed. Note the format too, such as a type like `feat` with a scope in brackets, or a trailer a check requires.
