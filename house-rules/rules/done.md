@@ -8,7 +8,7 @@ Work is done when it is ready to merge. This list is the bar every issue clears,
 - [ ] the full checks pass, following [Testing](../standards/testing.md) and the commands in `custom/checks.md`
 - [ ] a change that can be seen or run has been seen working, not only tested
 - [ ] documentation that describes the changed behaviour is updated
-- [ ] problems found outside the issue's scope are written up as issues, not fixed here
+- [ ] problems found beyond the issue are written up as issues, not fixed here
 - [ ] nothing is left uncommitted
 - [ ] the code review's findings are resolved
 
