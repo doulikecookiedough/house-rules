@@ -26,9 +26,11 @@ Everything else is read when a task needs it.
 
 ### A request that only reads
 
-When the human's request only reads, such as explaining a rule, reviewing a file or answering a question, it starts as soon as steps 1, 3 and 4 are done. Steps 2 and 5 wait until work is about to write, such as a build, a commit or anything published, or until the human asks for bearings. A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings. A session that only read ends with no handback, unless it leaves something the next session needs, such as a review or an open question. Writing that handback doesn't bring back steps 2 and 5.
+When the human's request only reads, such as explaining a rule, reviewing a file or answering a question, it starts as soon as steps 1, 3 and 4 are done. Steps 2 and 5 wait until work is about to write, such as a build, a commit or anything published, or until the human asks for bearings. A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings.
 
 Only reading means nothing is written, pushed or published. Reading files, the history, an issue or a pull request counts as reading. So do `git fetch` and running a check, when they leave the working tree as they found it, ignored files aside. A request that's unclear starts in full.
+
+A session that only read ends with no handback, unless it leaves something the next session needs, such as a review or an open question. Writing that handback doesn't bring back steps 2 and 5.
 
 *Known as: lazy initialization. The costly setup runs on first use, not at start-up, so a request that never writes never pays for it.*
 
