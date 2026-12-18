@@ -12,7 +12,7 @@ This skill is always paired. Everything it writes describes the repository, and 
 
 ## 1. Read the kit
 
-Read the [router](../../README.md), [Risk](../../rules/risk.md), [Commits](../../rules/commits.md) and [Testing](../../standards/testing.md), so the drafts follow the rules they feed.
+Read the whole kit, starting at the [router](../../README.md). The drafts follow [Risk](../../rules/risk.md), [Commits](../../rules/commits.md) and [Testing](../../standards/testing.md), and step 4 compares every rule in the kit with the repository's own.
 
 ## 2. Survey the repository
 
