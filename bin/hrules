@@ -32,8 +32,9 @@ refuse() {
 [ ! -L "$0" ] ||
   refuse "$0 is a link; put the kit's bin/ folder on PATH instead"
 
-# The kit's own repository is the folder above bin/.
-kit_repo=$(cd "$(dirname "$0")/.." && pwd -P)
+# The kit's own repository is the folder above bin/. `cd -P` follows a link to
+# the bin/ folder itself, so a linked folder on PATH still finds the kit.
+kit_repo=$(cd -P "$(dirname "$0")/.." && pwd -P)
 
 # The block each instruction file starts with. The markers let the script,
 # and later an update, find the block again without touching anything else.

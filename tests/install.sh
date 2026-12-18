@@ -146,6 +146,14 @@ ln -s "$hrules" "$work/linked-bin/hrules"
 dir=$(new_repo through-link)
 expect_refusal "refuses to run through a link" "$dir" "is a link; put the kit's bin/ folder on PATH" "$work/linked-bin/hrules"
 
+ln -s "$kit/bin" "$work/linked-folder"
+dir=$(new_repo through-linked-folder)
+if "$sh_cmd" "$work/linked-folder/hrules" install "$dir" >/dev/null 2>&1 && [ -d "$dir/house-rules" ]; then
+  pass "finds the kit through a linked bin/ folder"
+else
+  fail "finds the kit through a linked bin/ folder"
+fi
+
 mkdir -p "$work/loose/bin"
 cp "$hrules" "$work/loose/bin/hrules"
 expect_refusal "refuses when the folder above it isn't a kit clone" "$dir" "isn't a house-rules clone" "$work/loose/bin/hrules"
