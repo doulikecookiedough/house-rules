@@ -25,6 +25,8 @@ Each skill starts from what the one before it produced.
 flowchart TD
     idea(["New work, described by the human"]) --> plan["plan-work"]
     existing(["An existing issue"]) --> triage["triage-issues"]
+    copied(["A repository the kit was just copied into"]) --> adopt["adopt-kit"]
+    adopt -- "adoption merged" --> triage
     triage -- "needs shaping" --> plan
     plan -- "plan approved" --> write["write-issue"]
     write -- "human says start" --> implement["implement-issue"]
