@@ -81,18 +81,21 @@ The adoption is a change like any other: hand the branch to [`review-code`](../r
 
 ## Updating the kit
 
-A newer kit replaces every file in `house-rules/` except `custom/`, which belongs to this repository. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
+A newer kit replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and a file the newer kit no longer has is removed, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
 
 ## On GitHub
 
+`<base>` is the base branch the survey found.
+
 | Step | Command |
 |---|---|
-| The repository's `owner/name` | `git remote get-url origin` |
+| The repository's `owner/name` | `git remote get-url origin`, or `upstream` in a fork |
 | The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
 | The branches recent pull requests target | `gh pr list --state all --limit 10 --json baseRefName` |
-| Every commit message, with its date | `git log --no-merges --format='%cs %s'` |
+| How often each prefix is used | `git log --no-merges --format=%s \| sed -n 's/^\([a-z-]*\)[(:].*/\1/p' \| sort \| uniq -c \| sort -rn` |
+| When a prefix was last used | `git log --no-merges -1 --format=%cs -E --grep='^<prefix>[(:]'` |
 | The CI workflows | `ls .github/workflows` |
-| Recent CI runs, then one run's step times | `gh run list --limit 5`, then `gh run view <run-id>` |
+| Recent CI runs, then one run's job times | `gh run list --limit 5`, then `gh run view <run-id>` |
 | Fetch, then branch from the base | `git fetch origin`, then `git switch --no-track -c chore-adopt-house-rules origin/<base>` |
 | Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
 | Check the labels | `gh label list --limit 100` |
