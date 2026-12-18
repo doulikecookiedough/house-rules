@@ -159,6 +159,16 @@ else
   fail "installs into the folder named, whatever CDPATH says"
 fi
 
+adopted=$(new_repo adopted)
+mkdir -p "$adopted/bin" "$adopted/house-rules"
+cp "$hrules" "$adopted/bin/hrules"
+printf '# Kit\n' > "$adopted/house-rules/README.md"
+printf 'abc1234\n' > "$adopted/house-rules/VERSION"
+git -C "$adopted" add bin house-rules
+git_test -C "$adopted" commit -q -m "adopt the kit"
+dir=$(new_repo from-adopted)
+expect_refusal "refuses to install from a repository that adopted the kit" "$dir" "adopted house-rules" "$adopted/bin/hrules"
+
 if "$sh_cmd" "$hrules" >/dev/null 2>&1; then
   fail "shows usage without a command: it went ahead"
 else

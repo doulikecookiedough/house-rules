@@ -100,6 +100,12 @@ install_kit() {
   git -C "$kit_repo" cat-file -e HEAD:house-rules/README.md 2>/dev/null ||
     refuse "the folder above hrules, $kit_repo, isn't a house-rules clone"
 
+  # A repository that adopted the kit has house-rules/ too, but its copy is its
+  # own, with a VERSION file the install wrote. The kit itself never has one.
+  if git -C "$kit_repo" cat-file -e HEAD:house-rules/VERSION 2>/dev/null; then
+    refuse "the folder above hrules, $kit_repo, adopted house-rules; install from a clone of the kit itself"
+  fi
+
   # Only the kit's main branch is installed, so work not yet merged never
   # reaches another repository.
   kit_branch=$(git -C "$kit_repo" symbolic-ref -q --short HEAD) || kit_branch=""
