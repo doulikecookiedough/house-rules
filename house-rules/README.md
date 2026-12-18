@@ -45,7 +45,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 ### Example: an existing issue
 
 1. **"Triage the open issues."** `triage-issues` shows a table of twelve issues, each with a zone, a verdict and any gaps. One yes labels them and leaves a triage note on each.
-2. **"Let's do #18."** Its verdict was "needs work", because it has no "Done when". `plan-work` starts from #18 and fills the gap with the human, and `write-issue` updates #18 in place once the human approves the new text.
+2. **"Let's do #18."** Its verdict was "needs work", because it has no checklist. `plan-work` starts from #18 and fills the gap with the human, and `write-issue` updates #18 in place once the human approves the new text.
 3. From there, the work continues as in the first example, from step 3.
 
 ## I need to…
@@ -55,8 +55,9 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
+| Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards/writing.md) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
-| Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
+| Change an issue | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules/done.md) |
 | Write code: what matters, in order | [Code](standards/code.md) |

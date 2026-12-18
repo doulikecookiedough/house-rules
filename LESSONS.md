@@ -4,6 +4,30 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-17 · Issues carried detail they didn't need
+
+- **What happened:** A second rewrite of the open issues dropped six details, even with a rule to compare the old and new bodies item by item. Only two mattered: a step that must not run twice, and the order two issues merge in. The other four were detail the builder settles while building, or that the Definition of Done already checks. A "scope" kept as a concept had invited issues to list everything.
+- **Why it mattered:** Every detail in an issue is one more thing a rewrite can lose and a reader must hold, and the details that matter get lost among the ones that don't.
+- **What changed:** An issue holds the what and the why, plus anything the builder can't safely decide alone, and the kit no longer speaks of scope. See the [issue template](house-rules/templates/issue.md#template).
+
+## 2026-12-17 · The templates outgrew the records they came from
+
+- **What happened:** Each round of building the kit gave a real concern its own section in the issue and pull request templates: the zone, the dependencies, decisions, a diagram, the review and flags. Rewritten into that shape, an issue told its solution twice and set three lists side by side, and the human found it harder to read than the plain records the format began as.
+- **Why it mattered:** A reader had to put the story back together, and couldn't tell which list was the work. A template that is hard to read makes every record written from it hard to read.
+- **What changed:** An issue tells its story in paragraphs and ends with one checklist of the work. A pull request has a Summary and What this does. A concern gets a sentence in the story rather than a section of its own. See the [issue template](house-rules/templates/issue.md#template).
+
+## 2026-12-17 · Comments on issues became noise
+
+- **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
+- **Why it mattered:** Each comment was one more thing to scan before reaching the current state, and one of them was wrong without anyone noticing.
+- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
+
+## 2026-12-17 · A rewritten issue lost part of its scope
+
+- **What happened:** Moving the open issues into a new layout replaced one issue's list of parts with two paragraphs of prose, and seven parts of its scope fell out. A comment on the issue said the scope was unchanged. A separate review found the loss by comparing the old body with the new one.
+- **Why it mattered:** The issue is the brief a stateless builder works from. A part missing from it is never built, and a review against the issue doesn't notice.
+- **What changed:** The pieces of the work live in the issue's checklist, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
+
 ## 2026-12-16 · A rule contradicted the router
 
 - **What happened:** Adding the one-area rule exposed a line in the kit's README that required a new file and its router row to land in the same commit, which is exactly the bundling the new rule forbids.

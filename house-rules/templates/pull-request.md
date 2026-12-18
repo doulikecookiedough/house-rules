@@ -12,30 +12,25 @@ It is a record, so it is precise and impersonal and carries no meta-commentary.
 
 ```markdown
 ## Summary
-- what changes, and for whom, in at most five bullets
+- What changes, in the imperative, like a commit line
 
 ## What this does
-**The problem:** why this was needed, and for whom, linking the issue.
-**The approach:** how it solves the problem, and why this approach over the others considered.
-**Decisions:** each decision made along the way, with its reason.
-**Zone:** green, yellow or red, and why.
-**Diagram:** for a flow, a lifecycle, a race or a structure.
+Why this was needed and how it is built, one paragraph for each part of the change. Each paragraph says what changed and why it works this way, including the options not taken, and links the issues that cover related work.
 
-## Review and checks
-- **Review:** what was fixed, what was declined and why, and any P1 with how it was resolved.
-- **Checks:** the full checks that ran, and what was seen working.
-- **Flags:** a commit over five files, a new commit area, or a departure from the approved plan, each with its reason.
+## After deploy
+Anything someone must do once it ships, and how to check that it worked.
 
-## Follow-ups
-- each issue opened for a problem outside this change
-
-Closes #<issue>
+Closes #<issue>.
 ```
 
-- **The Summary can be read in ten seconds,** and the full story sits below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
-- **The approach names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
-- **The Diagram line follows the [diagram standards](../standards/diagrams.md)** and is left out when nothing calls for one. GitHub draws Mermaid diagrams in pull requests.
-- **A line with nothing to report reads "None".**
+- **The text follows [Writing](../standards/writing.md).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
+- **The Summary has at most five bullets,** each a change in the imperative, like a commit line.
+- **What this does names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
+- **A P1 found in review, a departure from the approved plan, a commit over five files or a new commit area** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
+- **What was seen working, where a test can't show it,** gets a sentence too, such as a page checked in the running app.
+- **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe. GitHub draws Mermaid diagrams in pull requests.
+- **After deploy is left out** when nothing needs doing.
+- **`Closes #<issue>.` ends the body,** after what a reader checks first, and stays plain text so GitHub closes the issue when the pull request merges.
 
 ## Example
 
@@ -43,15 +38,14 @@ Closes #<issue>
 Feature-31: Add invoice PDF downloads
 
 ## Summary
-- Customers can download any issued invoice as a PDF from the invoice page.
-- The PDF is built from the stored invoice, so it always matches what was billed.
+- Add a Download PDF button to each issued invoice's page
+- Build the PDF from the stored invoice at each download
+- Refuse downloads of cancelled invoices and of other customers' invoices
 
 ## What this does
-**The problem:** Customers asked support for copies of their invoices, which staff exported by hand (#31).
-**The approach:** The existing invoice renderer builds the PDF from the stored invoice at each download. Storing a generated PDF was considered and rejected: every stored copy would need regenerating whenever the invoice layout changed.
-**Decisions:** Cancelled invoices can't be downloaded, as recorded in #31.
-**Zone:** yellow. Changes a page customers rely on.
-**Diagram:**
+Customers asked support for copies of their invoices, which staff exported by hand. Each issued invoice's page now has a Download PDF button, open only to the customer the invoice belongs to. A cancelled invoice can't be downloaded, because it no longer stands as a bill.
+
+The existing invoice renderer builds the PDF from the stored invoice each time it is downloaded, so it always matches what was billed. Storing a generated PDF was considered and rejected: every stored copy would need regenerating whenever the invoice layout changed. A download is checked before anything is rendered:
 
 ```mermaid
 flowchart LR
@@ -60,13 +54,7 @@ flowchart LR
     check -- no --> refused["Refused"]
 ```
 
-## Review and checks
-- **Review:** one round. Added a test for an invoice that runs onto a second page; renamed `render_doc` to `render_invoice_pdf`; cancelled invoices are refused, as the issue now records.
-- **Checks:** the full checks pass, and a three-page invoice was downloaded and opened in the running app.
-- **Flags:** None.
+Nothing is rendered for a request that fails the check. The invoice list still loads every invoice at once, which is #34.
 
-## Follow-ups
-- #34 The invoice list loads every invoice at once.
-
-Closes #31
+Closes #31.
 ````

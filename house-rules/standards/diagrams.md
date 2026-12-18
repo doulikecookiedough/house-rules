@@ -32,7 +32,7 @@ A diagram is required whenever one of these is explained, whether in an issue, a
 - **Use the names from the code and the issue,** so the diagram and the code can be matched.
 - **Keep labels short.** Detail goes in the prose around the diagram.
 - **Highlight the one thing that matters,** such as the window in which a race happens.
-- **Frame every diagram with prose.** A line before it says what it shows, and a line after it gives the takeaway. A diagram supports an explanation and never replaces one.
+- **Frame every diagram with prose.** It follows the paragraph it explains, or sits in a record's own Diagram section. Either way, a line before it says what it shows, and a line after it gives the takeaway. A diagram supports an explanation and never replaces one.
 
 ## Example: a race condition
 

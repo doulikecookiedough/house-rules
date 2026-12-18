@@ -38,7 +38,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 - **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards/code.md#reuse-or-refactor).
 - **List the commits,** following [Commits](../../rules/commits.md): for each one, its area, its description, the files it touches and its test.
 - **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
-- **A change of scope or a decision is recorded,** in the issue, following [Changing an issue](../../templates/issue.md#changing-an-issue). Anything beyond the issue's scope is a reason to stop and ask.
+- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../templates/issue.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
 
 ## 4. Build one commit at a time
 
@@ -55,7 +55,7 @@ Teaching stays light while building: the concept behind a choice, named in a lin
 ## 5. Finish
 
 - **Read the whole diff as one change** before handing over, asking the questions `review-code` asks first: the approach, the fit, anything missing, and whether it reads as one change.
-- **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each "Done when" in the issue as it is met.
+- **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each item on the issue's checklist as it is done.
 - **Hand over to `review-code`,** run by a different agent that reads only the issue and the diff.
 
 ## Answering a review
@@ -81,7 +81,7 @@ Leave a [handback](../../templates/handback.md) on the issue. The commits show w
 | Check for uncommitted work | `git status` |
 | Fetch the base | `git fetch origin` |
 | Branch from the base | `git switch --no-track -c <branch> origin/<base>` |
-| Tick a "Done when" in the issue | `gh issue edit <number> --body-file <file>` |
+| Tick an item on the issue's checklist | `gh issue edit <number> --body-file <file>` |
 | Leave a handback | `gh issue comment <number> --body-file <file>` |
 | Push fixes to an open pull request | `git push` |
 
