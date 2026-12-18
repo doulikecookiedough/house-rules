@@ -94,16 +94,18 @@ install_kit() {
   [ ! -e "$target/house-rules" ] ||
     refuse "$target already has house-rules"
 
-  # With nothing uncommitted, the install's changes are the only changes, so
-  # the developer can review them, or undo them all with git.
+  # With nothing uncommitted, the copied kit is the only change, so it's all
+  # the developer reviews, and adopt-kit can start its branch from here.
   [ -z "$(git -C "$target" status --porcelain --untracked-files=normal)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
 
   # A kit file git ignores never reaches a commit, so a fresh clone wouldn't
   # have it. Git is asked about every file the install would add, so a pattern
-  # such as *.md is caught as well as house-rules/. check-ignore exits 0 when
-  # something is ignored and 1 when nothing is. Any other status means git
-  # couldn't answer, and a check that couldn't run hasn't passed.
+  # such as *.md is caught as well as house-rules/. Those are the files the
+  # copy below keeps: the committed kit without custom/, plus VERSION.
+  # check-ignore exits 0 when something is ignored and 1 when nothing is. Any
+  # other status means git couldn't answer, and a check that couldn't run
+  # hasn't passed.
   status=0
   ignored=$(
     { git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
@@ -128,7 +130,8 @@ install_kit() {
   # Copy the kit as committed, not as it sits on disk, so an edit not yet
   # committed in the kit's clone never reaches another repository. custom/
   # stays behind: it describes the kit's own repository, and the new one
-  # writes its own when it adopts the kit.
+  # writes its own when it adopts the kit. The ignore check above asks about
+  # the same files, so a change to what's copied changes its list too.
   version=$(git -C "$kit_repo" describe --tags --always)
 
   # Build the copy beside its final place, then rename it in one step, so an
