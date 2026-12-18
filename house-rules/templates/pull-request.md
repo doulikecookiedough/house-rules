@@ -15,7 +15,7 @@ It is a record, so it is precise and impersonal and carries no meta-commentary.
 - What changes, in the imperative, like a commit line
 
 ## What this does
-Why this was needed and how it is built, one paragraph for each part of the change. Each paragraph says what changed and why it works this way, including the options not taken, and links the issues that cover related work.
+Why this was needed, and what changes, as a reader who wasn't there would meet it. Then why it's built this way, including the options not taken, with related issues linked where they matter.
 
 ## After deploy
 Anything someone must do once it ships, and how to check that it worked.
