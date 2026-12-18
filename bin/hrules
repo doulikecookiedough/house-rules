@@ -36,74 +36,22 @@ refuse() {
 # the bin/ folder itself, so a linked folder on PATH still finds the kit.
 kit_repo=$(cd -P "$(dirname "$0")/.." && pwd -P)
 
-# The block each instruction file starts with. The markers let the script,
-# and later an update, find the block again without touching anything else.
-pointer='<!-- house-rules:start -->
-This repository follows house-rules. At the start of every session, read `house-rules/README.md` and follow it. Where this file and house-rules disagree, ask before acting.
-<!-- house-rules:end -->'
-
 # Quote a path for a command the developer will paste, so a space or an
 # apostrophe in it survives.
 quote() {
   printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
 }
 
-# A failure after writing has started says what went wrong. The cleanup
-# below then says how to undo the rest.
-stop() {
-  printf 'hrules: %s\n' "$1" >&2
-  exit 1
-}
-
-# Remove whatever temporary file or folder is in use when the script ends,
-# however it ends. If it stops after the kit is in place, it also gives the
-# commands that undo the install, which are safe because the repository had
-# nothing uncommitted before it began.
+# Remove the staging folder if the script ends before the kit is in place,
+# however it ends.
 staging=""
-tmp=""
-installed_into=""
 cleanup() {
-  status=$?
   if [ -n "$staging" ]; then rm -rf "$staging"; fi
-  if [ -n "$tmp" ]; then rm -f "$tmp"; fi
-  if [ "$status" -ne 0 ] && [ -n "$installed_into" ]; then
-    where=$(quote "$installed_into")
-    printf 'hrules: the install stopped partway; undo it with: git -C %s restore . && git -C %s clean -fd -- house-rules AGENTS.md\n' \
-      "$where" "$where" >&2
-  fi
 }
 trap cleanup EXIT
 # Some shells, dash among them, skip the EXIT trap when a signal stops the
 # script, so each signal leaves through `exit`, which runs it.
 trap 'exit 1' HUP INT TERM
-
-# Put the block at the top of a file, or create the file holding just the
-# block. The new content goes into a temporary file in the same folder, its
-# size is checked, and only then is it renamed over the original, so the
-# original is replaced whole or not at all. This is called as a plain command,
-# never as an `if` condition, because the shell ignores `set -e` inside a
-# condition, and a failed write would then carry on unnoticed.
-write_pointer() {
-  file=$1
-  # The .hrules. in the name marks the file as the installer's, for anyone
-  # who finds one left behind.
-  tmp=$(mktemp "$file.hrules.XXXXXX")
-  if [ -f "$file" ]; then
-    # Copying the original first gives the new file its permissions.
-    cp -p "$file" "$tmp"
-    { printf '%s\n\n' "$pointer"; cat "$file"; } > "$tmp"
-    expected=$(( $(printf '%s\n\n' "$pointer" | wc -c) + $(wc -c < "$file") ))
-  else
-    chmod "$(printf '%o' $(( 0666 & ~$(umask) )))" "$tmp"
-    printf '%s\n' "$pointer" > "$tmp"
-    expected=$(( $(printf '%s\n' "$pointer" | wc -c) ))
-  fi
-  written=$(( $(wc -c < "$tmp") ))
-  [ "$written" -eq "$expected" ] ||
-    stop "couldn't write $file in full, so it is unchanged"
-  mv "$tmp" "$file"
-  tmp=""
-}
 
 install_kit() {
   [ "$#" -le 1 ] || usage
@@ -146,39 +94,6 @@ install_kit() {
   [ ! -e "$target/house-rules" ] ||
     refuse "$target already has house-rules"
 
-  # Decide which instruction files will carry the pointer before writing
-  # anything. Only a file git tracks can: an edit to an ignored file couldn't
-  # be reviewed, and rewriting a link would turn it into a copy. A link to the
-  # other instruction file is fine, because that file carries the block.
-  carriers=""
-  skipped=""
-  for name in CLAUDE.md AGENTS.md; do
-    path="$target/$name"
-    if [ -L "$path" ]; then
-      case $(ls -l "$path" | sed 's/.* -> //') in
-        CLAUDE.md | ./CLAUDE.md | AGENTS.md | ./AGENTS.md) ;;
-        *) skipped="$skipped $name" ;;
-      esac
-    elif [ -e "$path" ]; then
-      if git -C "$target" check-ignore -q -- "$name"; then
-        skipped="$skipped $name"
-      else
-        [ -f "$path" ] && [ -r "$path" ] && [ -w "$path" ] ||
-          refuse "$path can't be read and written"
-        carriers="$carriers $name"
-      fi
-    fi
-  done
-
-  # With no tracked file to carry it, the pointer goes in a new AGENTS.md,
-  # unless something already holds that name.
-  create_agents=""
-  if [ -z "$carriers" ]; then
-    [ ! -e "$target/AGENTS.md" ] && [ ! -L "$target/AGENTS.md" ] ||
-      refuse "$target/AGENTS.md exists but can't carry the pointer; add it to a tracked instruction file by hand"
-    create_agents=yes
-  fi
-
   # With nothing uncommitted, the install's changes are the only changes, so
   # the developer can review them, or undo them all with git.
   [ -z "$(git -C "$target" status --porcelain --untracked-files=normal)" ] ||
@@ -202,34 +117,12 @@ install_kit() {
   rm -rf "$staging/house-rules/custom"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
   mv "$staging/house-rules" "$target/house-rules"
-  installed_into=$target
   rm -rf "$staging"
   staging=""
-
-  # Point the instruction files at the kit, since tools load these at the
-  # start of a session. Only the block is added: the rest of each file stays
-  # the repository's own.
-  pointed=""
-  for name in $carriers; do
-    if ! grep -q '<!-- house-rules:start -->' "$target/$name"; then
-      write_pointer "$target/$name"
-      pointed="$pointed $name"
-    fi
-  done
-  if [ -n "$create_agents" ]; then
-    write_pointer "$target/AGENTS.md"
-    pointed=" AGENTS.md (new)"
-  fi
 
   # Say what changed and what comes next. Nothing is committed, and it stays
   # that way: adopt-kit reviews the install and commits it on its own branch.
   printf '%s\n' "Installed house-rules $version into $target/house-rules."
-  if [ -n "$pointed" ]; then
-    printf '%s\n' "Added the house-rules pointer to:$pointed."
-  fi
-  if [ -n "$skipped" ]; then
-    printf '%s\n' "Left alone, because git ignores it or it links elsewhere:$skipped."
-  fi
   printf '%s\n' "Nothing is committed. Leave it that way: adopt-kit commits the kit on its own branch."
   printf '%s\n' "Next: start an agent session here and say \"gather your bearings\". It will offer to adopt the kit."
 }

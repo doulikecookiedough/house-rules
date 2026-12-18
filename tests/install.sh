@@ -236,93 +236,22 @@ else
   pass "copies the committed kit, not uncommitted edits in its clone"
 fi
 
-# --- Pointing the instruction files at the kit --------------------------------
+# --- Leaving the root alone -----------------------------------------------------
 
-marker='<!-- house-rules:start -->'
+# The install only adds house-rules/. The repository's own instruction files
+# are adopt-kit's to change, on its own branch.
+dir=$(new_repo has-instructions)
+printf '# Claude\n' > "$dir/CLAUDE.md"
+printf '# Agents\n' > "$dir/AGENTS.md"
+git -C "$dir" add CLAUDE.md AGENTS.md
+git_test -C "$dir" commit -q -m "add both"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+check "changes nothing outside house-rules/" \
+  '[ "$(git -C "$dir" status --porcelain --untracked-files=normal)" = "?? house-rules/" ] && [ "$(cat "$dir/CLAUDE.md")" = "# Claude" ] && [ "$(cat "$dir/AGENTS.md")" = "# Agents" ]'
 
 dir=$(new_repo no-instructions)
 "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "creates AGENTS.md with the pointer when there is no instruction file" \
-  '[ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ] && grep -q house-rules/README.md "$dir/AGENTS.md"'
-
-dir=$(new_repo has-claude)
-printf '# Rules\n\nBe kind.\n' > "$dir/CLAUDE.md"
-git -C "$dir" add CLAUDE.md
-git_test -C "$dir" commit -q -m "add CLAUDE.md"
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "puts the pointer at the top of an existing CLAUDE.md, and keeps the rest" \
-  '[ "$(head -n 1 "$dir/CLAUDE.md")" = "$marker" ] && [ "$(tail -n 3 "$dir/CLAUDE.md")" = "$(printf "# Rules\n\nBe kind.")" ] && [ ! -e "$dir/AGENTS.md" ]'
-
-dir=$(new_repo has-both)
-printf '# Claude\n' > "$dir/CLAUDE.md"
-printf '%s\n\n# Agents\n' "$marker" > "$dir/AGENTS.md"
-git -C "$dir" add CLAUDE.md AGENTS.md
-git_test -C "$dir" commit -q -m "add both"
-agents_before=$(cksum < "$dir/AGENTS.md")
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "leaves a file that already has the pointer alone" \
-  '[ "$(cksum < "$dir/AGENTS.md")" = "$agents_before" ] && [ "$(head -n 1 "$dir/CLAUDE.md")" = "$marker" ]'
-
-dir=$(new_repo linked)
-printf '# Shared\n' > "$dir/CLAUDE.md"
-ln -s CLAUDE.md "$dir/AGENTS.md"
-git -C "$dir" add CLAUDE.md AGENTS.md
-git_test -C "$dir" commit -q -m "link AGENTS.md to CLAUDE.md"
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "keeps a linked instruction file a link, with one pointer" \
-  '[ -L "$dir/AGENTS.md" ] && [ "$(grep -c "$marker" "$dir/CLAUDE.md")" = 1 ]'
-
-dir=$(new_repo linked-claude)
-printf '# Shared\n' > "$dir/AGENTS.md"
-ln -s AGENTS.md "$dir/CLAUDE.md"
-git -C "$dir" add CLAUDE.md AGENTS.md
-git_test -C "$dir" commit -q -m "link CLAUDE.md to AGENTS.md"
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "keeps a link met first a link, with one pointer in the file it points at" \
-  '[ -L "$dir/CLAUDE.md" ] && [ "$(grep -c "$marker" "$dir/AGENTS.md")" = 1 ]'
-
-mode() { ls -l "$1" | cut -c1-10; }
-
-dir=$(new_repo modes-kept)
-printf '# Rules\n' > "$dir/CLAUDE.md"
-chmod 664 "$dir/CLAUDE.md"
-git -C "$dir" add CLAUDE.md
-git_test -C "$dir" commit -q -m "add a group-writable CLAUDE.md"
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-check "keeps an instruction file's permissions" '[ "$(mode "$dir/CLAUDE.md")" = "-rw-rw-r--" ]'
-
-dir=$(new_repo new-agents-mode)
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-: > "$work/made-normally"
-check "gives a new AGENTS.md the permissions any new file gets" \
-  '[ "$(mode "$dir/AGENTS.md")" = "$(mode "$work/made-normally")" ]'
-
-dir=$(new_repo ignored-claude)
-printf 'CLAUDE.md\n' > "$dir/.gitignore"
-git -C "$dir" add .gitignore
-git_test -C "$dir" commit -q -m "ignore CLAUDE.md"
-printf '# Mine\n' > "$dir/CLAUDE.md"
-out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
-check "leaves an ignored CLAUDE.md alone, lists it, and creates AGENTS.md" \
-  '[ "$(cat "$dir/CLAUDE.md")" = "# Mine" ] && [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ] && has "$out" "elsewhere: CLAUDE.md"'
-
-dir=$(new_repo linked-elsewhere)
-mkdir "$dir/docs"
-printf '# Agents\n' > "$dir/docs/agents.md"
-ln -s docs/agents.md "$dir/CLAUDE.md"
-git -C "$dir" add docs CLAUDE.md
-git_test -C "$dir" commit -q -m "link CLAUDE.md into docs"
-out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
-check "leaves a link to elsewhere alone, lists it, and creates AGENTS.md" \
-  '[ -L "$dir/CLAUDE.md" ] && [ "$(cat "$dir/docs/agents.md")" = "# Agents" ] && [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ] && has "$out" "elsewhere: CLAUDE.md"'
-
-dir=$(new_repo agents-linked-elsewhere)
-mkdir "$dir/docs"
-printf '# Agents\n' > "$dir/docs/agents.md"
-ln -s docs/agents.md "$dir/AGENTS.md"
-git -C "$dir" add docs AGENTS.md
-git_test -C "$dir" commit -q -m "link AGENTS.md into docs"
-expect_refusal "refuses when AGENTS.md exists but can't carry the pointer" "$dir" "exists but can't carry the pointer"
+check "creates no instruction file" '[ ! -e "$dir/AGENTS.md" ] && [ ! -e "$dir/CLAUDE.md" ]'
 
 # --- Reporting, and running twice ------------------------------------------------
 
@@ -333,50 +262,7 @@ check "reports that nothing is committed, and that adoption commits it" \
 
 expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
 
-# --- Writing safely -------------------------------------------------------------
-
-# A cat that writes nothing, so writing the pointer comes up short, the way a
-# full disk would cut it off.
-mkdir "$work/short-cat"
-printf '#!/bin/sh\nexit 0\n' > "$work/short-cat/cat"
-chmod +x "$work/short-cat/cat"
-dir=$(new_repo short-write)
-printf '# Rules\n' > "$dir/CLAUDE.md"
-git -C "$dir" add CLAUDE.md
-git_test -C "$dir" commit -q -m "add CLAUDE.md"
-if out=$(PATH="$work/short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" 2>&1); then
-  fail "fails when the pointer can't be written in full"
-elif [ "$(cat "$dir/CLAUDE.md")" != "# Rules" ]; then
-  fail "fails when the pointer can't be written in full: CLAUDE.md changed"
-elif [ -n "$(cd "$dir" && find . -maxdepth 1 -name 'CLAUDE.md.hrules.*')" ]; then
-  fail "fails when the pointer can't be written in full: a temporary file was left"
-else
-  pass "fails when the pointer can't be written in full, leaving the file as it was"
-fi
-(cd "$dir" && eval "$(printf '%s\n' "$out" | sed -n 's/.*undo it with: //p')") >/dev/null 2>&1 || true
-check "gives undo commands that leave the repository as it was" \
-  '[ -z "$(git -C "$dir" status --porcelain --untracked-files=normal)" ]'
-
-# A cat that comes up short only for AGENTS.md, so the install fails after
-# CLAUDE.md is already changed: the case the undo's `restore` is for. The
-# folder's name has an apostrophe, which the printed commands must survive.
-real_cat=$(command -v cat)
-mkdir "$work/agents-short-cat"
-printf '#!/bin/sh\ncase "$1" in *AGENTS.md) exit 0 ;; esac\nexec "%s" "$@"\n' "$real_cat" > "$work/agents-short-cat/cat"
-chmod +x "$work/agents-short-cat/cat"
-dir=$(new_repo "dou's repo")
-printf '# Claude\n' > "$dir/CLAUDE.md"
-printf '# Agents\n' > "$dir/AGENTS.md"
-git -C "$dir" add CLAUDE.md AGENTS.md
-git_test -C "$dir" commit -q -m "add both"
-out=$(PATH="$work/agents-short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" 2>&1) || true
-if [ "$(head -n 1 "$dir/CLAUDE.md")" != "$marker" ]; then
-  fail "undoes a change already made: the install failed before changing CLAUDE.md"
-else
-  (cd "$work" && eval "$(printf '%s\n' "$out" | sed -n 's/.*undo it with: //p')") >/dev/null 2>&1 || true
-  check "gives undo commands that restore a changed file, in a folder with an apostrophe" \
-    '[ -z "$(git -C "$dir" status --porcelain --untracked-files=normal)" ] && [ "$(cat "$dir/CLAUDE.md")" = "# Claude" ]'
-fi
+# --- Permissions ----------------------------------------------------------------
 
 if [ "$(id -u)" -ne 0 ]; then
   dir=$(new_repo read-only)
@@ -384,13 +270,6 @@ if [ "$(id -u)" -ne 0 ]; then
   expect_refusal "refuses a repository it can't write to" "$dir" "can't be written to"
   chmod 755 "$dir"
 
-  dir=$(new_repo unreadable)
-  printf '# Rules\n' > "$dir/CLAUDE.md"
-  git -C "$dir" add CLAUDE.md
-  git_test -C "$dir" commit -q -m "add CLAUDE.md"
-  chmod 200 "$dir/CLAUDE.md"
-  expect_refusal "refuses an instruction file it can't read, before writing anything" "$dir" "can't be read and written"
-  chmod 600 "$dir/CLAUDE.md"
 fi
 
 # --- Cleaning up after a failure or an interrupt ---------------------------------
@@ -432,21 +311,13 @@ check "cleans up when interrupted mid-install" '[ -n "$started" ] && [ -z "$(lef
 
 # --- One pointer block --------------------------------------------------------------
 
-# The block is written in three places: the installer, adopt-kit and the kit's
-# own AGENTS.md. Each copy must match, or they drift apart.
+# adopt-kit adds the pointer, and the kit's own AGENTS.md carries one. The two
+# copies must match, or they drift apart.
 block() { sed -n '/<!-- house-rules:start -->/,/<!-- house-rules:end -->/p' "$1"; }
-dir=$(new_repo pointer-block)
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
-installed=$(block "$dir/AGENTS.md")
 in_skill=$(block "$kit/house-rules/skills/adopt-kit/SKILL.md" | sed 's/^  //')
 in_kit=$(block "$kit/AGENTS.md")
-check "writes the same pointer block as adopt-kit and the kit's own AGENTS.md" \
-  '[ -n "$installed" ] && [ "$installed" = "$in_skill" ] && [ "$installed" = "$in_kit" ]'
-
-# --- After every install above ----------------------------------------------------
-
-check "leaves no temporary file behind" \
-  '[ -z "$(cd "$work" && find . -path ./kit -prune -o -name "*.hrules.*" -print)" ]'
+check "keeps adopt-kit's pointer block the same as the kit's own AGENTS.md" \
+  '[ -n "$in_skill" ] && [ "$in_skill" = "$in_kit" ]'
 
 # ---------------------------------------------------------------------------
 
