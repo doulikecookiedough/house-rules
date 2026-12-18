@@ -32,7 +32,7 @@ If the branch `chore-adopt-house-rules` already exists, an adoption is under way
 
 *Known as: checkpoint and restart. A long job resumes from its last checkpoint, and here each commit is one.*
 
-The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
+The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
 Each file is short, and its shape is the one below.
 
