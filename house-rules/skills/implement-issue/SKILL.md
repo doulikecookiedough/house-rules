@@ -55,7 +55,7 @@ Teaching stays light while building: the concept behind a choice, named in a lin
 ## 5. Finish
 
 - **Read the whole diff as one change** before handing over, asking the questions `review-code` asks first: the approach, the fit, anything missing, and whether it reads as one change.
-- **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each "Done when" in the issue as it is met.
+- **Check the [Definition of Done](../../rules/done.md),** apart from the review. Run the full checks, and tick each item on the issue's checklist as it is done.
 - **Hand over to `review-code`,** run by a different agent that reads only the issue and the diff.
 
 ## Answering a review
@@ -81,7 +81,7 @@ Leave a [handback](../../templates/handback.md) on the issue. The commits show w
 | Check for uncommitted work | `git status` |
 | Fetch the base | `git fetch origin` |
 | Branch from the base | `git switch --no-track -c <branch> origin/<base>` |
-| Tick a "Done when" in the issue | `gh issue edit <number> --body-file <file>` |
+| Tick an item on the issue's checklist | `gh issue edit <number> --body-file <file>` |
 | Leave a handback | `gh issue comment <number> --body-file <file>` |
 | Push fixes to an open pull request | `git push` |
 

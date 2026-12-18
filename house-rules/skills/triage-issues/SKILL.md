@@ -34,7 +34,7 @@ Show the batch as one table in the conversation, and wait for the human's yes:
 
 | Issue | Zone | Why this zone | Verdict | Missing, or evidence |
 |---|---|---|---|---|
-| #18 Export invoices as CSV | Yellow | Changes a report staff rely on | Needs work | "Done when", and an open decision on the date format |
+| #18 Export invoices as CSV | Yellow | Changes a report staff rely on | Needs work | A checklist, and an answer on the date format |
 | #24 Fix the date on receipts | Green | A display fix, covered by a test | Ready | — |
 | #9 Add a dark theme | — | — | Close? | Duplicate of #21 |
 
@@ -56,7 +56,7 @@ The triage note:
 
 **Zone:** yellow · changes a report staff rely on
 **Verdict:** needs work
-**Missing:** "Done when", and an open decision on the date format
+**Missing:** a checklist, and an answer on the date format
 ```
 
 When the issue is reshaped later, its zone and reason move into the body's Zone line.
