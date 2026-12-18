@@ -16,12 +16,12 @@ Read the whole kit, starting at the [router](../../README.md). The drafts follow
 
 ## 2. Survey the repository
 
-The survey only reads: it installs nothing, commits nothing and creates nothing.
+The survey only reads: it installs nothing, runs none of the repository's checks, commits nothing and creates nothing.
 
-- **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, the base branch that pull requests target, and the labels the tracker already has. The base branch is usually the default branch, and recent pull requests show whether it is.
-- **Its history:** every commit message, with how often each prefix is used and when it was last used, so an older spelling still in use isn't missed.
+- **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, or the `upstream` remote's in a fork, the base branch that pull requests target, and the labels the tracker already has. The base branch is usually the default branch, and recent pull requests show whether it is.
+- **Its history:** every commit message, with how often each prefix is used and when it was last used, so an older spelling still in use isn't missed. Note the format too, such as a type like `feat` with a scope in brackets, or a trailer a check requires.
 - **Its code:** the folders and what lives in each, and the parts that hold records, money or access, or that are hard to undo.
-- **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes. Where the checks can't be run here, recent CI runs give their times.
+- **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes, from recent CI runs. A check run here to time it is shown to the human first and run only on a yes, and the Extended tier is never run.
 - **Its working rules:** the instruction files at the root, such as `AGENTS.md` and `CLAUDE.md`, and any other file that sets rules for the work, such as the README, a contributing guide or a pull request template. Ask which agent tools the team uses, since each reads its own instruction file.
 
 ## 3. Draft `custom/`, one file at a time
