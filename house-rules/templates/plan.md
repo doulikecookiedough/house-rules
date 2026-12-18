@@ -67,6 +67,7 @@ This plan lets staff issue a credit note against one invoice, and shows it on th
 - **Negative balances:** can a credit note exceed the invoice total? Recommend no: the balance never goes below zero, and overpayments are a separate feature.
 
 ### Diagram
+A credit note's life, from draft to issued:
 
 ```mermaid
 stateDiagram-v2
@@ -75,6 +76,8 @@ stateDiagram-v2
     Draft --> Issued: staff issue it
     Issued --> [*]
 ```
+
+Issuing is one way, so an issued credit note can't be edited.
 ````
 
 Slices 1 and 2 build the feature while it is switched off, so only the small slice 3 is red. That is [split before you override](../rules/risk.md#split-before-you-override) in practice.
