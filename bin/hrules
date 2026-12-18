@@ -170,9 +170,11 @@ install_kit() {
   # The archive goes to a file rather than a pipe, so a failed export stops
   # the script instead of extracting nothing.
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
-  git -C "$kit_repo" archive --format=tar -o "$staging/kit.tar" HEAD \
-    house-rules ':(exclude)house-rules/custom'
+  git -C "$kit_repo" archive --format=tar -o "$staging/kit.tar" HEAD house-rules
   tar -x -f "$staging/kit.tar" -C "$staging"
+  # Removing custom/ from the copy, rather than excluding it from the archive,
+  # needs no pathspec features, so it works with older versions of git.
+  rm -rf "$staging/house-rules/custom"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
   mv "$staging/house-rules" "$target/house-rules"
   rm -rf "$staging"
