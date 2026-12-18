@@ -327,11 +327,14 @@ printf '# Agents\n' > "$dir/docs/agents.md"
 ln -s docs/agents.md "$dir/CLAUDE.md"
 git -C "$dir" add docs CLAUDE.md
 git_test -C "$dir" commit -q -m "link CLAUDE.md into docs"
-"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
 if [ -L "$dir/CLAUDE.md" ] && [ "$(cat "$dir/docs/agents.md")" = "# Agents" ] && [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ]; then
-  pass "leaves a link to elsewhere alone, and creates AGENTS.md"
+  case $out in
+    *"Left alone"*CLAUDE.md*) pass "leaves a link to elsewhere alone, lists it, and creates AGENTS.md" ;;
+    *) fail "leaves a link to elsewhere alone: didn't list it" ;;
+  esac
 else
-  fail "leaves a link to elsewhere alone, and creates AGENTS.md"
+  fail "leaves a link to elsewhere alone, lists it, and creates AGENTS.md"
 fi
 
 dir=$(new_repo agents-linked-elsewhere)
