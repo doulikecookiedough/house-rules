@@ -8,7 +8,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 **Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
-This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the existing instruction files and the zone labels.
+This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates an instruction file only when the repository has none, so the pointer has a place.
 
 ## 1. Read the kit
 
@@ -42,7 +42,7 @@ Each file is short, and its shape is the one below.
 
 ## 4. Point the instruction files at the kit
 
-- **Add the pointer block where it's missing,** above everything else in each existing instruction file of an agent tool the team uses. A file that already has the block is left alone, so adopting twice adds nothing. A tool the team uses with no instruction file yet, a file one person keeps outside version control, and a file for a tool no one uses any more are each listed for the human.
+- **Add the pointer block where it's missing,** above everything else in each existing instruction file of an agent tool the team uses. When the repository has no instruction file at all, create `AGENTS.md` holding just the block, so every session after the merge finds the kit. Either way it is shown and committed on the human's yes, like every other file. A file that already has the block is left alone, so adopting twice adds nothing. A tool the team uses with no instruction file yet, a file one person keeps outside version control, and a file for a tool no one uses any more are each listed for the human.
 
   ```markdown
   <!-- house-rules:start -->
