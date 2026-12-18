@@ -281,8 +281,12 @@ update_kit() {
   if [ -n "$lost" ]; then
     count=$(printf '%s\n' "$lost" | wc -l | tr -d ' ')
     first=$(printf '%s\n' "$lost" | sed -n 1p)
-    if [ "$count" -eq 1 ]; then what="a path git ignores, $first, which"; else what="$count paths git ignores, such as $first, which"; fi
-    refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move or delete it first"
+    if [ "$count" -eq 1 ]; then
+      what="a path git ignores, $first, which" them=it
+    else
+      what="$count paths git ignores, such as $first, which" them=them
+    fi
+    refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move or delete $them first"
   fi
 
   # Swap the new kit in with three renames: the old kit into the staging

@@ -145,6 +145,16 @@ printf 'Mine.\n' > "$dir/house-rules/skills/notes.local.md"
 expect_refusal "refuses an ignored file the update would delete" "$dir" \
   "holds a path git ignores, house-rules/skills/notes.local.md" "$newer_hrules"
 
+dir=$(installed_repo two-ignored-in-kit)
+printf '*.local.md\n' > "$dir/.gitignore"
+git -C "$dir" add .gitignore
+git_test -C "$dir" commit -q -m "ignore local notes"
+printf 'Mine.\n' > "$dir/house-rules/skills/a.local.md"
+printf 'Mine.\n' > "$dir/house-rules/rules/b.local.md"
+expect_refusal "names how many ignored paths the update would delete" "$dir" \
+  "holds 2 paths git ignores, such as" "$newer_hrules"
+check "says them for more than one" 'has "$out" "move or delete them first"'
+
 dir=$(installed_repo ignored-in-custom)
 printf '*.local.md\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
