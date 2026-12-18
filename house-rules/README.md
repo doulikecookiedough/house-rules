@@ -5,7 +5,7 @@ This kit sets out how work is done in this repository, by people and agents alik
 ## At the start of every session
 
 1. Read this file.
-2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does. If it doesn't, say the kit isn't adopted, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the human's answer before any other work.
+2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does, or its `upstream` remote in a fork. If it doesn't, say the kit isn't adopted, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the human's answer before any other work.
 3. Read the profiles, most general first:
    1. `profiles/default.md`;
    2. `~/.house-rules/profile.md`, if it exists;
