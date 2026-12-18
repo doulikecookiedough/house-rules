@@ -255,6 +255,42 @@ else
   fail "keeps a link met first a link, with one pointer in the file it points at"
 fi
 
+dir=$(new_repo ignored-claude)
+printf 'CLAUDE.md\n' > "$dir/.gitignore"
+git -C "$dir" add .gitignore
+git_test -C "$dir" commit -q -m "ignore CLAUDE.md"
+printf '# Mine\n' > "$dir/CLAUDE.md"
+out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
+if [ "$(cat "$dir/CLAUDE.md")" = "# Mine" ] && [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ]; then
+  case $out in
+    *"Left alone"*CLAUDE.md*) pass "leaves an ignored CLAUDE.md alone, lists it, and creates AGENTS.md" ;;
+    *) fail "leaves an ignored CLAUDE.md alone: didn't list it" ;;
+  esac
+else
+  fail "leaves an ignored CLAUDE.md alone, lists it, and creates AGENTS.md"
+fi
+
+dir=$(new_repo linked-elsewhere)
+mkdir "$dir/docs"
+printf '# Agents\n' > "$dir/docs/agents.md"
+ln -s docs/agents.md "$dir/CLAUDE.md"
+git -C "$dir" add docs CLAUDE.md
+git_test -C "$dir" commit -q -m "link CLAUDE.md into docs"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ -L "$dir/CLAUDE.md" ] && [ "$(cat "$dir/docs/agents.md")" = "# Agents" ] && [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ]; then
+  pass "leaves a link to elsewhere alone, and creates AGENTS.md"
+else
+  fail "leaves a link to elsewhere alone, and creates AGENTS.md"
+fi
+
+dir=$(new_repo agents-linked-elsewhere)
+mkdir "$dir/docs"
+printf '# Agents\n' > "$dir/docs/agents.md"
+ln -s docs/agents.md "$dir/AGENTS.md"
+git -C "$dir" add docs AGENTS.md
+git_test -C "$dir" commit -q -m "link AGENTS.md into docs"
+expect_refusal "refuses when AGENTS.md exists but can't carry the pointer" "$dir" "exists but can't carry the pointer"
+
 if [ -z "$(cd "$work" && find . -path ./kit -prune -o -name '*.hrules.*' -print)" ]; then
   pass "leaves no temporary file behind"
 else

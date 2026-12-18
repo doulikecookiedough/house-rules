@@ -118,13 +118,38 @@ install_kit() {
   [ ! -e "$target/house-rules" ] ||
     refuse "$target already has house-rules"
 
-  # The pointer goes into these files, so they must be readable and writable.
+  # Decide which instruction files will carry the pointer before writing
+  # anything. Only a file git tracks can: an edit to an ignored file couldn't
+  # be reviewed, and rewriting a link would turn it into a copy. A link to the
+  # other instruction file is fine, because that file carries the block.
+  carriers=""
+  skipped=""
   for name in CLAUDE.md AGENTS.md; do
-    if [ -f "$target/$name" ] && [ ! -L "$target/$name" ]; then
-      [ -r "$target/$name" ] && [ -w "$target/$name" ] ||
-        refuse "$target/$name can't be read and written"
+    path="$target/$name"
+    if [ -L "$path" ]; then
+      case $(ls -l "$path" | sed 's/.* -> //') in
+        CLAUDE.md | ./CLAUDE.md | AGENTS.md | ./AGENTS.md) ;;
+        *) skipped="$skipped $name" ;;
+      esac
+    elif [ -e "$path" ]; then
+      if git -C "$target" check-ignore -q -- "$name"; then
+        skipped="$skipped $name"
+      else
+        [ -f "$path" ] && [ -r "$path" ] && [ -w "$path" ] ||
+          refuse "$path can't be read and written"
+        carriers="$carriers $name"
+      fi
     fi
   done
+
+  # With no tracked file to carry it, the pointer goes in a new AGENTS.md,
+  # unless something already holds that name.
+  create_agents=""
+  if [ -z "$carriers" ]; then
+    [ ! -e "$target/AGENTS.md" ] && [ ! -L "$target/AGENTS.md" ] ||
+      refuse "$target/AGENTS.md exists but can't carry the pointer; add it to a tracked instruction file by hand"
+    create_agents=yes
+  fi
 
   # With nothing uncommitted, the install's changes are the only changes, so
   # the developer can review them, or undo them all with git.
@@ -150,26 +175,17 @@ install_kit() {
   rm -rf "$staging"
   staging=""
 
-  # Point the agents' instruction files at the kit, since tools load these at
-  # the start of a session. Only the block is added: the rest of each file
-  # stays the repository's own. A file that is a link is left alone, because
-  # rewriting it would turn the link into a copy, and the file it points at
-  # gets the block in its own right.
+  # Point the instruction files at the kit, since tools load these at the
+  # start of a session. Only the block is added: the rest of each file stays
+  # the repository's own.
   pointed=""
-  linked=""
-  found=""
-  for name in CLAUDE.md AGENTS.md; do
-    if [ -L "$target/$name" ]; then
-      linked="$linked $name"
-    elif [ -f "$target/$name" ]; then
-      found=yes
-      if ! grep -q '<!-- house-rules:start -->' "$target/$name"; then
-        write_pointer "$target/$name"
-        pointed="$pointed $name"
-      fi
+  for name in $carriers; do
+    if ! grep -q '<!-- house-rules:start -->' "$target/$name"; then
+      write_pointer "$target/$name"
+      pointed="$pointed $name"
     fi
   done
-  if [ -z "$found" ] && [ -z "$linked" ]; then
+  if [ -n "$create_agents" ]; then
     write_pointer "$target/AGENTS.md"
     pointed=" AGENTS.md (new)"
   fi
@@ -180,8 +196,8 @@ install_kit() {
   if [ -n "$pointed" ]; then
     echo "Added the house-rules pointer to:$pointed."
   fi
-  if [ -n "$linked" ]; then
-    echo "Left alone, because each is a link:$linked."
+  if [ -n "$skipped" ]; then
+    echo "Left alone, because git ignores it or it links elsewhere:$skipped."
   fi
   echo "Nothing is committed. Review the changes with 'git status', then commit them."
   echo "Next: start an agent session here and say \"gather your bearings\". It will offer to adopt the kit."
