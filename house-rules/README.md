@@ -58,6 +58,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | I need to… | Read |
 |---|---|
 | Adopt the kit in a repository it was copied into | [`adopt-kit`](skills/adopt-kit/SKILL.md) |
+| Update the kit to a newer version | [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) |
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
