@@ -58,6 +58,8 @@ After finding a P1, finish the review anyway. A half-finished review hides the r
 
 ## On GitHub
 
+`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+
 | Step | Command |
 |---|---|
 | The diff against the base | `git diff origin/<base>...<branch>` |
