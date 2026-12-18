@@ -170,6 +170,18 @@ check "leaves no temporary folder behind" \
   '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
 check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
 
+# A custom/ that is a link, here one whose target is missing, is renamed
+# across like a folder and still points where it did.
+dir=$(new_repo linked-custom)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null
+ln -s ../elsewhere/custom "$dir/house-rules/custom"
+git -C "$dir" add -A
+git_test -C "$dir" commit -q -m "keep custom/ elsewhere"
+before=$(snapshot "$dir/house-rules" | grep '\./custom')
+"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
+check "keeps a custom/ that is a link, even a dangling one" \
+  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(snapshot "$dir/house-rules" | grep "\./custom")" = "$before" ]'
+
 dir=$(installed_repo edited-kit-file)
 printf 'A local edit.\n' >> "$dir/house-rules/rules/risk.md"
 git -C "$dir" add house-rules

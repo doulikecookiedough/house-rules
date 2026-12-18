@@ -76,13 +76,17 @@ kit_clone() {
   printf '%s\n' "$clone"
 }
 
-# Every path, and every readable file's checksum, so a test can tell whether
-# anything was added, removed or changed, folders and links included.
+# Every path, every readable file's checksum and every link's target, so a
+# test can tell whether anything was added, removed or changed, folders and
+# links included.
 snapshot() {
   (
     cd "$1"
     find . -path ./.git -prune -o -print | sort
     find . -path ./.git -prune -o -type f -exec cksum {} + 2>/dev/null | sort
+    find . -path ./.git -prune -o -type l -print | sort | while IFS= read -r link; do
+      printf '%s -> %s\n' "$link" "$(readlink "$link")"
+    done
   ) || true
 }
 
