@@ -116,7 +116,7 @@ stateDiagram-v2
     Delegated --> Autonomous: earned (not yet)
 ```
 
-- **Paired to delegated.** Once the hard parts are settled, the human can hand the rest to the agent. The switch is explicit. The agent updates the issue body with the decisions made and the remaining scope, including anything left out and why, and the human confirms it. From then on the agent works from the issue, not from the conversation.
+- **Paired to delegated.** Once the hard parts are settled, the human can hand the rest to the agent. The switch is explicit. The agent updates the issue body with the decisions made and the remaining work, including anything left out and why, and the human confirms it. From then on the agent works from the issue, not from the conversation.
 - **Delegated to paired.** When an agent reaches a stop condition, it asks, and work continues paired until the question is settled.
 
 ## Handing decisions back
@@ -135,7 +135,7 @@ Each of these suggests the work is treating a symptom rather than its cause. Pus
 ### Stop and ask: the decision isn't the agent's
 
 - The issue doesn't settle a decision about the product, the domain, legal matters, money or security.
-- The work would go beyond the issue's scope or off the approved plan.
+- The work would go beyond the issue or off the approved plan.
 - A step would be hard to undo: deleting data, changing existing records, rewriting shared history or releasing.
 - The agent isn't sure.
 
