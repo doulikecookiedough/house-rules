@@ -108,6 +108,10 @@ git -C "$dir" config status.showUntrackedFiles no
 printf 'new\n' > "$dir/notes.txt"
 expect_refusal "refuses untracked files, whatever git status is set to show" "$dir" "uncommitted changes"
 
+dir=$(new_repo 'back\cslash')
+printf 'changed\n' >> "$dir/README.md"
+expect_refusal "prints a path with a backslash in full" "$dir" 'back\cslash has uncommitted changes'
+
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"
