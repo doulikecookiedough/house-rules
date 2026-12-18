@@ -8,7 +8,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 **Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
-This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the existing instruction files and the zone labels.
+This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates instruction files only when the repository has none, so the pointer has a place.
 
 ## 1. Read the kit
 
@@ -30,7 +30,7 @@ First, check whether an adoption is under way. If the branch `chore-adopt-house-
 
 *Known as: checkpoint and restart. A long job resumes from its last checkpoint, and here each commit is one.*
 
-Otherwise, fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from what the install left: the kit, and the pointer block in the instruction files. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
+Otherwise, fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
 
 The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
@@ -42,7 +42,7 @@ Each file is short, and its shape is the one below.
 
 ## 4. Point the instruction files at the kit
 
-- **Add the pointer block where it's missing,** above everything else in each existing instruction file of an agent tool the team uses. A file that already has the block is left alone, so adopting twice adds nothing. A block the install added is committed in this step, so the pointer reaches review with the rest of the adoption. A tool the team uses with no instruction file yet, a file one person keeps outside version control, and a file for a tool no one uses any more are each listed for the human.
+- **Add the pointer block where it's missing,** above everything else in each existing instruction file of an agent tool the team uses. When the repository has no instruction file at all, create the instruction file of each agent tool the team uses, each holding just the block, or `AGENTS.md` if the team names none, so every session after the merge finds the kit. Either way it is shown and committed on the human's yes, like every other file. A file that already has the block is left alone, so adopting twice adds nothing. A tool the team uses with no instruction file yet, a file one person keeps outside version control, and a file for a tool no one uses any more are each listed for the human.
 
   ```markdown
   <!-- house-rules:start -->

@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-18 · The installer edited files it didn't own
+
+- **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
+- **Why it mattered:** A tool that edits files it doesn't own needs a safe undo, a safe order alongside other work, and care for every way those files can be set up. That surface grew faster than it could be made safe.
+- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [`adopt-kit`](house-rules/skills/adopt-kit/SKILL.md).
+
 ## 2026-12-17 · A pull request told the change as the builder lived it
 
 - **What happened:** After its review, the pull request for a new skill opened with about 480 words on how each piece was built and every edge case the review had argued over. The human found it hard to follow, and about 220 words told from the reader's side said more.
