@@ -255,6 +255,18 @@ update_kit() {
   check_clean
   check_not_ignored
 
+  # The update replaces everything in house-rules/ but custom/, and git can't
+  # bring back a file it ignores, so an ignored file there stops the update
+  # rather than being deleted. A failing git stops it too, under set -e.
+  ignored_here=$(git -C "$target" ls-files --others --ignored --exclude-standard --directory -- house-rules)
+  lost=$(printf '%s\n' "$ignored_here" | grep -v '^house-rules/custom/' || true)
+  if [ -n "$lost" ]; then
+    count=$(printf '%s\n' "$lost" | wc -l | tr -d ' ')
+    first=$(printf '%s\n' "$lost" | sed -n 1p)
+    if [ "$count" -eq 1 ]; then what="a file git ignores, $first, which"; else what="$count files git ignores, such as $first, which"; fi
+    refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move it out of house-rules/, or into custom/, first"
+  fi
+
   # Swap the new kit in with three renames: the old kit into the staging
   # folder, its custom/ into the new kit, and the new kit into place.
   # custom/ is only ever renamed, never copied or deleted, and if the script
