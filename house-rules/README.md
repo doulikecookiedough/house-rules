@@ -45,7 +45,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 ### Example: an existing issue
 
 1. **"Triage the open issues."** `triage-issues` shows a table of twelve issues, each with a zone, a verdict and any gaps. One yes labels them and leaves a triage note on each.
-2. **"Let's do #18."** Its verdict was "needs work", because it has no "Done when". `plan-work` starts from #18 and fills the gap with the human, and `write-issue` updates #18 in place once the human approves the new text.
+2. **"Let's do #18."** Its verdict was "needs work", because it has no checklist. `plan-work` starts from #18 and fills the gap with the human, and `write-issue` updates #18 in place once the human approves the new text.
 3. From there, the work continues as in the first example, from step 3.
 
 ## I need to…
