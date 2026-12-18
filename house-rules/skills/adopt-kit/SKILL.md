@@ -28,11 +28,11 @@ The survey only reads: it installs nothing, runs none of the repository's checks
 
 Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
 
-The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
+The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
 Each file is short, and its shape is the one below, because a copied kit doesn't include house-rules' own.
 
-1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
+1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. A type such as `feat` or `fix` isn't an area, though a scope in brackets is close to one. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
 2. **`about.md`:** a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too.
 
    ```markdown
