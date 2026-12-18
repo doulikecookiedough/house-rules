@@ -8,6 +8,7 @@ A record is read far more often than it is written, and mostly scanned. A reader
 
 - **The facts come first.** Short lines at the top give what a reader checks before reading on, such as an issue's zone, what it depends on and its parent.
 - **Sections are marked with headings:** `###`, or `##` and `###` where a record has two levels, as a pull request does. A bold label is the same size as the text around it, so a section marked with one disappears into the block.
+- **A record that fits on one screen leads each part with a bold label instead,** as a handback does. Its parts are a line or two each, so headings would outweigh them, and on one screen nothing gets lost.
 - **Sections run in the order a reader needs them:** what the work is for, then what done means, then the detail. Each template sets its own order.
 
 *Known as: front-loading. Readers scan the top of a page and the start of each line, in what the Nielsen Norman Group calls the [F-shaped pattern](https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/).*
