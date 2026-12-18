@@ -61,6 +61,8 @@ installed_kit() {
 staging=""
 swapping=""
 cleanup() {
+  # A second signal mid-cleanup could stop an undo halfway, so signals wait.
+  trap '' HUP INT TERM QUIT
   if [ -n "$swapping" ] && ! restore_old_kit; then
     printf 'hrules: the update stopped partway; the old kit, custom/ included, is in %s\n' "$staging" >&2
     return
@@ -69,8 +71,9 @@ cleanup() {
 }
 trap cleanup EXIT
 # Some shells, dash among them, skip the EXIT trap when a signal stops the
-# script, so each signal leaves through `exit`, which runs it.
-trap 'exit 1' HUP INT TERM
+# script, so each signal leaves through `exit`, which runs it. QUIT, sent by
+# Ctrl-\, is caught too.
+trap 'exit 1' HUP INT TERM QUIT
 
 # Only committed files are copied, and the version comes from the kit's
 # history, so the folder above this script must be a clone of the kit, on main.
