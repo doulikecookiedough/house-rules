@@ -27,8 +27,8 @@ A record is read far more often than it is written, and mostly scanned. A reader
 
 ## Punctuation and names
 
-- **Explanations end with a full stop:** paragraphs, "None." under a heading, and bullets that give a reason or a judgement, such as a review finding or a plan's question.
-- **Entries take none:** fact lines, checkboxes, a pull request's Summary, numbered steps, and the items of a log, such as a handback's Done and Decided lists or a review's Checked list. They work like the rows of a table.
+- **Explanations end with a full stop:** paragraphs, "None." under a heading, a pull request's closing `Closes` line, and bullets that give a reason or a judgement, such as a review finding or a plan's question.
+- **Entries take none:** fact lines, checkboxes, a pull request's Summary, numbered steps, and the items of a log, such as a handback's Done and Decided lists or a review's Checked and Outside lists. They work like the rows of a table.
 - **A bullet of more than one sentence is an explanation.**
 - **Names from the code go in backticks:** files, commands, branches, labels and skill names.
 
