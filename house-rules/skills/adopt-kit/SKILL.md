@@ -28,6 +28,10 @@ The survey only reads: it installs nothing, runs none of the repository's checks
 
 Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
 
+If the branch `chore-adopt-house-rules` already exists, an adoption is under way: switch to it, and resume at the first step its commits don't yet cover. The commits on the branch record how far it got.
+
+*Known as: checkpoint and restart. A long job resumes from its last checkpoint, and here each commit is one.*
+
 The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
 Each file is short, and its shape is the one below.
@@ -35,17 +39,6 @@ Each file is short, and its shape is the one below.
 1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. A type such as `feat` or `fix` isn't an area, though a scope in brackets is close to one. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
 2. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
 3. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
-4. **`about.md`:** a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too. It comes last, because the adoption check trusts it: once it names this repository, every new session reads the other files as this one's.
-
-   ```markdown
-   - **Repository:** `owner/name`, as its `origin` remote names it
-   - **Base branch:** `main`, the branch pull requests target
-   - **Tracker:** GitHub issues, with labels
-   ```
-
-If the session ends before `about.md` is committed, leave a handback in `~/.house-rules/handbacks/<repo>.md`, so the next session knows the adoption is half done.
-
-*Known as: a commit marker. A batch job writes its success marker only after every output is in place, so a reader that sees the marker can trust the rest.*
 
 ## 4. Point the instruction files at the kit
 
@@ -75,7 +68,21 @@ Then list every label to check all three exist. A filtered search can miss a lab
 
 On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says, and no custom fields are used.
 
-## 6. Hand over
+## 6. Mark the repository adopted
+
+Draft `about.md` last, as its own commit, once everything before it is in place. It has a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too.
+
+```markdown
+- **Repository:** `owner/name`, as its `origin` remote names it
+- **Base branch:** `main`, the branch pull requests target
+- **Tracker:** GitHub issues, with labels
+```
+
+The adoption check trusts this file: once it names this repository, every new session reads the other `custom/` files as this one's, so it appears only when they are.
+
+*Known as: a commit marker. A batch job writes its success marker only after every output is in place, so a reader that sees the marker can trust the rest.*
+
+## 7. Hand over
 
 The adoption is a change like any other: hand the branch to [`review-code`](../review-code/SKILL.md), then to [`open-pr`](../open-pr/SKILL.md). It has no issue, so this skill is its brief. The review checks the branch against its steps, which stand in for an issue's checklist in the Definition of Done. Findings are answered here, paired, the way [`implement-issue`](../implement-issue/SKILL.md#answering-a-review) answers them, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
