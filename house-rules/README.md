@@ -4,6 +4,8 @@ This kit sets out how work is done in this repository, by people and agents alik
 
 ## At the start of every session
 
+A request that only reads skips steps 2 and 5 until work is about to write, as [A request that only reads](#a-request-that-only-reads) explains.
+
 1. Read this file.
 2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does, or its `upstream` remote in a fork.
    - **If it doesn't,** say the kit isn't adopted here, offer [`adopt-kit`](skills/adopt-kit/SKILL.md) to set it up first, and wait for the human's answer before any other work.
@@ -21,6 +23,14 @@ This kit sets out how work is done in this repository, by people and agents alik
 5. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
 Everything else is read when a task needs it.
+
+### A request that only reads
+
+When the human's request only reads, such as explaining a rule, reviewing a file or answering a question, it starts as soon as steps 1, 3 and 4 are done. Step 3 reads `custom/` only when `custom/about.md` names this repository. Steps 2 and 5 wait until work is about to write, such as a build, a commit or anything published, or until the human asks for bearings.
+
+Only reading means reading files and the local history. A request that needs anything fetched, written, pushed or published starts in full, and so does a request that's unclear.
+
+*Known as: lazy initialization. The costly setup runs on first use, not at start-up, so a request that never writes never pays for it.*
 
 ## How work flows
 
