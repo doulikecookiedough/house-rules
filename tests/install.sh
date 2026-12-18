@@ -411,6 +411,20 @@ else
   pass "cleans up when interrupted"
 fi
 
+# --- One pointer block --------------------------------------------------------------
+
+# The block is written in three places: the installer, adopt-kit and the kit's
+# own AGENTS.md. Each copy must match, or they drift apart.
+block() { sed -n '/<!-- house-rules:start -->/,/<!-- house-rules:end -->/p' "$1"; }
+installed=$(block "$work/no-instructions/AGENTS.md")
+in_skill=$(block "$kit/house-rules/skills/adopt-kit/SKILL.md" | sed 's/^  //')
+in_kit=$(block "$kit/AGENTS.md")
+if [ -n "$installed" ] && [ "$installed" = "$in_skill" ] && [ "$installed" = "$in_kit" ]; then
+  pass "writes the same pointer block as adopt-kit and the kit's own AGENTS.md"
+else
+  fail "writes the same pointer block as adopt-kit and the kit's own AGENTS.md"
+fi
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then
