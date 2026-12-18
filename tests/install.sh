@@ -414,6 +414,30 @@ else
   fail "gives undo commands that leave the repository as it was"
 fi
 
+# A cat that comes up short only for AGENTS.md, so the install fails after
+# CLAUDE.md is already changed: the case the undo's `restore` is for. The
+# folder's name has an apostrophe, which the printed commands must survive.
+real_cat=$(command -v cat)
+mkdir "$work/agents-short-cat"
+printf '#!/bin/sh\ncase "$1" in *AGENTS.md) exit 0 ;; esac\nexec "%s" "$@"\n' "$real_cat" > "$work/agents-short-cat/cat"
+chmod +x "$work/agents-short-cat/cat"
+dir=$(new_repo "dou's repo")
+printf '# Claude\n' > "$dir/CLAUDE.md"
+printf '# Agents\n' > "$dir/AGENTS.md"
+git -C "$dir" add CLAUDE.md AGENTS.md
+git_test -C "$dir" commit -q -m "add both"
+out=$(PATH="$work/agents-short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" 2>&1) || true
+if [ "$(head -n 1 "$dir/CLAUDE.md")" != "$marker" ]; then
+  fail "undoes a change already made: the install failed before changing CLAUDE.md"
+else
+  (cd "$work" && eval "$(printf '%s\n' "$out" | sed -n 's/.*undo it with: //p')") >/dev/null 2>&1 || true
+  if [ -z "$(git -C "$dir" status --porcelain --untracked-files=normal)" ] && [ "$(cat "$dir/CLAUDE.md")" = "# Claude" ]; then
+    pass "gives undo commands that restore a changed file, in a folder with an apostrophe"
+  else
+    fail "gives undo commands that restore a changed file, in a folder with an apostrophe"
+  fi
+fi
+
 if [ "$(id -u)" -ne 0 ]; then
   dir=$(new_repo read-only)
   chmod 555 "$dir"
