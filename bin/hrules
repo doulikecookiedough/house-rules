@@ -24,6 +24,31 @@ refuse() {
   exit 1
 }
 
+# The block each instruction file starts with. The markers let the script,
+# and later an update, find the block again without touching anything else.
+pointer='<!-- house-rules:start -->
+This repository follows house-rules. At the start of every session, read `house-rules/README.md` and follow it. Where this file and house-rules disagree, ask before acting.
+<!-- house-rules:end -->'
+
+# Put the block at the top of a file, unless it's already there. The new
+# content is written under a temporary name and renamed into place, so the
+# file is never left half written.
+add_pointer() {
+  file=$1
+  if [ -f "$file" ] && grep -q '<!-- house-rules:start -->' "$file"; then
+    return 1
+  fi
+  tmp="$file.hrules.$$"
+  {
+    printf '%s\n' "$pointer"
+    if [ -f "$file" ]; then
+      printf '\n'
+      cat "$file"
+    fi
+  } > "$tmp"
+  mv "$tmp" "$file"
+}
+
 install_kit() {
   [ "$#" -le 1 ] || usage
   target_arg=${1:-.}
@@ -57,6 +82,11 @@ install_kit() {
   [ -z "$(git -C "$target" status --porcelain)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
 
+  for name in CLAUDE.md AGENTS.md; do
+    [ ! -f "$target/$name" ] || [ -L "$target/$name" ] || [ -w "$target/$name" ] ||
+      refuse "$target/$name can't be written to"
+  done
+
   # Copy the kit as committed, not as it sits on disk, so an edit not yet
   # committed in the kit's clone never reaches another repository. custom/
   # stays behind: it describes the kit's own repository, and the new one
@@ -76,6 +106,29 @@ install_kit() {
   mv "$staging/house-rules" "$target/house-rules"
   rm -rf "$staging"
   trap - EXIT
+
+  # Point the agents' instruction files at the kit, since tools load these at
+  # the start of a session. Only the block is added: the rest of each file
+  # stays the repository's own. A file that is a link is left alone, because
+  # rewriting it would turn the link into a copy, and the file it points at
+  # gets the block in its own right.
+  pointed=""
+  linked=""
+  found=""
+  for name in CLAUDE.md AGENTS.md; do
+    if [ -L "$target/$name" ]; then
+      linked="$linked $name"
+    elif [ -f "$target/$name" ]; then
+      found=yes
+      if add_pointer "$target/$name"; then
+        pointed="$pointed $name"
+      fi
+    fi
+  done
+  if [ -z "$found" ] && [ -z "$linked" ]; then
+    add_pointer "$target/AGENTS.md"
+    pointed=" AGENTS.md (new)"
+  fi
 }
 
 case "${1:-}" in

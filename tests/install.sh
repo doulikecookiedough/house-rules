@@ -155,6 +155,72 @@ else
 fi
 git -C "$kit" checkout -q -- house-rules/README.md
 
+# --- Pointing the instruction files at the kit --------------------------------
+
+marker='<!-- house-rules:start -->'
+
+dir=$(new_repo no-instructions)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ "$(head -n 1 "$dir/AGENTS.md" 2>/dev/null)" = "$marker" ] && grep -q 'house-rules/README.md' "$dir/AGENTS.md"; then
+  pass "creates AGENTS.md with the pointer when there is no instruction file"
+else
+  fail "creates AGENTS.md with the pointer when there is no instruction file"
+fi
+
+dir=$(new_repo has-claude)
+printf '# Rules\n\nBe kind.\n' > "$dir/CLAUDE.md"
+git -C "$dir" add CLAUDE.md
+git_test -C "$dir" commit -q -m "add CLAUDE.md"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ "$(head -n 1 "$dir/CLAUDE.md")" = "$marker" ] && [ "$(tail -n 3 "$dir/CLAUDE.md")" = "$(printf '# Rules\n\nBe kind.')" ] && [ ! -e "$dir/AGENTS.md" ]; then
+  pass "puts the pointer at the top of an existing CLAUDE.md, and keeps the rest"
+else
+  fail "puts the pointer at the top of an existing CLAUDE.md, and keeps the rest"
+fi
+
+dir=$(new_repo has-both)
+printf '# Claude\n' > "$dir/CLAUDE.md"
+printf '%s\n\n# Agents\n' "$marker" > "$dir/AGENTS.md"
+git -C "$dir" add CLAUDE.md AGENTS.md
+git_test -C "$dir" commit -q -m "add both"
+agents_before=$(cksum < "$dir/AGENTS.md")
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ "$(cksum < "$dir/AGENTS.md")" = "$agents_before" ] && [ "$(head -n 1 "$dir/CLAUDE.md")" = "$marker" ]; then
+  pass "leaves a file that already has the pointer alone"
+else
+  fail "leaves a file that already has the pointer alone"
+fi
+
+dir=$(new_repo linked)
+printf '# Shared\n' > "$dir/CLAUDE.md"
+ln -s CLAUDE.md "$dir/AGENTS.md"
+git -C "$dir" add CLAUDE.md AGENTS.md
+git_test -C "$dir" commit -q -m "link AGENTS.md to CLAUDE.md"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ -L "$dir/AGENTS.md" ] && [ "$(grep -c "$marker" "$dir/CLAUDE.md")" = 1 ]; then
+  pass "keeps a linked instruction file a link, with one pointer"
+else
+  fail "keeps a linked instruction file a link, with one pointer"
+fi
+
+dir=$(new_repo linked-claude)
+printf '# Shared\n' > "$dir/AGENTS.md"
+ln -s AGENTS.md "$dir/CLAUDE.md"
+git -C "$dir" add CLAUDE.md AGENTS.md
+git_test -C "$dir" commit -q -m "link CLAUDE.md to AGENTS.md"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ -L "$dir/CLAUDE.md" ] && [ "$(grep -c "$marker" "$dir/AGENTS.md")" = 1 ]; then
+  pass "keeps a link met first a link, with one pointer in the file it points at"
+else
+  fail "keeps a link met first a link, with one pointer in the file it points at"
+fi
+
+if [ -z "$(cd "$work" && find . -path ./kit -prune -o -name '*.hrules.*' -print)" ]; then
+  pass "leaves no temporary file behind"
+else
+  fail "leaves no temporary file behind"
+fi
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then
