@@ -28,7 +28,7 @@ Everything else is read when a task needs it.
 
 When the human's request only reads, such as explaining a rule, reviewing a file or answering a question, it starts as soon as steps 1, 3 and 4 are done. Steps 2 and 5 wait until work is about to write, such as a build, a commit or anything published, or until the human asks for bearings. A session that only read changed nothing, so it ends with no handback.
 
-Only reading means reading files and the local history. A request that needs anything fetched, written, pushed or published starts in full, and so does a request that's unclear.
+Only reading means nothing is written, pushed or published. Reading files, the history, an issue or a pull request counts as reading, and so does `git fetch`, which changes nothing in the working copy. A request that's unclear starts in full.
 
 *Known as: lazy initialization. The costly setup runs on first use, not at start-up, so a request that never writes never pays for it.*
 
