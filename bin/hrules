@@ -30,8 +30,15 @@ install_kit() {
 
   # Check everything before changing anything, so a refusal leaves the
   # repository exactly as it was.
+
+  # Only committed files are copied, and the version comes from the kit's
+  # history, so the kit beside this script must be a git clone.
+  git -C "$kit_repo" rev-parse --verify -q HEAD >/dev/null ||
+    refuse "the kit beside hrules, $kit_repo, isn't a git clone"
+
   [ -d "$target_arg" ] || refuse "$target_arg is not a folder"
   target=$(cd "$target_arg" && pwd -P)
+  [ -w "$target" ] || refuse "$target can't be written to"
 
   # The kit goes at the top of a git repository, so its changes show up in
   # `git status` and can be reviewed and reverted like any other change.
@@ -49,6 +56,26 @@ install_kit() {
   # the developer can review them, or undo them all with git.
   [ -z "$(git -C "$target" status --porcelain)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
+
+  # Copy the kit as committed, not as it sits on disk, so an edit not yet
+  # committed in the kit's clone never reaches another repository. custom/
+  # stays behind: it describes the kit's own repository, and the new one
+  # writes its own when it adopts the kit.
+  version=$(git -C "$kit_repo" describe --tags --always)
+
+  # Build the copy beside its final place, then rename it in one step, so an
+  # interrupted install never leaves half a kit where house-rules/ belongs.
+  # The archive goes to a file rather than a pipe, so a failed export stops
+  # the script instead of extracting nothing.
+  staging=$(mktemp -d "$target/.house-rules.XXXXXX")
+  trap 'rm -rf "$staging"' EXIT
+  git -C "$kit_repo" archive --format=tar -o "$staging/kit.tar" HEAD \
+    house-rules ':(exclude)house-rules/custom'
+  tar -x -f "$staging/kit.tar" -C "$staging"
+  printf '%s\n' "$version" > "$staging/house-rules/VERSION"
+  mv "$staging/house-rules" "$target/house-rules"
+  rm -rf "$staging"
+  trap - EXIT
 }
 
 case "${1:-}" in

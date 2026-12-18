@@ -103,6 +103,58 @@ else
   pass "shows usage without a command"
 fi
 
+# --- Copying the kit ---------------------------------------------------------
+
+dir=$(new_repo clean)
+head_before=$(git -C "$dir" rev-parse HEAD)
+if "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+  pass "installs into a clean repository"
+else
+  fail "installs into a clean repository"
+fi
+
+expected=$(git -C "$kit" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/' | sort)
+copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
+if [ "$copied" = "$expected" ]; then
+  pass "copies every committed kit file, and nothing else"
+else
+  fail "copies every committed kit file, and nothing else"
+fi
+
+if [ ! -e "$dir/house-rules/custom" ]; then
+  pass "leaves custom/ behind"
+else
+  fail "leaves custom/ behind"
+fi
+
+if [ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always)" ]; then
+  pass "writes VERSION from git describe"
+else
+  fail "writes VERSION from git describe"
+fi
+
+if [ -z "$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')" ]; then
+  pass "leaves no temporary folder behind"
+else
+  fail "leaves no temporary folder behind"
+fi
+
+if [ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]; then
+  pass "commits nothing"
+else
+  fail "commits nothing"
+fi
+
+printf 'UNCOMMITTED-EDIT\n' >> "$kit/house-rules/README.md"
+dir=$(new_repo from-dirty-kit)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if grep -q UNCOMMITTED-EDIT "$dir/house-rules/README.md"; then
+  fail "copies the committed kit, not uncommitted edits in its clone"
+else
+  pass "copies the committed kit, not uncommitted edits in its clone"
+fi
+git -C "$kit" checkout -q -- house-rules/README.md
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then
