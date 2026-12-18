@@ -19,6 +19,7 @@ What changes, told as the next part of the story: how it will work, the choices 
 ```
 
 - **The title states the goal,** so the body doesn't repeat it.
+- **An issue holds the what and the why,** plus anything the builder can't safely decide alone, such as a rule that must hold or the order work must merge in. The how is settled while building, and recorded in the commits and the pull request. *Known as: [Card, Conversation, Confirmation](https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/). The card stays small on purpose, and the detail comes out in the conversation.*
 - **The description tells the story** in as many paragraphs as it needs, from what exists and why it needs to change to what changes. A reader can follow it from start to finish, because its sentences carry the "so" and the "because" that a list of points loses. Most issues need two or three paragraphs, and a larger one takes more.
 - **A question still open becomes a task,** such as "Confirm with finance whether…", or is settled before the issue is ready to build. A settled one is part of the story, as [Writing](../standards/writing.md) describes.
 - **Related issues are linked in the sentence they relate to:** the parent, anything that must merge first, and any issue that covers something a reader would expect to find here.
@@ -51,7 +52,7 @@ An issue is ready to build when:
 
 ## Changing an issue
 
-- **The body is the current truth.** When the scope, a decision or the zone changes, the body is edited to match, so it can always be read on its own.
+- **The body is the current truth.** When the work, a decision or the zone changes, the body is edited to match, so it can always be read on its own.
 - **Nothing is dropped unnoticed.** Before a body is replaced, the new one is compared with the old one item by item, and anything left out is named, with its reason, for the human to confirm.
 - **No comment records the change.** The commits and the pull request tell how the work got there, and trackers such as GitHub also keep the body's earlier versions. A comment would repeat them and give a reader more to scan.
 - **A zone change** also follows [Changing a zone](../rules/risk.md#changing-a-zone).
