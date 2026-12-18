@@ -28,7 +28,7 @@ flowchart TD
     idea(["New work, described by the human"]) --> plan["plan-work"]
     existing(["An existing issue"]) --> triage["triage-issues"]
     copied(["A repository the kit was just copied into"]) --> adopt["adopt-kit"]
-    adopt -- "adoption merged" --> triage
+    adopt --> review
     triage -- "needs shaping" --> plan
     plan -- "plan approved" --> write["write-issue"]
     write -- "human says start" --> implement["implement-issue"]
@@ -38,7 +38,7 @@ flowchart TD
     pr --> merge(["The human reviews and merges"])
 ```
 
-Small work takes the same path, quickly: a one-slice plan and its issue are approved together.
+An adoption goes through review like any change, and once it's merged, `triage-issues` takes the open issues without a zone. Small work takes the same path, quickly: a one-slice plan and its issue are approved together.
 
 ### Example: new work
 
