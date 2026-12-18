@@ -5,14 +5,14 @@ description: Review a change independently against its issue and the house rules
 
 # Review code
 
-**Starts from:** a branch from [`implement-issue`](../implement-issue/SKILL.md) that meets the Definition of Done apart from the review, or an open pull request the human names.
+**Starts from:** a branch from [`implement-issue`](../implement-issue/SKILL.md) that meets the Definition of Done apart from the review, an adoption branch from [`adopt-kit`](../adopt-kit/SKILL.md), or an open pull request the human names.
 **Hands to:** [`open-pr`](../open-pr/SKILL.md) once nothing blocking is left, or back to [`implement-issue`](../implement-issue/SKILL.md) to answer the findings.
 
 This skill reads and reports. It never changes the code: the builder fixes what the review finds.
 
 ## 1. Start fresh
 
-- **The reviewer is a different agent from the builder:** a new session, or a sub-agent given only the issue number and the branch, following [More than one agent](../../collaboration.md#more-than-one-agent).
+- **The reviewer is a different agent from the builder:** a new session, or a sub-agent given only the issue number and the branch, or for an adoption, the branch and `adopt-kit`, following [More than one agent](../../collaboration.md#more-than-one-agent).
 - **It reads** the issue, the diff against the base, the code around the diff, and the house rules.
 - **It doesn't read** the builder's conversation or reasoning. That is what keeps its view independent.
 - **Paired work is reviewed too.** The human saw the builder's reasoning at every step, so the reviewer is the only view that hasn't.
@@ -32,7 +32,7 @@ Before checking any line, read the whole diff end to end as one change, and answ
 
 Check, in this order, at the depth the zone calls for:
 
-1. **The issue.** Each item on its checklist has evidence: a test, or a note that it was seen working. Nothing goes beyond the issue.
+1. **The issue.** Each item on its checklist has evidence: a test, or a note that it was seen working. Nothing goes beyond the issue. An adoption has no issue, so its branch is checked against the steps of `adopt-kit` instead.
 2. **The source.** A patch where the cause could be fixed is a P1.
 3. **Correctness.** Logic, edges, failure paths, and the stack's known performance traps. For red work, also races and steps that fail halfway.
 4. **Tests,** against [Testing](../../standards/testing.md), including how much testing the zone calls for.
