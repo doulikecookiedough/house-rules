@@ -18,12 +18,10 @@ This skill writes issues, then creates them or updates an existing one. It never
 
 ## 2. Draft the issues
 
-Draft them in the shape of the [issue template](../../templates/issue.md):
+Draft them in the shape of the [issue template](../../templates/issue.md), changing the plan only as [From a plan](../../templates/issue.md#from-a-plan) describes:
 
-- **One slice:** the plan becomes one issue.
-- **Several slices:** a parent issue holds the plan, and each slice becomes its own issue, part of the parent.
 - **Titles** are short descriptions in the imperative.
-- **Each decision** in the plan now records the human's answer.
+- **Each decision** records the human's answer.
 - **Each slice issue** gets its zone as a label, with the reason in the body. The parent gets no zone.
 
 ## 3. Check each issue is ready
