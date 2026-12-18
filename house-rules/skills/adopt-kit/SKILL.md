@@ -1,0 +1,82 @@
+---
+name: adopt-kit
+description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check at the start of a session finds the kit isn't adopted, or when the human asks to adopt the kit.
+---
+
+# Adopt the kit
+
+**Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
+**Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
+
+This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. It changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels.
+
+## 1. Read the kit
+
+Read the [router](../../README.md), [Risk](../../rules/risk.md), [Commits](../../rules/commits.md) and [Testing](../../standards/testing.md), so the drafts follow the rules they feed.
+
+## 2. Survey the repository
+
+The survey only reads: it installs nothing, commits nothing and creates nothing.
+
+- **Its remote and tracker:** the `origin` remote's name, the default branch, and whether the tracker has labels.
+- **Its history:** the commit messages, for the prefixes and areas already in use.
+- **Its code:** the folders and what lives in each, and the parts that hold records, money or access, or that are hard to undo.
+- **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes.
+- **Its instruction files:** `AGENTS.md`, `CLAUDE.md` and any others at the root, and the rules they already set.
+
+## 3. Draft `custom/`, one file at a time
+
+Before the first draft, branch from the default branch. Then draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
+
+1. **`about.md`:** the repository as its `origin` remote names it, the base branch pull requests target, and the tracker, with whether it has labels. It comes first, because the adoption check and the other skills read it.
+2. **`commit-areas.md`:** the areas, from the prefixes already in the history and the folders of the code, each with what it covers. One area covers the kit itself, such as `house-rules`, and the adoption's own commits use it.
+3. **`risk-zones.md`:** one row per area of the code, with its paths, its zone and why, following [Deciding a zone](../../rules/risk.md#deciding-a-zone). Anything that holds records, money or access, or is hard to undo, is red.
+4. **`checks.md`:** the commands for the Fast, Full and Extended tiers, sorted by when they can run and how long they take, following [Tiers](../../standards/testing.md#tiers), with a time budget for each. A tier with nothing in it yet says so.
+
+## 4. Point the instruction files at the kit
+
+- **Add the pointer block where it's missing,** at the top of each instruction file at the root, or create `AGENTS.md` if there is none. A file that already has the block is left alone, so adopting twice adds nothing.
+
+  ```markdown
+  <!-- house-rules:start -->
+  This repository follows house-rules. At the start of every session, read `house-rules/README.md` and follow it. Where this file and house-rules disagree, ask before acting.
+  <!-- house-rules:end -->
+  ```
+
+- **Change nothing else at the root.** List each place where an instruction file disagrees with the kit, quoting both, and the human settles each one.
+
+*Known as: a [single source of truth](https://en.wikipedia.org/wiki/Single_source_of_truth). Each tool reads its own instruction file, and every file points to the same kit, so no copy can drift from the others.*
+
+## 5. Create the zone labels
+
+On the human's yes, create any of the three labels that don't exist yet:
+
+| Label | Colour | Description |
+|---|---|---|
+| `zone: green` | `0E8A16` | Delegated |
+| `zone: yellow` | `FBCA04` | Delegated; the commit plan is approved before building |
+| `zone: red` | `B60205` | Paired |
+
+Then list every label to check all three exist. A filtered search can miss a label created moments before.
+
+On a tracker without labels, the Zone line in each issue's body is the zone's only record, and `triage-issues` finds the issues without a zone by reading their bodies. No custom fields are used.
+
+## 6. Hand over
+
+The adoption is a change like any other: hand the branch to [`review-code`](../review-code/SKILL.md), then to [`open-pr`](../open-pr/SKILL.md). Once it is merged, offer [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
+
+## Updating the kit
+
+A newer kit replaces every file in `house-rules/` except `custom/`, which belongs to this repository. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
+
+## On GitHub
+
+| Step | Command |
+|---|---|
+| The remote's name | `git remote get-url origin` |
+| The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
+| The history's prefixes | `git log --format=%s -n 300` |
+| The CI workflows | `ls .github/workflows` |
+| Branch from the default branch | `git switch --no-track -c chore-adopt-house-rules origin/<default branch>` |
+| Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
+| Check the labels | `gh label list --limit 100` |
