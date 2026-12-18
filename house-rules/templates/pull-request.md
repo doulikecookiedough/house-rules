@@ -30,7 +30,7 @@ Closes #<issue>.
 - **What was seen working, where a test can't show it,** gets a sentence too, such as a page checked in the running app.
 - **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe. GitHub draws Mermaid diagrams in pull requests.
 - **After deploy is left out** when nothing needs doing.
-- **`Closes #<issue>.` ends the body,** after what a reader checks first, and stays plain text so GitHub closes the issue when the pull request merges.
+- **`Closes #<issue>.` ends the body,** after what a reader checks first, and stays plain text so GitHub closes the issue when the pull request merges. Work without an issue, such as an adoption, has no `Closes` line.
 
 ## Example
 
