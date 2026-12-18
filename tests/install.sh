@@ -356,7 +356,7 @@ if PATH="$work/short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>
   fail "fails when the pointer can't be written in full"
 elif [ "$(cat "$dir/CLAUDE.md")" != "# Rules" ]; then
   fail "fails when the pointer can't be written in full: CLAUDE.md changed"
-elif [ -n "$(cd "$dir" && find . -maxdepth 1 -name 'CLAUDE.md.*')" ]; then
+elif [ -n "$(cd "$dir" && find . -maxdepth 1 -name 'CLAUDE.md.hrules.*')" ]; then
   fail "fails when the pointer can't be written in full: a temporary file was left"
 else
   pass "fails when the pointer can't be written in full, leaving the file as it was"

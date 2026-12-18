@@ -68,7 +68,9 @@ trap 'exit 1' HUP INT TERM
 # condition, and a failed write would then carry on unnoticed.
 write_pointer() {
   file=$1
-  tmp=$(mktemp "$file.XXXXXX")
+  # The .hrules. in the name marks the file as the installer's, for anyone
+  # who finds one left behind.
+  tmp=$(mktemp "$file.hrules.XXXXXX")
   if [ -f "$file" ]; then
     # Copying the original first gives the new file its permissions.
     cp -p "$file" "$tmp"
