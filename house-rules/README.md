@@ -11,7 +11,9 @@ This kit sets out how work is done in this repository, by people and agents alik
    2. `~/.house-rules/profile.md`, if it exists;
    3. anything in `custom/`.
 
-   Where they differ, the most specific wins.
+   Where they differ, the most specific wins. `custom/` holds this repository's own files on top of the shared kit, and an update to the kit never touches it.
+
+   *Known as: an overlay. Drupal keeps a site's own modules in `custom/` beside the shared ones in `contrib/` for the same reason: an update replaces what is shared and leaves what is the site's own.*
 4. Read `collaboration.md`.
 5. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
