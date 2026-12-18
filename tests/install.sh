@@ -26,6 +26,7 @@ trap 'rm -rf "$work"' EXIT
 # kit's state, committed or not, is whatever a test makes it.
 kit="$work/kit"
 git clone -q "$repo_root" "$kit"
+git -C "$kit" checkout -q -B main
 mkdir -p "$kit/bin"
 cp "$repo_root/bin/hrules" "$kit/bin/hrules"
 hrules="$kit/bin/hrules"
@@ -107,6 +108,13 @@ else
     *) fail "refuses a missing folder: said '$out'" ;;
   esac
 fi
+
+git -C "$kit" checkout -q -b side
+dir=$(new_repo kit-on-side)
+expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, not main"
+git -C "$kit" checkout -q --detach
+expect_refusal "refuses while the kit clone is on no branch" "$dir" "is on no branch, not main"
+git -C "$kit" checkout -q main
 
 if "$sh_cmd" "$hrules" >/dev/null 2>&1; then
   fail "shows usage without a command: it went ahead"

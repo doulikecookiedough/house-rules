@@ -84,6 +84,12 @@ install_kit() {
   git -C "$kit_repo" rev-parse --verify -q HEAD >/dev/null ||
     refuse "the kit beside hrules, $kit_repo, isn't a git clone"
 
+  # Only the kit's main branch is installed, so work not yet merged never
+  # reaches another repository.
+  kit_branch=$(git -C "$kit_repo" symbolic-ref -q --short HEAD) || kit_branch=""
+  [ "$kit_branch" = main ] ||
+    refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; install copies only main, so unmerged work never reaches another repository (switch with: git -C $kit_repo switch main)"
+
   [ -d "$target_arg" ] || refuse "$target_arg is not a folder"
   target=$(cd "$target_arg" && pwd -P)
   [ -w "$target" ] || refuse "$target can't be written to"
