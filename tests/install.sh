@@ -418,10 +418,17 @@ fi
 dir=$(new_repo interrupted)
 PATH="$work/slow-tar:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 &
 pid=$!
-sleep 1
+# Wait until the staging folder exists, so the signal lands mid-install and
+# not before it starts, however fast or slow the machine is.
+tries=0
+while [ -z "$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')" ] && [ "$tries" -lt 50 ]; do
+  sleep 0.1
+  tries=$((tries + 1))
+done
+started=$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')
 kill -TERM "$pid" 2>/dev/null || true
 wait "$pid" 2>/dev/null || true
-check "cleans up when interrupted" '[ -z "$(left_behind "$dir")" ]'
+check "cleans up when interrupted mid-install" '[ -n "$started" ] && [ -z "$(left_behind "$dir")" ]'
 
 # --- One pointer block --------------------------------------------------------------
 
