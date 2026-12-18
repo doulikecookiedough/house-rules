@@ -23,7 +23,7 @@ What changes, told as the next part of the story: how it will work, the choices 
 - **The description tells the story** in as many paragraphs as it needs, from what exists and why it needs to change to what changes. A reader can follow it from start to finish, because its sentences carry the "so" and the "because" that a list of points loses. Most issues need two or three paragraphs, and a larger one takes more.
 - **A question still open becomes a task,** such as "Check which date format the bank's import expects", or is settled before the issue is ready to build. A settled one is part of the story, as [Writing](../standards/writing.md) describes.
 - **Related issues are linked in the sentence they relate to:** the parent, anything that must merge first, and any issue that covers something a reader would expect to find here.
-- **The checklist is the work:** one item for each piece, concrete enough that someone can check it's done, and nothing else. "Work on the logo" can't be checked, while "Show the uploaded logo on the settings page" can. *Known as: acceptance criteria.*
+- **The checklist is the work:** one item for each piece, in the imperative like a commit line, with a result someone can check. "Work on the logo" can't be checked, while "Show the uploaded logo on the settings page" can. Nothing else goes in it.
 - **A diagram follows the paragraph it explains,** when the work involves a flow, a lifecycle, a race or a structure, following the [diagram standards](../standards/diagrams.md).
 - **The text follows [Writing](../standards/writing.md).**
 
@@ -33,8 +33,8 @@ An approved plan becomes issues without losing anything it says:
 
 - **The title replaces the plan's heading.**
 - **The plan's description becomes the issue's,** and each answer to its Decisions needed joins the story, as part of how the thing works.
-- **One slice:** its zone and reason go on the Zone line, anything it depends on is linked in the description, and the plan's Done when becomes the checklist.
-- **Several slices:** the plan becomes a parent issue, whose checklist lists each slice by its issue number and title. The parent carries no zone label, because it is never built. The plan's Done when is shared out among the slices' checklists.
+- **One slice:** its zone and reason go on the Zone line, anything it depends on is linked in the description, and the checklist holds the work that delivers the plan's Done when.
+- **Several slices:** the plan becomes a parent issue, whose checklist lists each slice by its issue number and title. The parent carries no zone label, because it is never built. The plan's Done when is shared out among the slices, whose checklists hold the work that delivers it.
 
 ## Ready to build
 
@@ -73,7 +73,7 @@ Refunds are corrected by hand today, so invoice totals and the ledger disagree. 
 
 This slice adds a credit note record that holds an amount and a reason against one invoice. A credit note can't take the invoice's balance below zero, because overpayments are a separate feature with their own rules. A switch keeps credit notes off, so nothing staff see changes until the later slices use them: showing credit notes is #22, and issuing them is #23. Part of #20.
 
-- [ ] A credit note record with an amount and a reason, saved against an invoice
+- [ ] Add a credit note record with an amount and a reason, saved against an invoice
 - [ ] Reject a credit note that would take the invoice balance below zero
-- [ ] A switch that keeps credit notes off, with nothing staff see changed while it's off
+- [ ] Keep credit notes behind a switch that's off, so nothing staff see changes
 ```
