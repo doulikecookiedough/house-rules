@@ -132,11 +132,13 @@ install_kit() {
   rm -rf "$staging"
   staging=""
 
-  # Say what changed and what comes next. Nothing is committed, and it stays
-  # that way: adopt-kit reviews the install and commits it on its own branch.
+  # Say what changed and what comes next. The install only added house-rules/,
+  # so deleting that folder undoes it. Nothing is committed: adopt-kit commits
+  # the kit, and adds the pointer that lets agents find it, on its own branch.
   printf '%s\n' "Installed house-rules $version into $target/house-rules."
-  printf '%s\n' "Nothing is committed. Leave it that way: adopt-kit commits the kit on its own branch."
-  printf '%s\n' "Next: start an agent session here and say \"gather your bearings\". It will offer to adopt the kit."
+  printf '%s\n' "Nothing outside house-rules/ changed, and nothing is committed. To undo the install, delete that folder."
+  printf '%s\n' "Next: start an agent session here and say: Read house-rules/README.md and gather your bearings."
+  printf '%s\n' "The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch."
 }
 
 case "${1:-}" in

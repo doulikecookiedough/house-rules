@@ -265,8 +265,10 @@ check "creates no instruction file" '[ ! -e "$dir/AGENTS.md" ] && [ ! -e "$dir/C
 
 dir=$(new_repo report)
 out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
-check "reports that nothing is committed, and that adoption commits it" \
-  'has "$out" "Nothing is committed" && has "$out" "adopt-kit commits the kit" && has "$out" "gather your bearings"'
+check "reports that only house-rules/ changed, and how to undo it" \
+  'has "$out" "Nothing outside house-rules/ changed" && has "$out" "delete that folder"'
+check "gives the sentence that starts adoption" \
+  'has "$out" "say: Read house-rules/README.md and gather your bearings"'
 
 expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
 
