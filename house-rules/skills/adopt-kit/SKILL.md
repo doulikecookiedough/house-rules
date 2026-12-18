@@ -99,10 +99,14 @@ A newer kit replaces every file in `house-rules/` except `custom/`, which belong
 | The repository's `owner/name` | `git remote get-url origin`, or `upstream` in a fork |
 | The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
 | The branches recent pull requests target | `gh pr list --state all --limit 10 --json baseRefName` |
-| How often each prefix is used | `git log --no-merges --format=%s \| sed -n 's/^\([a-z-]*\)[(:].*/\1/p' \| sort \| uniq -c \| sort -rn` |
-| When a prefix was last used | `git log --no-merges -1 --format=%cs -E --grep='^<prefix>[(:]'` |
+| How often each prefix is used, and when one was last used | the two commands below the table |
 | The CI workflows | `ls .github/workflows` |
 | Recent CI runs, then one run's job times | `gh run list --limit 5`, then `gh run view <run-id>` |
 | Fetch, then branch from the base | `git fetch origin`, then `git switch --no-track -c chore-adopt-house-rules origin/<base>` |
 | Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
 | Check the labels | `gh label list --limit 100` |
+
+```sh
+git log --no-merges --format=%s | sed -n 's/^\([A-Za-z0-9-]*\)[(:].*/\1/p' | sort | uniq -c | sort -rn
+git log --no-merges -1 --format=%cs -E --grep='^<prefix>[(:]'
+```
