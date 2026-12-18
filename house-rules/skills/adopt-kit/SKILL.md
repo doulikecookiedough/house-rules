@@ -1,6 +1,6 @@
 ---
 name: adopt-kit
-description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check finds the kit isn't adopted, or when the human asks to adopt the kit.
+description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check finds the kit isn't adopted, when the human asks to adopt the kit, or when an installed kit is updated.
 ---
 
 # Adopt the kit
