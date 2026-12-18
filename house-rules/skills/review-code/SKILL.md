@@ -32,7 +32,7 @@ Before checking any line, read the whole diff end to end as one change, and answ
 
 Check, in this order, at the depth the zone calls for:
 
-1. **The issue.** Each item on its checklist has evidence: a test, or a note that it was seen working. Nothing goes beyond the scope.
+1. **The issue.** Each item on its checklist has evidence: a test, or a note that it was seen working. Nothing goes beyond the issue.
 2. **The source.** A patch where the cause could be fixed is a P1.
 3. **Correctness.** Logic, edges, failure paths, and the stack's known performance traps. For red work, also races and steps that fail halfway.
 4. **Tests,** against [Testing](../../standards/testing.md), including how much testing the zone calls for.
