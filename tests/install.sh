@@ -306,6 +306,27 @@ else
   fail "keeps a link met first a link, with one pointer in the file it points at"
 fi
 
+mode() { ls -l "$1" | cut -c1-10; }
+
+dir=$(new_repo modes-kept)
+printf '# Rules\n' > "$dir/CLAUDE.md"
+chmod 664 "$dir/CLAUDE.md"
+git -C "$dir" add CLAUDE.md
+git_test -C "$dir" commit -q -m "add a group-writable CLAUDE.md"
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+if [ "$(mode "$dir/CLAUDE.md")" = "-rw-rw-r--" ]; then
+  pass "keeps an instruction file's permissions"
+else
+  fail "keeps an instruction file's permissions: now $(mode "$dir/CLAUDE.md")"
+fi
+
+: > "$work/made-normally"
+if [ "$(mode "$work/no-instructions/AGENTS.md")" = "$(mode "$work/made-normally")" ]; then
+  pass "gives a new AGENTS.md the permissions any new file gets"
+else
+  fail "gives a new AGENTS.md the permissions any new file gets: $(mode "$work/no-instructions/AGENTS.md")"
+fi
+
 dir=$(new_repo ignored-claude)
 printf 'CLAUDE.md\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
