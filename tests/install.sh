@@ -9,6 +9,12 @@
 
 set -eu
 
+# Keep the developer's own git settings out of the tests, such as commit
+# signing or a hooks folder, so they give the same result on every machine.
+GIT_CONFIG_GLOBAL=/dev/null
+GIT_CONFIG_NOSYSTEM=1
+export GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM
+
 repo_root=$(cd "$(dirname "$0")/.." && pwd -P)
 sh_cmd=${TEST_SH:-sh}
 
