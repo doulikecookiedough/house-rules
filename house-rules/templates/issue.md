@@ -13,9 +13,9 @@ A short description in the imperative, in the same voice as a commit description
 **Depends on:** the issues that must merge first · **Part of:** the parent issue
 
 ### Description
-What exists today and why it needs to change, with links. For a bug: the steps to reproduce it, what happens, and what should happen.
+What exists today and why it needs to change, with links. For a bug: the numbered steps to reproduce it, what happens, and what should happen.
 
-What changes: the shape of the solution, in a few sentences.
+What changes: the shape of the solution, in a few sentences, then a list of its parts or steps if it has several.
 
 ### Done when
 - [ ] an observable outcome someone can check
@@ -28,7 +28,8 @@ When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
 - **The title states the goal,** so the body doesn't repeat it.
-- **The description is two short paragraphs:** first what exists and why it needs to change, then what changes. Sentences carry the reasoning, the "so" and the "because", that a list of fragments loses.
+- **The description is usually two short paragraphs:** first what exists and why it needs to change, then what changes. It runs longer when an issue needs more context. Sentences carry the reasoning, the "so" and the "because", that a list of fragments loses.
+- **A change with several parts or steps lists them** after the sentences that explain it, numbered when the order matters. Each part stays in the issue, so the builder doesn't have to infer it.
 - **Say what's left out only when a reader would expect it:** in the description, linking the issue that covers it, or as a decision when leaving it out was a choice worth a reason.
 - **The text follows [Writing](../standards/writing.md):** the facts first, then the sections in the order a reader needs them.
 - **Nothing to report reads "none"** on a fact line, and "None." under a heading. Part of is left out when there is no parent, and the Diagram section when nothing calls for one.
