@@ -249,6 +249,17 @@ kept=$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')
 check "keeps the staging folder, custom/ included, when the old kit can't be put back" \
   'has "$out" "the update stopped partway" && [ -n "$kept" ] && [ -n "$(cd "$dir" && find "$kept" -path "*/custom/about.md")" ]'
 
+# A folder in the old kit that can't be emptied leaves the staging folder
+# behind once the new kit is in place. Root can empty any folder, so this
+# runs only for other users.
+if [ "$(id -u)" -ne 0 ]; then
+  dir=$(installed_repo old-kit-stuck)
+  chmod 555 "$dir/house-rules/rules"
+  out=$("$sh_cmd" "$newer_hrules" update "$dir" 2>&1) && status=0 || status=$?
+  check "reports a staging folder it can't remove, without failing the update" \
+    '[ "$status" -eq 0 ] && has "$out" "the update worked, but" && has "$out" "Updated house-rules from" && grep -q "A newer line." "$dir/house-rules/README.md"'
+fi
+
 # A tar slow enough for the update to be interrupted while it stages the kit.
 mkdir "$work/slow-tar"
 printf '#!/bin/sh\nsleep 2\nexit 1\n' > "$work/slow-tar/tar"

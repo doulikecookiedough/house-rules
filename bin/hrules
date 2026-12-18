@@ -293,7 +293,10 @@ update_kit() {
   fi
   mv "$staging/house-rules" "$target/house-rules"
   swapping=""
-  rm -rf "$staging"
+  # The new kit is in place, so a staging folder that won't go away is
+  # reported rather than failing an update that worked.
+  rm -rf "$staging" 2>/dev/null ||
+    printf 'hrules: the update worked, but %s could not be removed; delete it by hand\n' "$staging" >&2
   staging=""
 
   # Nothing is committed, so the last commit still holds the old kit, and the
