@@ -43,7 +43,7 @@ flowchart TD
 - **Agents can raise a zone at any time.** An agent that finds red work inside a green issue stops and hands the decision back.
 - **Only the human lowers a zone.**
 - **Red never drops below yellow.** At the very least, the human approves the plan.
-- **Every change is recorded on the issue's Zone line,** with the date and the reason. For example: `**Zone:** yellow, run as green by the human on 2026-12-20 · the plan is a one-line change`.
+- **Every change is recorded on the issue's Zone line,** with the date and the reason. The zone's own reason stays, so both can be judged later. For example: `**Zone:** yellow · changes a report staff rely on · run as green by the human on 2026-12-20, because the plan is a one-line change`.
 - **Overrides are evidence.** A kind of work that keeps going well when run below its zone is a candidate for a lower zone, and builds the track record that [autonomous work](../collaboration.md#autonomous-work) requires.
 
 *Known as: the [principle of least privilege](https://en.wikipedia.org/wiki/Principle_of_least_privilege). Anyone can give up access, but only an authority can grant more.*
