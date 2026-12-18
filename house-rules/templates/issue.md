@@ -1,6 +1,6 @@
 # Issue
 
-An issue is the brief that work is built from. Agents are stateless, so the issue carries everything the work needs: what to build, why, what done means, and every decision already made. It is a record, so it is precise and impersonal and carries no meta-commentary.
+An issue is the brief that work is built from. Agents are stateless, so the issue carries what the builder can't work out alone: what to build, why, what done means, and the choices already settled. It is a record, so it is precise and impersonal and carries no meta-commentary.
 
 ## Title
 
@@ -13,13 +13,13 @@ A short description in the imperative, in the same voice as a commit description
 
 What exists today, and why it needs to change, with links. For a bug: the numbered steps to reproduce it, what happens, and what should happen.
 
-What changes, told as the next part of the story: how it will work, the choices already settled and their reasons, and the issues that cover the work around it.
+What changes, told as the next part of the story: how it will behave, the choices already settled and their reasons, and the issues that cover the work around it.
 
 - [ ] A piece of the work, concrete enough that someone can check it's done
 ```
 
 - **The title states the goal,** so the body doesn't repeat it.
-- **An issue holds the what and the why,** plus anything the builder can't safely decide alone, such as a rule that must hold or the order work must merge in. The how is settled while building, and recorded in the commits and the pull request. *Known as: [Card, Conversation, Confirmation](https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/). The card stays small on purpose, and the detail comes out in the conversation.*
+- **An issue holds the what and the why,** plus anything the builder can't safely decide alone, such as a rule that must hold or the order work must merge in. How it's built is settled while building, and recorded in the commits and the pull request. *Known as: [Card, Conversation, Confirmation](https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/). The card stays small on purpose, and the detail comes out in the conversation.*
 - **The description tells the story** in as many paragraphs as it needs, from what exists and why it needs to change to what changes. A reader can follow it from start to finish, because its sentences carry the "so" and the "because" that a list of points loses. Most issues need two or three paragraphs, and a larger one takes more.
 - **A question still open becomes a task,** such as "Check which date format the bank's import expects", or is settled before the issue is ready to build. A settled one is part of the story, as [Writing](../standards/writing.md) describes.
 - **Related issues are linked in the sentence they relate to:** the parent, anything that must merge first, and any issue that covers something a reader would expect to find here.
@@ -32,7 +32,7 @@ What changes, told as the next part of the story: how it will work, the choices 
 An approved plan becomes issues without losing anything it says:
 
 - **The title replaces the plan's heading.**
-- **The plan's description becomes the issue's,** and each answer to its Decisions needed joins the story, as part of how the thing works.
+- **The plan's description becomes the issue's,** and each answer to its Decisions needed joins the story, as part of how the thing behaves.
 - **One slice:** its zone and reason go on the Zone line, anything it depends on is linked in the description, and the checklist holds the work that delivers the plan's Done when.
 - **Several slices:** the plan becomes a parent issue, whose checklist lists each slice by its issue number and title. The parent carries no zone label, because it is never built. The plan's Done when is shared out among the slices, whose checklists hold the work that delivers it.
 
