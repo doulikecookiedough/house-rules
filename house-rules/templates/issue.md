@@ -28,12 +28,12 @@ What changes, told as the next part of the story: how it will work, the choices 
 
 ## From a plan
 
-An approved plan becomes issues word for word, apart from these changes:
+An approved plan becomes issues without losing anything it says:
 
 - **The title replaces the plan's heading.**
-- **Decisions needed becomes Decisions,** and each decision records its answer.
-- **One slice:** the slice's row becomes the fact lines, with its zone on the Zone line and its dependencies on the Depends on line. The Slices table goes.
-- **Several slices:** the plan becomes a parent issue, and its slice table gains an Issue column linking each slice to its own issue. The parent carries no zone label: it is never built, and its table shows each slice's zone.
+- **The plan's description becomes the issue's,** and each answer to its Decisions needed joins the story, as part of how the thing works.
+- **One slice:** its zone and reason go on the Zone line, anything it depends on is linked in the description, and the plan's Done when becomes the checklist.
+- **Several slices:** the plan becomes a parent issue, whose checklist lists each slice by its issue number and title. The parent carries no zone label, because it is never built. The plan's Done when is shared out among the slices' checklists.
 
 ## Ready to build
 

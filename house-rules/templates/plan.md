@@ -7,7 +7,7 @@ A plan shapes what to build and why, before any issue exists. It stays a proposa
 - **While it is being reviewed,** the plan lives in the conversation.
 - **Once approved,** `write-issue` records it straight away, as in [From a plan](issue.md#from-a-plan):
   - **one slice:** the plan becomes that issue
-  - **several slices:** a parent issue holds the plan, and each slice becomes its own issue, linked to the parent
+  - **several slices:** each slice becomes its own issue, and a parent issue lists them in its checklist
 
 ## Template
 
@@ -17,7 +17,7 @@ A plan shapes what to build and why, before any issue exists. It stays a proposa
 ### Description
 What exists today and why it needs to change, with links.
 
-What changes: the shape of the solution, in a few sentences, then a list of its parts or steps if it has several.
+What changes, told as the next part of the story.
 
 ### Done when
 - [ ] an observable outcome someone can check
@@ -34,7 +34,7 @@ What changes: the shape of the solution, in a few sentences, then a list of its 
 When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
-- **The heading states the goal,** and the description and anything left out follow the [issue template](issue.md#template): usually two short paragraphs, a list where the change has several parts or steps, and a leave-out only where a reader would expect one.
+- **The heading states the goal,** and the description tells the story as the [issue template](issue.md#template) describes.
 - **The text follows [Writing](../standards/writing.md).** A plan has no zone of its own, so the slices table, where each slice's zone shows, comes straight after "Done when".
 - **Nothing to report reads "None."** under a heading. The Diagram section is left out when nothing calls for one.
 - **"Done when" lists outcomes, not activities.** Write "a reviewer can see the uploaded logo on the settings page", not "work on the logo".
