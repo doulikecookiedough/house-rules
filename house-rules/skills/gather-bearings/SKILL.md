@@ -1,6 +1,6 @@
 ---
 name: gather-bearings
-description: Find out where work stands at the start of a session (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use at the start of a session, before any work that writes, or when the human asks for bearings.
+description: Find out where work stands (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use before a session's first write, or when the human asks for bearings.
 ---
 
 # Gather bearings
@@ -38,6 +38,8 @@ In the conversation voice, in about five lines, cover:
 - what has changed since;
 - anything stuck;
 - the proposed next step, as a question.
+
+When it runs partway through a session, before a write the human has just asked for, that write is the proposed next step.
 
 When there is nothing to report, say so plainly. Then:
 
