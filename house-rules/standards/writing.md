@@ -6,10 +6,10 @@ A record is read far more often than it is written, and mostly scanned. A reader
 
 ## Layout
 
-- **A record tells a story.** Its paragraphs take a reader from what exists, to why it needs to change, to what changes, each following from the one before. It has as many paragraphs as the story needs.
+- **An issue, a plan or a pull request tells a story.** Its paragraphs take a reader from what exists, to why it needs to change, to what changes, each following from the one before. It has as many paragraphs as the story needs.
 - **The first sentence of a paragraph says what it is about,** so a reader can skim the openings and still follow.
 - **One list, one kind.** A list holds one kind of thing, such as the pieces of work in an issue or the changes in a pull request's summary. A story told as a list, or a list that mixes descriptions with tasks, leaves the reader to work out how the items connect.
-- **A settled choice is part of the story,** stated as how the thing works, with its reason. A question still open becomes a task, or is settled before the record is written.
+- **A settled choice is part of the story,** stated as how the thing works, with its reason.
 - **Related work is linked in the sentence it relates to,** including any issue that covers something left out.
 - **Facts an agent or a filter needs go on one line at the top,** such as an issue's zone.
 - **Headings mark parts a reader jumps between,** such as a pull request's Summary and What this does. A short record needs none, and one that fits on one screen leads its parts with bold labels, as a handback does.
