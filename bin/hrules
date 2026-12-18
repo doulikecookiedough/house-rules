@@ -54,6 +54,9 @@ cleanup() {
   if [ -n "$tmp" ]; then rm -f "$tmp"; fi
 }
 trap cleanup EXIT
+# Some shells, dash among them, skip the EXIT trap when a signal stops the
+# script, so each signal leaves through `exit`, which runs it.
+trap 'exit 1' HUP INT TERM
 
 # Put the block at the top of a file, or create the file holding just the
 # block. The new content goes into a temporary file in the same folder, its

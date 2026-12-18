@@ -303,6 +303,40 @@ if [ "$(id -u)" -ne 0 ]; then
   chmod 600 "$dir/CLAUDE.md"
 fi
 
+# --- Cleaning up after a failure or an interrupt ---------------------------------
+
+# A tar that fails once the staging folder exists, and one that is slow enough
+# to be interrupted.
+mkdir "$work/failing-tar" "$work/slow-tar"
+printf '#!/bin/sh\nexit 1\n' > "$work/failing-tar/tar"
+printf '#!/bin/sh\nsleep 2\nexit 1\n' > "$work/slow-tar/tar"
+chmod +x "$work/failing-tar/tar" "$work/slow-tar/tar"
+
+left_behind() {
+  (cd "$1" && find . -maxdepth 1 \( -name '.house-rules.*' -o -name house-rules \))
+}
+
+dir=$(new_repo failing-step)
+if PATH="$work/failing-tar:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+  fail "cleans up when a step fails: the install went ahead"
+elif [ -n "$(left_behind "$dir")" ]; then
+  fail "cleans up when a step fails: left $(left_behind "$dir")"
+else
+  pass "cleans up when a step fails"
+fi
+
+dir=$(new_repo interrupted)
+PATH="$work/slow-tar:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 &
+pid=$!
+sleep 1
+kill -TERM "$pid" 2>/dev/null || true
+wait "$pid" 2>/dev/null || true
+if [ -n "$(left_behind "$dir")" ]; then
+  fail "cleans up when interrupted: left $(left_behind "$dir")"
+else
+  pass "cleans up when interrupted"
+fi
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then
