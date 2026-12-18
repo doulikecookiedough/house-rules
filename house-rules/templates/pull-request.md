@@ -24,6 +24,7 @@ Closes #<issue>.
 ```
 
 - **The text follows [Writing](../standards/writing.md).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
+- **What this does is told from the reader's side:** the problem and the change as someone who wasn't there would meet them. How each piece is built, and the edge cases a review found, get a sentence at most, because the commits and the changed files hold the breakdown. *Known as: the [curse of knowledge](https://en.wikipedia.org/wiki/Curse_of_knowledge). Once you know the details, it's hard to imagine not knowing them, so every one seems worth saying.*
 - **The Summary has at most five bullets,** each a change in the imperative, like a commit line.
 - **What this does names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
 - **A P1 found in review, a departure from the approved plan, a commit over five files or a new commit area** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
