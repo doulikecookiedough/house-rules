@@ -191,10 +191,14 @@ else
   esac
 fi
 
-side_kit=$(kit_clone side-kit)
+# An apostrophe in the kit's path tests the quoting of the printed command.
+side_kit=$(kit_clone "side kit's clone")
 git -C "$side_kit" checkout -q -b side
 dir=$(new_repo kit-on-side)
 expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, not main" "$side_kit/bin/hrules"
+switch=$(printf '%s\n' "$out" | sed -n 's/.*(switch with: \(.*\))$/\1/p')
+check "prints a switch command that works, whatever the kit's path" \
+  'eval "$switch" >/dev/null 2>&1 && [ "$(git -C "$side_kit" symbolic-ref --short HEAD)" = main ]'
 
 detached_kit=$(kit_clone detached-kit)
 git -C "$detached_kit" checkout -q --detach
@@ -302,7 +306,6 @@ if [ "$(id -u)" -ne 0 ]; then
   chmod 555 "$dir"
   expect_refusal "refuses a repository it can't write to" "$dir" "can't be written to"
   chmod 755 "$dir"
-
 fi
 
 # --- Cleaning up after a failure or an interrupt ---------------------------------
