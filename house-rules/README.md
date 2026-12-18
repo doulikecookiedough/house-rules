@@ -5,14 +5,15 @@ This kit sets out how work is done in this repository, by people and agents alik
 ## At the start of every session
 
 1. Read this file.
-2. Read the profiles, most general first:
+2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does. If it doesn't, say the kit isn't adopted, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the human's answer before any other work.
+3. Read the profiles, most general first:
    1. `profiles/default.md`;
    2. `~/.house-rules/profile.md`, if it exists;
    3. anything in `custom/`.
 
    Where they differ, the most specific wins.
-3. Read `collaboration.md`.
-4. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
+4. Read `collaboration.md`.
+5. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
 Everything else is read when a task needs it.
 
