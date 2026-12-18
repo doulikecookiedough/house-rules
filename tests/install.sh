@@ -167,6 +167,7 @@ expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, n
 
 detached_kit=$(kit_clone detached-kit)
 git -C "$detached_kit" checkout -q --detach
+dir=$(new_repo kit-detached)
 expect_refusal "refuses while the kit clone is on no branch" "$dir" "is on no branch, not main" "$detached_kit/bin/hrules"
 
 mkdir "$work/linked-bin"
