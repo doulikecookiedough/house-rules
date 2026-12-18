@@ -53,6 +53,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 
 | I need to… | Read |
 |---|---|
+| Adopt the kit in a repository it was copied into | [`adopt-kit`](skills/adopt-kit/SKILL.md) |
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
@@ -69,6 +70,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
+| Find the base branch, or this repository's name | [About this repository](custom/about.md) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](custom/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](custom/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
