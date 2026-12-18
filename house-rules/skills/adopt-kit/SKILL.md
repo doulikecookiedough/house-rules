@@ -26,14 +26,16 @@ The survey only reads: it installs nothing, runs none of the repository's checks
 
 ## 3. Draft `custom/`, one file at a time
 
-Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
+Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
 
 The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
-Each file is short, and its shape is the one below, because a copied kit doesn't include house-rules' own.
+Each file is short, and its shape is the one below.
 
 1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. A type such as `feat` or `fix` isn't an area, though a scope in brackets is close to one. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
-2. **`about.md`:** a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too.
+2. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
+3. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
+4. **`about.md`:** a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too. It comes last, because the adoption check trusts it: once it names this repository, every new session reads the other files as this one's.
 
    ```markdown
    - **Repository:** `owner/name`, as its `origin` remote names it
@@ -41,8 +43,9 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
    - **Tracker:** GitHub issues, with labels
    ```
 
-3. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
-4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
+If the session ends before `about.md` is committed, leave a handback in `~/.house-rules/handbacks/<repo>.md`, so the next session knows the adoption is half done.
+
+*Known as: a commit marker. A batch job writes its success marker only after every output is in place, so a reader that sees the marker can trust the rest.*
 
 ## 4. Point the instruction files at the kit
 
