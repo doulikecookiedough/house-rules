@@ -73,7 +73,7 @@ On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#
 Draft `about.md` last, as its own commit, once everything before it is in place. It has a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too.
 
 ```markdown
-- **Repository:** `owner/name`, as its `origin` remote names it
+- **Repository:** `owner/name`, as its `origin` remote names it, or its `upstream` remote in a fork
 - **Base branch:** `main`, the branch pull requests target
 - **Tracker:** GitHub issues, with labels
 ```
