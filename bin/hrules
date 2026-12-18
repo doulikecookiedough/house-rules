@@ -111,7 +111,16 @@ install_kit() {
       git -C "$target" check-ignore --stdin 2>/dev/null
   ) || status=$?
   case $status in
-    0) refuse "$target's .gitignore would hide $(printf '%s\n' "$ignored" | wc -l | tr -d ' ') kit files, such as $(printf '%s\n' "$ignored" | sed -n 1p); change it so the kit can be committed" ;;
+    0)
+      # -v names the rule as source:line:pattern, then a tab, so the refusal
+      # points at the rule wherever it lives. It's asked only about a file
+      # already found ignored, because -v also reports rules that re-include.
+      path=$(printf '%s\n' "$ignored" | sed -n 1p)
+      rule=$(git -C "$target" check-ignore -v -- "$path" | cut -f1)
+      count=$(printf '%s\n' "$ignored" | wc -l | tr -d ' ')
+      if [ "$count" -eq 1 ]; then what="the kit file $path"; else what="$count kit files, such as $path"; fi
+      refuse "git would ignore $what, by the rule $rule; change it so the kit can be committed"
+      ;;
     1) ;;
     *) refuse "git couldn't check its ignore rules in $target, so nothing was changed" ;;
   esac
