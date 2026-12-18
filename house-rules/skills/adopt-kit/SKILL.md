@@ -88,7 +88,9 @@ The adoption is a change like any other: hand the branch to `review-code`, then 
 
 ## Updating the kit
 
-A newer kit replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and a file the newer kit no longer has is removed, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
+`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and removes a file the newer kit no longer has, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
+
+When the newer kit's pointer block, shown in [step 4](#4-point-the-instruction-files-at-the-kit), differs from the block in the instruction files, bring each file's block in line, in the same commit as the update, so every session reads the newer pointer.
 
 ## On GitHub
 
