@@ -148,7 +148,9 @@ check_not_ignored() {
 # it adopts the kit. check_not_ignored asks about the same files, so a change
 # to what's copied changes its list too.
 stage_kit() {
-  version=$(git -C "$kit_repo" describe --tags --always)
+  # --long keeps the commit in the version even on a tagged commit, as
+  # <tag>-0-g<hash>, because a tag can move and a commit can't.
+  version=$(git -C "$kit_repo" describe --tags --always --long)
   # The archive goes to a file rather than a pipe, so a failed export stops
   # the script instead of extracting nothing.
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
@@ -196,6 +198,19 @@ exists() {
   [ -e "$1" ] || [ -L "$1" ]
 }
 
+# The commit an installed VERSION names: the hash after its last -g, or the
+# whole value when the kit had no tag, as 7 to 40 hex digits. Only that hash
+# reaches git, so a tag, a branch or any other name in the file can't stand
+# in for the commit that was installed.
+version_commit() {
+  hash=${1##*-g}
+  case $hash in
+    '' | *[!0-9a-f]*) return 1 ;;
+  esac
+  [ "${#hash}" -ge 7 ] && [ "${#hash}" -le 40 ] || return 1
+  printf '%s\n' "$hash"
+}
+
 # Undo whichever of the update's renames happened, in reverse. When the new
 # kit is already in place, the update finished and there is nothing to undo.
 restore_old_kit() {
@@ -219,14 +234,18 @@ update_kit() {
   if [ -L "$target/house-rules" ] || [ ! -f "$target/house-rules/VERSION" ]; then
     refuse "$target has no installed kit to update; install one with hrules install"
   fi
-  old_version=$(sed -n 1p "$target/house-rules/VERSION")
+  # A checkout that writes Windows line endings adds a carriage return.
+  old_version=$(sed -n 1p "$target/house-rules/VERSION" | tr -d '\r')
 
   # An update only moves forward along the kit's history, so the installed
-  # version must be a commit in this clone, at or before its main. Otherwise
-  # the clone is older than the installed kit, or a different kit, and copying
-  # it would quietly move the kit backwards.
-  old_commit=$(git -C "$kit_repo" rev-parse -q --verify "$old_version^{commit}") || old_commit=""
-  [ -n "$old_commit" ] && git -C "$kit_repo" merge-base --is-ancestor "$old_commit" HEAD ||
+  # commit must be in this clone, at or before its main. Otherwise the clone
+  # is older than the installed kit, or a different kit, and copying it would
+  # quietly move the kit backwards.
+  old_hash=$(version_commit "$old_version") ||
+    refuse "house-rules/VERSION in $target holds '$old_version', which isn't a version hrules writes"
+  old_commit=$(git -C "$kit_repo" rev-parse -q --verify "$old_hash^{commit}") ||
+    refuse "the kit clone at $kit_repo doesn't have the installed kit's commit, $old_hash, so it's older than the installed kit or a different kit"
+  git -C "$kit_repo" merge-base --is-ancestor "$old_commit" HEAD ||
     refuse "the installed kit, $old_version, isn't in the history of the kit clone's main at $kit_repo, so updating from that clone would move the kit backwards"
   if [ "$old_commit" = "$(git -C "$kit_repo" rev-parse HEAD)" ]; then
     printf '%s\n' "house-rules in $target is already at $old_version; there's nothing to update."

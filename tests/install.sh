@@ -152,10 +152,17 @@ copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
 check "copies every committed kit file, and nothing else" '[ "$copied" = "$expected" ]'
 check "leaves custom/ behind" '[ ! -e "$dir/house-rules/custom" ]'
 check "writes VERSION from git describe" \
-  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always)" ]'
+  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always --long)" ]'
 check "leaves no temporary folder behind" \
   '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
 check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
+
+tagged=$(kit_clone tagged-kit)
+git -C "$tagged" tag stable
+dir=$(new_repo from-tagged-kit)
+"$sh_cmd" "$tagged/bin/hrules" install "$dir" >/dev/null 2>&1 || true
+check "keeps the commit in VERSION on a tagged commit" \
+  '[ "$(cat "$dir/house-rules/VERSION")" = "stable-0-g$(git -C "$tagged" rev-parse --short HEAD)" ]'
 
 dirty_kit=$(kit_clone dirty-kit)
 printf 'UNCOMMITTED-EDIT\n' >> "$dirty_kit/house-rules/README.md"

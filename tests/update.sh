@@ -72,7 +72,7 @@ check "changes nothing when the installed version is already the clone's" \
 
 dir=$(installed_repo from-newer-kit "$newer_hrules")
 expect_refusal "refuses a kit clone older than the installed kit" "$dir" \
-  "isn't in the history of the kit clone's main"
+  "doesn't have the installed kit's commit"
 
 # A clone that has the installed commit on another branch, while its main is
 # behind it.
@@ -82,14 +82,46 @@ dir=$(installed_repo ahead-of-main "$newer_hrules")
 expect_refusal "refuses when the installed version is ahead of the clone's main" "$dir" \
   "isn't in the history of the kit clone's main" "$behind/bin/hrules"
 
-for version in 0000000 ''; do
-  dir=$(installed_repo "unknown-version-${version:-empty}")
+dir=$(installed_repo unknown-commit)
+printf '0000000\n' > "$dir/house-rules/VERSION"
+git -C "$dir" add house-rules/VERSION
+git_test -C "$dir" commit -q -m "a commit the clone doesn't know"
+expect_refusal "refuses an installed commit the clone doesn't know" "$dir" \
+  "doesn't have the installed kit's commit, 0000000" "$newer_hrules"
+
+# Names git would resolve, a tag-only version, and an empty file: none is a
+# version hrules writes, so none is taken for the installed commit.
+for version in HEAD main stable '' ' 1234567'; do
+  dir=$(installed_repo "not-a-version-$(printf '%s' "${version:-empty}" | tr -c 'a-z0-9' '-')")
   printf '%s\n' "$version" > "$dir/house-rules/VERSION"
   git -C "$dir" add house-rules/VERSION
-  git_test -C "$dir" commit -q -m "a version the clone doesn't know"
-  expect_refusal "refuses an installed version the clone doesn't know ($version)" "$dir" \
-    "isn't in the history of the kit clone's main" "$newer_hrules"
+  git_test -C "$dir" commit -q -m "a VERSION hrules didn't write"
+  expect_refusal "refuses a VERSION hrules didn't write ('$version')" "$dir" \
+    "which isn't a version hrules writes" "$newer_hrules"
 done
+
+dir=$(installed_repo windows-line-ending)
+printf '%s\r\n' "$(cat "$dir/house-rules/VERSION")" > "$dir/house-rules/VERSION"
+git -C "$dir" add house-rules/VERSION
+git_test -C "$dir" commit -q -m "a VERSION with a carriage return"
+check "reads a VERSION with a Windows line ending" '"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1'
+
+# A tag that moved since the install: the installed commit, not the tag's
+# current commit, decides whether there's anything to update.
+tagged=$(kit_clone tagged-kit)
+git -C "$tagged" tag stable
+tagged_newer="$work/tagged-newer-kit"
+git clone -q "$tagged" "$tagged_newer"
+git -C "$tagged_newer" checkout -q -B main
+mkdir -p "$tagged_newer/bin"
+cp "$hrules" "$tagged_newer/bin/hrules"
+printf 'After the tag.\n' >> "$tagged_newer/house-rules/README.md"
+git -C "$tagged_newer" add house-rules
+git_test -C "$tagged_newer" commit -q -m "after the tag"
+git -C "$tagged_newer" tag -f stable >/dev/null
+dir=$(installed_repo moved-tag "$tagged/bin/hrules")
+out=$("$sh_cmd" "$tagged_newer/bin/hrules" update "$dir" 2>&1) || true
+check "updates from the installed commit when its tag has moved" 'grep -q "After the tag." "$dir/house-rules/README.md"'
 
 # --- Replacing the kit --------------------------------------------------------
 
@@ -105,7 +137,7 @@ check "holds exactly the newer kit's files, outside custom/" '[ "$copied" = "$ex
 check "brings in a changed kit file" 'grep -q "A newer line." "$dir/house-rules/README.md"'
 check "removes a file the newer kit retired" '[ ! -e "$dir/house-rules/templates/handback.md" ]'
 check "rewrites VERSION from git describe" \
-  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$newer" describe --tags --always)" ]'
+  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$newer" describe --tags --always --long)" ]'
 check "leaves custom/ byte-for-byte unchanged" '[ "$(snapshot "$dir/house-rules/custom")" = "$custom_before" ]'
 check "changes nothing outside house-rules/" '[ "$(snapshot_outside "$dir" house-rules)" = "$outside_before" ]'
 check "leaves no temporary folder behind" \
@@ -126,7 +158,7 @@ dir=$(installed_repo reported)
 old=$(cat "$dir/house-rules/VERSION")
 out=$("$sh_cmd" "$newer_hrules" update "$dir" 2>&1) || true
 check "reports the old and new versions" \
-  'has "$out" "Updated house-rules from $old to $(git -C "$newer" describe --tags --always)"'
+  'has "$out" "Updated house-rules from $old to $(git -C "$newer" describe --tags --always --long)"'
 check "lists the kit's commits between the two versions" 'has "$out" "a newer kit"'
 check "leaves out commits that don't touch the kit" '! has "$out" "a change outside the kit"'
 check "reports that custom/ and the root are unchanged, and nothing is committed" \
