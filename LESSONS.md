@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-17 · Issues carried detail they didn't need
+
+- **What happened:** A second rewrite of the open issues dropped six details, even with a rule to compare the old and new bodies item by item. Only two mattered: a step that must not run twice, and the order two issues merge in. The other four were detail the builder settles while building, or that the Definition of Done already checks. A "scope" kept as a concept had invited issues to list everything.
+- **Why it mattered:** Every detail in an issue is one more thing a rewrite can lose and a reader must hold, and the details that matter get lost among the ones that don't.
+- **What changed:** An issue holds the what and the why, plus anything the builder can't safely decide alone, and the kit no longer speaks of scope. See the [issue template](house-rules/templates/issue.md#template).
+
 ## 2026-12-17 · The templates outgrew the records they came from
 
 - **What happened:** Each round of building the kit gave a real concern its own section in the issue and pull request templates: the zone, the dependencies, decisions, a diagram, the review and flags. Rewritten into that shape, an issue told its solution twice and set three lists side by side, and the human found it harder to read than the plain records the format began as.
