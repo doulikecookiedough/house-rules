@@ -34,8 +34,8 @@ An agent remembers nothing between sessions. Everything it knows, it read from t
 Three rules follow:
 
 1. **If it isn't written down, it didn't happen.** Conversation can start work, but every decision ends up somewhere durable: the issue, the pull request, a commit, or the house rules. When a decision is made in conversation, the agent records it before acting on it.
-2. **Every session starts with `gather-bearings`.** The agent reads where things stand before doing anything else.
-3. **Every session ends with a handback.** The agent records what it did, what's left, and what the next session needs to know.
+2. **Every session gathers bearings before it writes.** The agent reads where things stand with `gather-bearings` before changing anything. A request that only reads starts at once, as the [router](README.md#a-request-that-only-reads) explains.
+3. **A session that leaves something for the next one ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. Every session that wrote leaves one, and the [router](README.md#a-request-that-only-reads) says when a session that only read does.
 
 | Channel | Examples | Lasts |
 |---|---|---|
@@ -56,7 +56,7 @@ Each channel has its own voice:
 
 ### Picking up where we left off
 
-Every session opens with a short recap from `gather-bearings`: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
+When a session picks up earlier work, or before its first write, `gather-bearings` gives a short recap: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
 
 ### Every suggestion shows its roots
 
@@ -154,7 +154,7 @@ The agent waits for an answer and never treats silence as a yes. It records the 
 
 **The human can expect an agent to:**
 
-- start every session with `gather-bearings` and end it with a handback;
+- gather bearings before a session's first write, and end a session with a handback when it leaves something for the next one;
 - follow the skill for the task, and produce output that matches its template;
 - stop and ask at the points above, in the shape above;
 - never merge, release, or approve its own work.

@@ -1,11 +1,11 @@
 ---
 name: adopt-kit
-description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check at the start of a session finds the kit isn't adopted, or when the human asks to adopt the kit.
+description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check finds the kit isn't adopted, or when the human asks to adopt the kit.
 ---
 
 # Adopt the kit
 
-**Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
+**Starts from:** the adoption check, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
 This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates instruction files only when the repository has none, so the pointer has a place.

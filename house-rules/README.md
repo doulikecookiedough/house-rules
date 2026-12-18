@@ -4,15 +4,17 @@ This kit sets out how work is done in this repository, by people and agents alik
 
 ## At the start of every session
 
+A request that only reads skips steps 2 and 5 until work is about to write, as [A request that only reads](#a-request-that-only-reads) explains.
+
 1. Read this file.
 2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does, or its `upstream` remote in a fork.
    - **If it doesn't,** say the kit isn't adopted here, offer [`adopt-kit`](skills/adopt-kit/SKILL.md) to set it up first, and wait for the human's answer before any other work.
      - **Say why it helps:** the agent learns this repository's own risk zones, commit areas, checks and base branch once, instead of asking about each as it goes.
-   - **If the human declines,** carry on without reading `custom/`. Say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
+   - **If the human declines,** carry on. Say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. Read the profiles, most general first:
    1. `profiles/default.md`;
    2. `~/.house-rules/profile.md`, if it exists;
-   3. anything in `custom/`.
+   3. anything in `custom/`, but only when `custom/about.md` names this repository, the same check as step 2. A `custom/` copied from another repository describes that one.
 
    Where they differ, the most specific wins. `custom/` holds this repository's own files on top of the shared kit, and an update to the kit never touches it.
 
@@ -21,6 +23,16 @@ This kit sets out how work is done in this repository, by people and agents alik
 5. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
 Everything else is read when a task needs it.
+
+### A request that only reads
+
+When the human's request only reads, such as explaining a rule, reviewing a file or answering a question, it starts as soon as steps 1, 3 and 4 are done. Steps 2 and 5 wait until work is about to write, such as a build, a commit or anything published, or until the human asks for bearings. A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings.
+
+Only reading means nothing is written, pushed or published. Reading files, the history, an issue or a pull request counts as reading. So do `git fetch` and running a check, when they leave the working tree as they found it, ignored files aside. A request that's unclear starts in full.
+
+A session that only read ends with no handback, unless it leaves something the next session needs, such as a review or an open question. Writing that handback doesn't bring back steps 2 and 5.
+
+*Known as: lazy initialization. The costly setup runs on first use, not at start-up, so a request that never writes never pays for it.*
 
 ## How work flows
 

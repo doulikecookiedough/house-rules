@@ -1,6 +1,6 @@
 ---
 name: gather-bearings
-description: Find out where work stands at the start of a session (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use at the start of every session, before any other work.
+description: Find out where work stands (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use when a session picks up earlier work, before its first write, or when the human asks for bearings.
 ---
 
 # Gather bearings
@@ -38,6 +38,8 @@ In the conversation voice, in about five lines, cover:
 - what has changed since;
 - anything stuck;
 - the proposed next step, as a question.
+
+When it runs partway through a session, before a write the human has just asked for, that write is the proposed next step. A paired session still waits for the go, because the recap can turn up something that changes the request, such as uncommitted work or a pull request that has already merged.
 
 When there is nothing to report, say so plainly. Then:
 
