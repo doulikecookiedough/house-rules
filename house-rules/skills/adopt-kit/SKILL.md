@@ -84,7 +84,7 @@ The adoption check trusts this file: once it names this repository, every new se
 
 ## 7. Hand over
 
-The adoption is a change like any other: hand the branch to [`review-code`](../review-code/SKILL.md), then to [`open-pr`](../open-pr/SKILL.md). It has no issue, so this skill is its brief. The review checks the branch against its steps, which stand in for an issue's checklist in the Definition of Done. Findings are answered here, paired, the way [`implement-issue`](../implement-issue/SKILL.md#answering-a-review) answers them, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
+The adoption is a change like any other: hand the branch to `review-code`, then to `open-pr`. It has no issue, so this skill is its brief. The review checks the branch against its steps, which stand in for an issue's checklist in the Definition of Done. Findings are answered here, paired, the way `implement-issue` answers them, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer `triage-issues` for the open issues without a zone.
 
 ## Updating the kit
 
