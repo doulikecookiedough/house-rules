@@ -56,7 +56,7 @@ A red issue can often be split so that most of its work lands in a lower zone, l
 
 ## The repository's list
 
-`custom/risk-zones.md` has one row per area of the code, naming its paths, with its zone and the reason. These areas follow what the code does, so they can cut across the commit areas:
+`custom/risk-zones.md` has one row per area, usually a part of the code named by its paths, with its zone and the reason. These areas follow what the code does, so they can cut across the commit areas:
 
 | Area | Zone | Why |
 |---|---|---|
