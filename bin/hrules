@@ -1,7 +1,9 @@
 #!/bin/sh
-# hrules: install the house-rules kit into another git repository.
+# hrules: install the house-rules kit into another git repository, or move
+# an installed kit forward to this clone's version.
 #
 #   hrules install [path]
+#   hrules update [path]
 #
 # The path defaults to the current folder. bin/ goes on PATH rather than the
 # script being linked elsewhere, because the script finds the kit next to it.
@@ -15,7 +17,7 @@ set -eu
 unset CDPATH
 
 usage() {
-  printf '%s\n' "usage: hrules install [path]" >&2
+  printf '%s\n' "usage: hrules install [path]" "       hrules update [path]" >&2
   exit 2
 }
 
@@ -43,9 +45,15 @@ quote() {
 }
 
 # Remove the staging folder if the script ends before the kit is in place,
-# however it ends.
+# however it ends. An update that stops mid-swap first puts the old kit back,
+# and if that fails, the staging folder is kept, since it holds custom/.
 staging=""
+swapping=""
 cleanup() {
+  if [ -n "$swapping" ] && ! restore_old_kit; then
+    printf 'hrules: the update stopped partway; the old kit, custom/ included, is in %s\n' "$staging" >&2
+    return
+  fi
   if [ -n "$staging" ]; then rm -rf "$staging"; fi
 }
 trap cleanup EXIT
@@ -69,7 +77,7 @@ check_kit_clone() {
   # reaches another repository.
   kit_branch=$(git -C "$kit_repo" symbolic-ref -q --short HEAD) || kit_branch=""
   [ "$kit_branch" = main ] ||
-    refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; install copies only main, so unmerged work never reaches another repository (switch with: git -C $(quote "$kit_repo") switch main)"
+    refuse "the kit clone at $kit_repo is on ${kit_branch:-no branch}, not main; hrules copies only main, so unmerged work never reaches another repository (switch with: git -C $(quote "$kit_repo") switch main)"
 }
 
 # Set target to the repository's top folder, given the path the developer
@@ -162,7 +170,7 @@ install_kit() {
 
   # An existing kit is updated, not installed over.
   [ ! -e "$target/house-rules" ] ||
-    refuse "$target already has house-rules"
+    refuse "$target already has house-rules; to move it forward, use hrules update"
 
   check_clean
   check_not_ignored
@@ -183,10 +191,69 @@ install_kit() {
   printf '%s\n' "The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch."
 }
 
+# Whether a path exists, counting a link whose target is missing.
+exists() {
+  [ -e "$1" ] || [ -L "$1" ]
+}
+
+# Undo whichever of the update's renames happened, in reverse. When the new
+# kit is already in place, the update finished and there is nothing to undo.
+restore_old_kit() {
+  if exists "$target/house-rules" || [ ! -d "$staging/old" ]; then return 0; fi
+  if ! exists "$staging/old/custom" && exists "$staging/house-rules/custom"; then
+    mv "$staging/house-rules/custom" "$staging/old/custom" || return 1
+  fi
+  mv "$staging/old" "$target/house-rules" || return 1
+}
+
+update_kit() {
+  [ "$#" -le 1 ] || usage
+
+  # Check everything before changing anything, so a refusal leaves the
+  # repository exactly as it was.
+  check_kit_clone
+  resolve_target "${1:-.}"
+
+  # Only a kit hrules installed is updated: one with the VERSION file the
+  # install wrote, in a real folder rather than a link to one elsewhere.
+  if [ -L "$target/house-rules" ] || [ ! -f "$target/house-rules/VERSION" ]; then
+    refuse "$target has no installed kit to update; install one with hrules install"
+  fi
+  old_version=$(sed -n 1p "$target/house-rules/VERSION")
+
+  check_clean
+  check_not_ignored
+
+  # Swap the new kit in with three renames: the old kit into the staging
+  # folder, its custom/ into the new kit, and the new kit into place.
+  # custom/ is only ever renamed, never copied or deleted, and if the script
+  # stops partway, cleanup reverses the renames that happened.
+  stage_kit
+  swapping=1
+  mv "$target/house-rules" "$staging/old"
+  if exists "$staging/old/custom"; then
+    mv "$staging/old/custom" "$staging/house-rules/custom"
+  fi
+  mv "$staging/house-rules" "$target/house-rules"
+  swapping=""
+  rm -rf "$staging"
+  staging=""
+
+  # Nothing is committed, so the last commit still holds the old kit, and the
+  # diff shows the update, including any edit to a kit file it overwrote.
+  printf '%s\n' "Updated house-rules from $old_version to $version in $target/house-rules."
+  printf '%s\n' "custom/ and everything outside house-rules/ are unchanged, and nothing is committed. The last commit still holds the old kit."
+  printf '%s\n' "Next: review the diff with your agent, following adopt-kit's Updating the kit, then commit it."
+}
+
 case "${1:-}" in
   install)
     shift
     install_kit "$@"
+    ;;
+  update)
+    shift
+    update_kit "$@"
     ;;
   *)
     usage

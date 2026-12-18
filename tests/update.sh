@@ -1,0 +1,161 @@
+#!/bin/sh
+# Tests for `hrules update`, in plain sh, against throwaway repositories.
+#
+#   sh tests/update.sh
+#   TEST_SH=dash dash tests/update.sh
+
+cmd=update
+. "$(dirname "$0")/helpers.sh"
+
+# A repository with the test kit installed and committed, and custom/ files
+# of its own, nested ones included, as an adopted repository has.
+installed_repo() {
+  dir=$(new_repo "$1")
+  "$sh_cmd" "$hrules" install "$dir" >/dev/null
+  mkdir -p "$dir/house-rules/custom/notes"
+  printf 'This is %s.\n' "$1" > "$dir/house-rules/custom/about.md"
+  printf 'A note of its own.\n' > "$dir/house-rules/custom/notes/one.md"
+  git -C "$dir" add -A
+  git_test -C "$dir" commit -q -m "adopt"
+  printf '%s\n' "$dir"
+}
+
+# A newer kit: the test kit plus one commit that changes a kit file, adds one
+# and retires one.
+newer=$(kit_clone newer-kit)
+printf 'A newer line.\n' >> "$newer/house-rules/README.md"
+printf '# Added\n' > "$newer/house-rules/rules/added.md"
+git -C "$newer" rm -q house-rules/templates/handback.md
+git -C "$newer" add house-rules
+git_test -C "$newer" commit -q -m "a newer kit"
+newer_hrules="$newer/bin/hrules"
+
+# Every path and checksum in a repository outside one folder.
+snapshot_outside() {
+  snapshot "$1" | grep -v "\./$2" || true
+}
+
+# --- Refusals ---------------------------------------------------------------
+
+dir=$(new_repo no-kit)
+expect_refusal "refuses a repository without an installed kit" "$dir" "has no installed kit" "$newer_hrules"
+
+dir=$(new_repo hand-copied)
+mkdir "$dir/house-rules"
+printf '# Copied by hand\n' > "$dir/house-rules/README.md"
+git -C "$dir" add house-rules
+git_test -C "$dir" commit -q -m "copy the kit by hand"
+expect_refusal "refuses a kit hrules didn't install" "$dir" "has no installed kit" "$newer_hrules"
+
+dir=$(installed_repo dirty)
+printf 'changed\n' >> "$dir/README.md"
+expect_refusal "refuses uncommitted changes" "$dir" "uncommitted changes" "$newer_hrules"
+
+dir=$(installed_repo ignores-new-file)
+printf 'added.md\n' > "$dir/.gitignore"
+git -C "$dir" add .gitignore
+git_test -C "$dir" commit -q -m "ignore added.md"
+expect_refusal "refuses when git would ignore a file the newer kit adds" "$dir" \
+  "git would ignore the kit file house-rules/rules/added.md" "$newer_hrules"
+
+# --- Replacing the kit --------------------------------------------------------
+
+dir=$(installed_repo updated)
+custom_before=$(snapshot "$dir/house-rules/custom")
+outside_before=$(snapshot_outside "$dir" house-rules)
+head_before=$(git -C "$dir" rev-parse HEAD)
+check "updates a clean installed repository" '"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1'
+
+expected=$(git -C "$newer" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/' | sort)
+copied=$(cd "$dir" && find house-rules -type f ! -name VERSION ! -path 'house-rules/custom/*' | sort)
+check "holds exactly the newer kit's files, outside custom/" '[ "$copied" = "$expected" ]'
+check "brings in a changed kit file" 'grep -q "A newer line." "$dir/house-rules/README.md"'
+check "removes a file the newer kit retired" '[ ! -e "$dir/house-rules/templates/handback.md" ]'
+check "rewrites VERSION from git describe" \
+  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$newer" describe --tags --always)" ]'
+check "leaves custom/ byte-for-byte unchanged" '[ "$(snapshot "$dir/house-rules/custom")" = "$custom_before" ]'
+check "changes nothing outside house-rules/" '[ "$(snapshot_outside "$dir" house-rules)" = "$outside_before" ]'
+check "leaves no temporary folder behind" \
+  '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
+check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
+
+dir=$(installed_repo edited-kit-file)
+printf 'A local edit.\n' >> "$dir/house-rules/rules/risk.md"
+git -C "$dir" add house-rules
+git_test -C "$dir" commit -q -m "edit a kit file"
+"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
+check "overwrites an edit to a kit file, so the diff shows it" \
+  '! grep -q "A local edit." "$dir/house-rules/rules/risk.md" && has "$(git -C "$dir" diff -- house-rules/rules/risk.md)" "-A local edit."'
+
+# --- Reporting ----------------------------------------------------------------
+
+dir=$(installed_repo reported)
+old=$(cat "$dir/house-rules/VERSION")
+out=$("$sh_cmd" "$newer_hrules" update "$dir" 2>&1) || true
+check "reports the old and new versions" \
+  'has "$out" "Updated house-rules from $old to $(git -C "$newer" describe --tags --always)"'
+check "reports that custom/ and the root are unchanged, and nothing is committed" \
+  'has "$out" "custom/ and everything outside house-rules/ are unchanged, and nothing is committed."'
+
+# --- Stopping partway ------------------------------------------------------------
+
+# An mv that fails on the calls listed in MV_FAIL_AT, counted across the run,
+# and works on the rest, so each of the swap's renames can be made to fail in
+# turn, and so can the renames that undo them.
+mkdir "$work/failing-mv"
+cat > "$work/failing-mv/mv" <<'EOF'
+#!/bin/sh
+n=$(cat "$MV_COUNT" 2>/dev/null || echo 0)
+n=$((n + 1))
+printf '%s\n' "$n" > "$MV_COUNT"
+case " $MV_FAIL_AT " in *" $n "*) exit 1 ;; esac
+exec /bin/mv "$@"
+EOF
+chmod +x "$work/failing-mv/mv"
+
+for at in 1 2 3; do
+  dir=$(installed_repo "fails-at-rename-$at")
+  before=$(snapshot "$dir")
+  if MV_COUNT="$work/mv-count-$at" MV_FAIL_AT=$at PATH="$work/failing-mv:$PATH" \
+    "$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1; then
+    fail "puts the old kit back when rename $at fails: the update went ahead"
+  elif [ "$(snapshot "$dir")" != "$before" ]; then
+    fail "puts the old kit back when rename $at fails: the repository changed"
+  else
+    pass "puts the old kit back when rename $at fails"
+  fi
+done
+
+# When rename 3 fails and so does the first rename that undoes it, the old
+# kit can't be put back, so the staging folder, which holds custom/, is kept.
+dir=$(installed_repo cannot-put-back)
+out=$(MV_COUNT="$work/mv-count-put-back" MV_FAIL_AT="3 4" PATH="$work/failing-mv:$PATH" \
+  "$sh_cmd" "$newer_hrules" update "$dir" 2>&1) || true
+kept=$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')
+check "keeps the staging folder, custom/ included, when the old kit can't be put back" \
+  'has "$out" "the update stopped partway" && [ -n "$kept" ] && [ -n "$(cd "$dir" && find "$kept" -path "*/custom/about.md")" ]'
+
+# A tar slow enough for the update to be interrupted while it stages the kit.
+mkdir "$work/slow-tar"
+printf '#!/bin/sh\nsleep 2\nexit 1\n' > "$work/slow-tar/tar"
+chmod +x "$work/slow-tar/tar"
+
+dir=$(installed_repo interrupted)
+before=$(snapshot "$dir")
+PATH="$work/slow-tar:$PATH" "$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 &
+pid=$!
+# Wait until the staging folder exists, so the signal lands mid-update and
+# not before it starts, however fast or slow the machine is.
+tries=0
+while [ -z "$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')" ] && [ "$tries" -lt 50 ]; do
+  sleep 0.1
+  tries=$((tries + 1))
+done
+started=$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')
+kill -TERM "$pid" 2>/dev/null || true
+wait "$pid" 2>/dev/null || true
+check "leaves the repository as it was when interrupted" '[ -n "$started" ] && [ "$(snapshot "$dir")" = "$before" ]'
+
+# ---------------------------------------------------------------------------
+
+finish
