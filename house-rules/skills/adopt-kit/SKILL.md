@@ -30,10 +30,19 @@ Fetch, then branch from the freshly fetched default branch. Draft each file, sho
 
 The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit.
 
-1. **`commit-areas.md`:** the areas, from the prefixes already in the history and the folders of the code, each with what it covers. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it.
-2. **`about.md`:** the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels.
-3. **`risk-zones.md`:** one row per area of the code, with its paths, its zone and why, following [Deciding a zone](../../rules/risk.md#deciding-a-zone). Anything that holds records, money or access, or is hard to undo, is red.
-4. **`checks.md`:** the commands for the Fast, Full and Extended tiers, sorted by when they can run and how long they take, following [Tiers](../../standards/testing.md#tiers), with a time budget for each. A tier with nothing in it yet says so.
+Each file is short, and its shape is the one below, because a copied kit doesn't include house-rules' own.
+
+1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
+2. **`about.md`:** a line each for the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels. Any other branch an agent must know about, such as one that deploys to production, gets a line too.
+
+   ```markdown
+   - **Repository:** `owner/name`, as its `origin` remote names it
+   - **Base branch:** `main`, the branch pull requests target
+   - **Tracker:** GitHub issues, each with a zone label
+   ```
+
+3. **`risk-zones.md`:** a table of Area, Paths, Zone and Why, following [Deciding a zone](../../rules/risk.md#deciding-a-zone). These areas follow what the code does, so they can cut across the commit areas. Red is for whatever can change a record, move money or open access, or is hard to undo. The pages and lists around such a record are usually yellow, which keeps red work small, and the human confirms where the line falls.
+4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). Each budget is the tier's measured or CI time, with room to grow. A tier with nothing in it yet says so.
 
 ## 4. Point the instruction files at the kit
 
