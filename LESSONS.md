@@ -14,7 +14,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** Moving the open issues into a new layout replaced one issue's list of parts with two paragraphs of prose, and seven parts of its scope fell out. A comment on the issue said the scope was unchanged. A separate review found the loss by comparing the old body with the new one.
 - **Why it mattered:** The issue is the brief a stateless builder works from. A part missing from it is never built, and a review against the issue doesn't notice.
-- **What changed:** A description can end in a list of its parts or steps, so a rewrite has somewhere to put them. A template is judged by a real record written in it, and a rewritten record is compared with the old one item by item. See the [issue template](house-rules/templates/issue.md#template).
+- **What changed:** A description can end in a list of its parts or steps, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
 
 ## 2026-12-16 · A rule contradicted the router
 
