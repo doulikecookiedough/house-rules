@@ -150,6 +150,12 @@ for pattern in 'house-rules/' '*.md'; do
   expect_refusal "refuses when .gitignore would hide kit files ($pattern)" "$dir" ".gitignore would hide"
 done
 
+dir=$(new_repo dangling-link)
+ln -s missing "$dir/house-rules"
+git -C "$dir" add house-rules
+git_test -C "$dir" commit -q -m "add a dangling link"
+expect_refusal "refuses when git can't check its ignore rules" "$dir" "couldn't check its ignore rules"
+
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"

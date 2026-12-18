@@ -101,15 +101,20 @@ install_kit() {
 
   # A kit file git ignores never reaches a commit, so a fresh clone wouldn't
   # have it. Git is asked about every file the install would add, so a pattern
-  # such as *.md is caught as well as house-rules/.
+  # such as *.md is caught as well as house-rules/. check-ignore exits 0 when
+  # something is ignored and 1 when nothing is. Any other status means git
+  # couldn't answer, and a check that couldn't run hasn't passed.
+  status=0
   ignored=$(
     { git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
       printf '%s\n' house-rules/VERSION; } |
-      git -C "$target" check-ignore --stdin
-  ) || true
-  if [ -n "$ignored" ]; then
-    refuse "$target's .gitignore would hide $(printf '%s\n' "$ignored" | wc -l | tr -d ' ') kit files, such as $(printf '%s\n' "$ignored" | sed -n 1p); change it so the kit can be committed"
-  fi
+      git -C "$target" check-ignore --stdin 2>/dev/null
+  ) || status=$?
+  case $status in
+    0) refuse "$target's .gitignore would hide $(printf '%s\n' "$ignored" | wc -l | tr -d ' ') kit files, such as $(printf '%s\n' "$ignored" | sed -n 1p); change it so the kit can be committed" ;;
+    1) ;;
+    *) refuse "git couldn't check its ignore rules in $target, so nothing was changed" ;;
+  esac
 
   # Copy the kit as committed, not as it sits on disk, so an edit not yet
   # committed in the kit's clone never reaches another repository. custom/
