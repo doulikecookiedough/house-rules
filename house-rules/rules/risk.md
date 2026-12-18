@@ -56,10 +56,10 @@ A red issue can often be split so that most of its work lands in a lower zone, l
 
 ## The repository's list
 
-`custom/risk-zones.md` has one row per area, giving its zone and the reason:
+`custom/risk-zones.md` has one row per area of the code, naming its paths, with its zone and the reason. These areas follow what the code does, so they can cut across the commit areas:
 
 | Area | Zone | Why |
 |---|---|---|
-| Signed records and how they render | Red | A mistake changes a legal record |
-| Settings pages | Yellow | People rely on how they behave |
-| Marketing copy | Green | Changes wording only |
+| Signed records and how they render: `documents/` | Red | A mistake changes a legal record |
+| Settings pages: `settings/` | Yellow | People rely on how they behave |
+| Marketing copy: `site/` | Green | Changes wording only |
