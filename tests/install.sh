@@ -147,14 +147,14 @@ for pattern in 'house-rules/' '*.md'; do
   printf '%s\n' "$pattern" > "$dir/.gitignore"
   git -C "$dir" add .gitignore
   git_test -C "$dir" commit -q -m "ignore $pattern"
-  expect_refusal "refuses when .gitignore would hide kit files ($pattern)" "$dir" "by the rule .gitignore:1:$pattern"
+  expect_refusal "refuses when .gitignore would hide kit files ($pattern)" "$dir" "(ignored by .gitignore:1:$pattern)"
 done
 
 dir=$(new_repo ignores-version)
 printf 'VERSION\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore VERSION"
-expect_refusal "refuses when only VERSION would be ignored, naming that one file" "$dir" "git would ignore the kit file house-rules/VERSION"
+expect_refusal "refuses when only VERSION would be ignored, naming that one file" "$dir" "git would ignore the kit file house-rules/VERSION (ignored by .gitignore:1:VERSION)"
 
 dir=$(new_repo reincludes-kit)
 printf '*.md\n!house-rules/**\n' > "$dir/.gitignore"
@@ -165,7 +165,7 @@ check "installs when a rule re-includes the kit" \
 
 dir=$(new_repo excludes-kit)
 printf 'house-rules/\n' >> "$dir/.git/info/exclude"
-expect_refusal "names the ignore rule wherever it lives" "$dir" "by the rule .git/info/exclude:"
+expect_refusal "names the ignore rule wherever it lives" "$dir" "(ignored by .git/info/exclude:"
 
 dir=$(new_repo dangling-link)
 ln -s missing "$dir/house-rules"

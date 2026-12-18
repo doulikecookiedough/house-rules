@@ -122,7 +122,7 @@ install_kit() {
       rule=$(git -C "$target" check-ignore -v -- "$path" | cut -f1)
       count=$(printf '%s\n' "$ignored" | wc -l | tr -d ' ')
       if [ "$count" -eq 1 ]; then what="the kit file $path"; else what="$count kit files, such as $path"; fi
-      refuse "git would ignore $what, by the rule $rule; change it so the kit can be committed"
+      refuse "git would ignore $what (ignored by $rule); change the ignore rules so the kit can be committed"
       ;;
     1) ;;
     *)
