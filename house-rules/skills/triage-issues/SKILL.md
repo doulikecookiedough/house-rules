@@ -47,7 +47,7 @@ For each approved row:
 - **add the zone label,** and post a triage note as a comment;
 - **or, if the human approved closing it,** close the issue with a comment saying why. A closed issue needs no zone.
 
-**If a zone label doesn't exist yet** in the repository, stop and ask before applying anything.
+**If a zone label doesn't exist yet** in the repository, stop and ask before applying anything. On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says.
 
 The triage note:
 
