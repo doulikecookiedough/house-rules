@@ -62,6 +62,7 @@ An issue is ready to build when:
 ## Changing an issue
 
 - **The body is the current truth.** When the scope, a decision or the zone changes, the body is edited to match, so it can always be read on its own.
+- **Nothing is dropped unnoticed.** Before a body is replaced, the new one is compared with the old one item by item, and anything left out is named, with its reason, for the human to confirm.
 - **No comment records the change.** The commits and the pull request tell how the work got there, and the tracker keeps the body's earlier versions. A comment would repeat them and give a reader more to scan.
 - **A zone change** also follows [Changing a zone](../rules/risk.md#changing-a-zone).
 
