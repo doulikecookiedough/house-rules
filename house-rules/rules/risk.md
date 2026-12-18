@@ -36,7 +36,7 @@ flowchart TD
 - **The riskiest part decides.** One red change makes the whole issue red, however small the rest of it is.
 - **When in doubt, choose the higher zone.**
 - **The repository names its areas.** Its list, in `custom/risk-zones.md`, gives the zone for each of its areas, and an issue touching a listed area takes at least that zone. The questions above decide anything the list doesn't cover.
-- **The zone is proposed, recorded and confirmed.** For a new issue, `plan-work` proposes a zone, and `write-issue` records it on the issue as a label (`zone: green`, `zone: yellow` or `zone: red`), with the reason in the issue body. An issue that arrives any other way gets its zone from `triage-issues`. Either way, the human confirms the zone.
+- **The zone is proposed, recorded and confirmed.** For a new issue, `plan-work` proposes a zone, and `write-issue` records it on the issue as a label (`zone: green`, `zone: yellow` or `zone: red`), with the reason in the issue body. An issue that arrives any other way gets its zone from `triage-issues`. Either way, the human confirms the zone. On a tracker without labels, the zone is recorded in the body alone, and the steps that add a label are skipped.
 
 ## Changing a zone
 
