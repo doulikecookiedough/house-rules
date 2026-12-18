@@ -30,23 +30,46 @@ pointer='<!-- house-rules:start -->
 This repository follows house-rules. At the start of every session, read `house-rules/README.md` and follow it. Where this file and house-rules disagree, ask before acting.
 <!-- house-rules:end -->'
 
-# Put the block at the top of a file, unless it's already there. The new
-# content is written under a temporary name and renamed into place, so the
-# file is never left half written.
-add_pointer() {
+# A failure after writing has started says so, and how to undo the rest.
+stop() {
+  printf 'hrules: %s; undo the install with git restore and git clean\n' "$1" >&2
+  exit 1
+}
+
+# Remove whatever temporary file or folder is in use when the script ends,
+# however it ends.
+staging=""
+tmp=""
+cleanup() {
+  if [ -n "$staging" ]; then rm -rf "$staging"; fi
+  if [ -n "$tmp" ]; then rm -f "$tmp"; fi
+}
+trap cleanup EXIT
+
+# Put the block at the top of a file, or create the file holding just the
+# block. The new content goes into a temporary file in the same folder, its
+# size is checked, and only then is it renamed over the original, so the
+# original is replaced whole or not at all. This is called as a plain command,
+# never as an `if` condition, because the shell ignores `set -e` inside a
+# condition, and a failed write would then carry on unnoticed.
+write_pointer() {
   file=$1
-  if [ -f "$file" ] && grep -q '<!-- house-rules:start -->' "$file"; then
-    return 1
+  tmp=$(mktemp "$file.XXXXXX")
+  if [ -f "$file" ]; then
+    # Copying the original first gives the new file its permissions.
+    cp -p "$file" "$tmp"
+    { printf '%s\n\n' "$pointer"; cat "$file"; } > "$tmp"
+    expected=$(( $(printf '%s\n\n' "$pointer" | wc -c) + $(wc -c < "$file") ))
+  else
+    chmod "$(printf '%o' $(( 0666 & ~$(umask) )))" "$tmp"
+    printf '%s\n' "$pointer" > "$tmp"
+    expected=$(( $(printf '%s\n' "$pointer" | wc -c) ))
   fi
-  tmp="$file.hrules.$$"
-  {
-    printf '%s\n' "$pointer"
-    if [ -f "$file" ]; then
-      printf '\n'
-      cat "$file"
-    fi
-  } > "$tmp"
+  written=$(( $(wc -c < "$tmp") ))
+  [ "$written" -eq "$expected" ] ||
+    stop "couldn't write $file in full, so it is unchanged"
   mv "$tmp" "$file"
+  tmp=""
 }
 
 install_kit() {
@@ -77,15 +100,18 @@ install_kit() {
   [ ! -e "$target/house-rules" ] ||
     refuse "$target already has house-rules"
 
+  # The pointer goes into these files, so they must be readable and writable.
+  for name in CLAUDE.md AGENTS.md; do
+    if [ -f "$target/$name" ] && [ ! -L "$target/$name" ]; then
+      [ -r "$target/$name" ] && [ -w "$target/$name" ] ||
+        refuse "$target/$name can't be read and written"
+    fi
+  done
+
   # With nothing uncommitted, the install's changes are the only changes, so
   # the developer can review them, or undo them all with git.
   [ -z "$(git -C "$target" status --porcelain)" ] ||
     refuse "$target has uncommitted changes; commit or stash them first"
-
-  for name in CLAUDE.md AGENTS.md; do
-    [ ! -f "$target/$name" ] || [ -L "$target/$name" ] || [ -w "$target/$name" ] ||
-      refuse "$target/$name can't be written to"
-  done
 
   # Copy the kit as committed, not as it sits on disk, so an edit not yet
   # committed in the kit's clone never reaches another repository. custom/
@@ -98,14 +124,13 @@ install_kit() {
   # The archive goes to a file rather than a pipe, so a failed export stops
   # the script instead of extracting nothing.
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
-  trap 'rm -rf "$staging"' EXIT
   git -C "$kit_repo" archive --format=tar -o "$staging/kit.tar" HEAD \
     house-rules ':(exclude)house-rules/custom'
   tar -x -f "$staging/kit.tar" -C "$staging"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
   mv "$staging/house-rules" "$target/house-rules"
   rm -rf "$staging"
-  trap - EXIT
+  staging=""
 
   # Point the agents' instruction files at the kit, since tools load these at
   # the start of a session. Only the block is added: the rest of each file
@@ -120,13 +145,14 @@ install_kit() {
       linked="$linked $name"
     elif [ -f "$target/$name" ]; then
       found=yes
-      if add_pointer "$target/$name"; then
+      if ! grep -q '<!-- house-rules:start -->' "$target/$name"; then
+        write_pointer "$target/$name"
         pointed="$pointed $name"
       fi
     fi
   done
   if [ -z "$found" ] && [ -z "$linked" ]; then
-    add_pointer "$target/AGENTS.md"
+    write_pointer "$target/AGENTS.md"
     pointed=" AGENTS.md (new)"
   fi
 

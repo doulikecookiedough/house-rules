@@ -246,6 +246,37 @@ esac
 
 expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
 
+# --- Writing safely -------------------------------------------------------------
+
+# A cat that writes nothing, so writing the pointer comes up short, the way a
+# full disk would cut it off.
+mkdir "$work/short-cat"
+printf '#!/bin/sh\nexit 0\n' > "$work/short-cat/cat"
+chmod +x "$work/short-cat/cat"
+dir=$(new_repo short-write)
+printf '# Rules\n' > "$dir/CLAUDE.md"
+git -C "$dir" add CLAUDE.md
+git_test -C "$dir" commit -q -m "add CLAUDE.md"
+if PATH="$work/short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+  fail "fails when the pointer can't be written in full"
+elif [ "$(cat "$dir/CLAUDE.md")" != "# Rules" ]; then
+  fail "fails when the pointer can't be written in full: CLAUDE.md changed"
+elif [ -n "$(cd "$dir" && find . -maxdepth 1 -name 'CLAUDE.md.*')" ]; then
+  fail "fails when the pointer can't be written in full: a temporary file was left"
+else
+  pass "fails when the pointer can't be written in full, leaving the file as it was"
+fi
+
+if [ "$(id -u)" -ne 0 ]; then
+  dir=$(new_repo unreadable)
+  printf '# Rules\n' > "$dir/CLAUDE.md"
+  git -C "$dir" add CLAUDE.md
+  git_test -C "$dir" commit -q -m "add CLAUDE.md"
+  chmod 200 "$dir/CLAUDE.md"
+  expect_refusal "refuses an instruction file it can't read, before writing anything" "$dir" "can't be read and written"
+  chmod 600 "$dir/CLAUDE.md"
+fi
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then
