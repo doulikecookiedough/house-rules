@@ -41,7 +41,7 @@ Create the issues in this order, so every link points at an issue that already e
 2. each slice, with its zone label, and the parent's number on its Part of line;
 3. the parent's slice table, updated with each slice's issue number.
 
-An existing issue is updated in place: its body is replaced, its zone label is added, and a dated comment records the change, as in [Changing an issue](../../templates/issue.md#changing-an-issue). When someone other than the human wrote it, their original text is kept at the end of the body under **Original report**, so their words aren't lost.
+An existing issue is updated in place: its body is replaced and its zone label is added, with no comment, as in [Changing an issue](../../templates/issue.md#changing-an-issue). When someone other than the human wrote it, their original text is kept at the end of the body under **Original report**, so their words aren't lost.
 
 Then report each issue's number and link. Work starts only when the human says so.
 
@@ -55,6 +55,5 @@ Then report each issue's number and link. Work starts only when the human says s
 | Create an issue | `gh issue create --title "<title>" --body-file <file> --label "zone: yellow"` |
 | Update an existing issue, or the parent's slice table | `gh issue edit <number> --body-file <file>` |
 | Add a zone label to an existing issue | `gh issue edit <number> --add-label "zone: yellow"` |
-| Record the change | `gh issue comment <number> --body-file <file>` |
 
 The body goes in a file rather than on the command line, so backticks and quotes in it reach GitHub unchanged.
