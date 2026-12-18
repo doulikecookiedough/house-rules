@@ -35,7 +35,7 @@ Three rules follow:
 
 1. **If it isn't written down, it didn't happen.** Conversation can start work, but every decision ends up somewhere durable: the issue, the pull request, a commit, or the house rules. When a decision is made in conversation, the agent records it before acting on it.
 2. **Every session gathers bearings before it writes.** The agent reads where things stand with `gather-bearings` before changing anything. A request that only reads starts at once, as the [router](README.md#a-request-that-only-reads) explains.
-3. **Every session that wrote ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. A session that only read changed nothing, so it leaves none.
+3. **A session that leaves something for the next one ends with a handback.** The agent records what it did, what's left, and what the next session needs to know. Every session that wrote leaves one. A session that only read leaves one only for a review or an open question.
 
 | Channel | Examples | Lasts |
 |---|---|---|
@@ -154,7 +154,7 @@ The agent waits for an answer and never treats silence as a yes. It records the 
 
 **The human can expect an agent to:**
 
-- gather bearings before a session's first write, and end a session that wrote with a handback;
+- gather bearings before a session's first write, and end a session with a handback when it leaves something for the next one;
 - follow the skill for the task, and produce output that matches its template;
 - stop and ask at the points above, in the shape above;
 - never merge, release, or approve its own work.
