@@ -125,6 +125,15 @@ mkdir -p "$work/loose/bin"
 cp "$hrules" "$work/loose/bin/hrules"
 expect_refusal "refuses when the folder above it isn't a kit clone" "$dir" "isn't a house-rules clone" "$work/loose/bin/hrules"
 
+new_repo cdpath-here/t >/dev/null
+new_repo cdpath-elsewhere/t >/dev/null
+(cd "$work/cdpath-here" && CDPATH="$work/cdpath-elsewhere" "$sh_cmd" "$hrules" install t >/dev/null 2>&1) || true
+if [ -d "$work/cdpath-here/t/house-rules" ] && [ ! -e "$work/cdpath-elsewhere/t/house-rules" ]; then
+  pass "installs into the folder named, whatever CDPATH says"
+else
+  fail "installs into the folder named, whatever CDPATH says"
+fi
+
 if "$sh_cmd" "$hrules" >/dev/null 2>&1; then
   fail "shows usage without a command: it went ahead"
 else

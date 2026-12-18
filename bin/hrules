@@ -10,6 +10,10 @@
 # so a mistake stops the script instead of running on with an empty value.
 set -eu
 
+# A CDPATH set in the caller's shell can make `cd` jump to a folder of the
+# same name somewhere else, so it is cleared before any `cd`.
+unset CDPATH
+
 usage() {
   echo "usage: hrules install [path]" >&2
   exit 2
