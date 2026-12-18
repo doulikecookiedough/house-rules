@@ -57,7 +57,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
 | Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards/writing.md) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
-| Change an issue's scope or decisions | [Changing an issue](templates/issue.md#changing-an-issue) |
+| Change an issue | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules/done.md) |
 | Write code: what matters, in order | [Code](standards/code.md) |
