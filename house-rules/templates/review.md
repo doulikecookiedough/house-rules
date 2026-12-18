@@ -27,7 +27,7 @@ The change read as a whole: whether the approach fits the problem and the codeba
 - **praise:** …
 
 ### Checked
-- each "Done when"
+- each item on the issue's checklist
 - the tests, against the testing standard
 - the commits
 
@@ -61,7 +61,7 @@ Praise never flatters. It names a specific choice and says why it is right, so i
 
 | Priority | Means | For example | The builder |
 |---|---|---|---|
-| **P1** | Blocks the merge | wrong behaviour; a record lost or corrupted; a security hole; a "Done when" not met; a patch where the cause can be fixed; a check weakened | waits for the human to choose: fix it and continue, or rethink the approach |
+| **P1** | Blocks the merge | wrong behaviour; a record lost or corrupted; a security hole; an item on the issue's checklist not done; a patch where the cause can be fixed; a check weakened | waits for the human to choose: fix it and continue, or rethink the approach |
 | **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
@@ -88,7 +88,7 @@ The approach fits the issue and reuses the existing invoice renderer. The change
 - **praise:** the PDF is built from the stored invoice rather than recalculated, at `invoices/pdf.py:30`, so the download always matches what the customer was billed.
 
 ### Checked
-- both "Done when" outcomes
+- each item on the issue's checklist
 - the tests against the testing standard
 - the commits
 
