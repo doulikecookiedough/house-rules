@@ -253,7 +253,16 @@ update_kit() {
 
   # Nothing is committed, so the last commit still holds the old kit, and the
   # diff shows the update, including any edit to a kit file it overwrote.
+  # List the kit's own commits between the two versions, so the developer
+  # knows what changed before reading the diff.
+  changes=$(git -C "$kit_repo" log --oneline --no-decorate "$old_commit..HEAD" -- house-rules)
   printf '%s\n' "Updated house-rules from $old_version to $version in $target/house-rules."
+  if [ -n "$changes" ]; then
+    printf '%s\n' "The kit's commits since $old_version:"
+    printf '%s\n' "$changes" | sed 's/^/  /'
+  else
+    printf '%s\n' "No commit since $old_version changed the kit's files, so only VERSION moves forward."
+  fi
   printf '%s\n' "custom/ and everything outside house-rules/ are unchanged, and nothing is committed. The last commit still holds the old kit."
   printf '%s\n' "Next: review the diff with your agent, following adopt-kit's Updating the kit, then commit it."
 }

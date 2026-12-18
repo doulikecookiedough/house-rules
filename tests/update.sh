@@ -22,13 +22,16 @@ installed_repo() {
 }
 
 # A newer kit: the test kit plus one commit that changes a kit file, adds one
-# and retires one.
+# and retires one, and one commit outside the kit.
 newer=$(kit_clone newer-kit)
 printf 'A newer line.\n' >> "$newer/house-rules/README.md"
 printf '# Added\n' > "$newer/house-rules/rules/added.md"
 git -C "$newer" rm -q house-rules/templates/handback.md
 git -C "$newer" add house-rules
 git_test -C "$newer" commit -q -m "a newer kit"
+printf 'Outside the kit.\n' >> "$newer/LESSONS.md"
+git -C "$newer" add LESSONS.md
+git_test -C "$newer" commit -q -m "a change outside the kit"
 newer_hrules="$newer/bin/hrules"
 
 # Every path and checksum in a repository outside one folder.
@@ -124,8 +127,19 @@ old=$(cat "$dir/house-rules/VERSION")
 out=$("$sh_cmd" "$newer_hrules" update "$dir" 2>&1) || true
 check "reports the old and new versions" \
   'has "$out" "Updated house-rules from $old to $(git -C "$newer" describe --tags --always)"'
+check "lists the kit's commits between the two versions" 'has "$out" "a newer kit"'
+check "leaves out commits that don't touch the kit" '! has "$out" "a change outside the kit"'
 check "reports that custom/ and the root are unchanged, and nothing is committed" \
   'has "$out" "custom/ and everything outside house-rules/ are unchanged, and nothing is committed."'
+
+# A clone whose only new commit is outside the kit.
+outside=$(kit_clone outside-only-kit)
+printf 'Outside the kit.\n' >> "$outside/LESSONS.md"
+git -C "$outside" add LESSONS.md
+git_test -C "$outside" commit -q -m "only outside the kit"
+dir=$(installed_repo outside-only)
+out=$("$sh_cmd" "$outside/bin/hrules" update "$dir" 2>&1) || true
+check "says when no commit changed the kit's files" 'has "$out" "only VERSION moves forward"'
 
 # --- Stopping partway ------------------------------------------------------------
 
