@@ -31,6 +31,7 @@ Check each issue against [Ready to build](../../templates/issue.md#ready-to-buil
 ## 4. Present and wait
 
 - **Show the full text of every issue at once,** with its title and zone label, including the new body of an existing issue, and wait for the human's yes. One yes covers the set.
+- **For an existing issue, list what the new body leaves out** of the old one, each with its reason, as in [Changing an issue](../../templates/issue.md#changing-an-issue).
 - **Changes go into the text** before anything is created or updated.
 
 ## 5. Create or update
