@@ -74,7 +74,7 @@ On a tracker without labels, the Zone line in each issue's body is the zone's on
 
 ## 6. Hand over
 
-The adoption is a change like any other: hand the branch to [`review-code`](../review-code/SKILL.md), then to [`open-pr`](../open-pr/SKILL.md). Once it is merged, offer [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
+The adoption is a change like any other: hand the branch to [`review-code`](../review-code/SKILL.md), then to [`open-pr`](../open-pr/SKILL.md). It has no issue, so this skill is its brief: the review checks the branch against it, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
 ## Updating the kit
 
