@@ -1,6 +1,6 @@
 ---
 name: gather-bearings
-description: Find out where work stands (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use before a session's first write, or when the human asks for bearings.
+description: Find out where work stands (the last handback, what has changed since, anything stuck), then recap and propose the next step. Use when a session picks up earlier work, before its first write, or when the human asks for bearings.
 ---
 
 # Gather bearings
