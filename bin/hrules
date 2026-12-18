@@ -221,6 +221,18 @@ update_kit() {
   fi
   old_version=$(sed -n 1p "$target/house-rules/VERSION")
 
+  # An update only moves forward along the kit's history, so the installed
+  # version must be a commit in this clone, at or before its main. Otherwise
+  # the clone is older than the installed kit, or a different kit, and copying
+  # it would quietly move the kit backwards.
+  old_commit=$(git -C "$kit_repo" rev-parse -q --verify "$old_version^{commit}") || old_commit=""
+  [ -n "$old_commit" ] && git -C "$kit_repo" merge-base --is-ancestor "$old_commit" HEAD ||
+    refuse "the installed kit, $old_version, isn't in the history of the kit clone's main at $kit_repo, so updating from that clone would move the kit backwards"
+  if [ "$old_commit" = "$(git -C "$kit_repo" rev-parse HEAD)" ]; then
+    printf '%s\n' "house-rules in $target is already at $old_version; there's nothing to update."
+    exit 0
+  fi
+
   check_clean
   check_not_ignored
 

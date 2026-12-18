@@ -7,11 +7,12 @@
 cmd=update
 . "$(dirname "$0")/helpers.sh"
 
-# A repository with the test kit installed and committed, and custom/ files
-# of its own, nested ones included, as an adopted repository has.
+# A repository with a kit installed and committed, the test kit unless
+# another clone's script is given, and custom/ files of its own, nested ones
+# included, as an adopted repository has.
 installed_repo() {
   dir=$(new_repo "$1")
-  "$sh_cmd" "$hrules" install "$dir" >/dev/null
+  "$sh_cmd" "${2:-$hrules}" install "$dir" >/dev/null
   mkdir -p "$dir/house-rules/custom/notes"
   printf 'This is %s.\n' "$1" > "$dir/house-rules/custom/about.md"
   printf 'A note of its own.\n' > "$dir/house-rules/custom/notes/one.md"
@@ -57,6 +58,35 @@ git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore added.md"
 expect_refusal "refuses when git would ignore a file the newer kit adds" "$dir" \
   "git would ignore the kit file house-rules/rules/added.md" "$newer_hrules"
+
+# --- Moving only forward ---------------------------------------------------------
+
+dir=$(installed_repo same-version)
+before=$(snapshot "$dir")
+out=$("$sh_cmd" "$hrules" update "$dir" 2>&1) && status=0 || status=$?
+check "changes nothing when the installed version is already the clone's" \
+  '[ "$status" -eq 0 ] && has "$out" "nothing to update" && [ "$(snapshot "$dir")" = "$before" ]'
+
+dir=$(installed_repo from-newer-kit "$newer_hrules")
+expect_refusal "refuses a kit clone older than the installed kit" "$dir" \
+  "isn't in the history of the kit clone's main"
+
+# A clone that has the installed commit on another branch, while its main is
+# behind it.
+behind=$(kit_clone behind-kit)
+git -C "$behind" fetch -q "$newer" main:newer-main
+dir=$(installed_repo ahead-of-main "$newer_hrules")
+expect_refusal "refuses when the installed version is ahead of the clone's main" "$dir" \
+  "isn't in the history of the kit clone's main" "$behind/bin/hrules"
+
+for version in 0000000 ''; do
+  dir=$(installed_repo "unknown-version-${version:-empty}")
+  printf '%s\n' "$version" > "$dir/house-rules/VERSION"
+  git -C "$dir" add house-rules/VERSION
+  git_test -C "$dir" commit -q -m "a version the clone doesn't know"
+  expect_refusal "refuses an installed version the clone doesn't know ($version)" "$dir" \
+    "isn't in the history of the kit clone's main" "$newer_hrules"
+done
 
 # --- Replacing the kit --------------------------------------------------------
 
