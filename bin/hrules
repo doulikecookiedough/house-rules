@@ -41,19 +41,28 @@ pointer='<!-- house-rules:start -->
 This repository follows house-rules. At the start of every session, read `house-rules/README.md` and follow it. Where this file and house-rules disagree, ask before acting.
 <!-- house-rules:end -->'
 
-# A failure after writing has started says so, and how to undo the rest.
+# A failure after writing has started says what went wrong. The cleanup
+# below then says how to undo the rest.
 stop() {
-  printf 'hrules: %s; undo the install with git restore and git clean\n' "$1" >&2
+  printf 'hrules: %s\n' "$1" >&2
   exit 1
 }
 
 # Remove whatever temporary file or folder is in use when the script ends,
-# however it ends.
+# however it ends. If it stops after the kit is in place, it also gives the
+# commands that undo the install, which are safe because the repository had
+# nothing uncommitted before it began.
 staging=""
 tmp=""
+installed_into=""
 cleanup() {
+  status=$?
   if [ -n "$staging" ]; then rm -rf "$staging"; fi
   if [ -n "$tmp" ]; then rm -f "$tmp"; fi
+  if [ "$status" -ne 0 ] && [ -n "$installed_into" ]; then
+    printf "hrules: the install stopped partway; undo it with: git -C '%s' restore . && git -C '%s' clean -fd -- house-rules AGENTS.md\n" \
+      "$installed_into" "$installed_into" >&2
+  fi
 }
 trap cleanup EXIT
 # Some shells, dash among them, skip the EXIT trap when a signal stops the
@@ -185,6 +194,7 @@ install_kit() {
   rm -rf "$staging/house-rules/custom"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
   mv "$staging/house-rules" "$target/house-rules"
+  installed_into=$target
   rm -rf "$staging"
   staging=""
 

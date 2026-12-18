@@ -362,7 +362,7 @@ dir=$(new_repo short-write)
 printf '# Rules\n' > "$dir/CLAUDE.md"
 git -C "$dir" add CLAUDE.md
 git_test -C "$dir" commit -q -m "add CLAUDE.md"
-if PATH="$work/short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+if out=$(PATH="$work/short-cat:$PATH" "$sh_cmd" "$hrules" install "$dir" 2>&1); then
   fail "fails when the pointer can't be written in full"
 elif [ "$(cat "$dir/CLAUDE.md")" != "# Rules" ]; then
   fail "fails when the pointer can't be written in full: CLAUDE.md changed"
@@ -370,6 +370,12 @@ elif [ -n "$(cd "$dir" && find . -maxdepth 1 -name 'CLAUDE.md.hrules.*')" ]; the
   fail "fails when the pointer can't be written in full: a temporary file was left"
 else
   pass "fails when the pointer can't be written in full, leaving the file as it was"
+fi
+(cd "$dir" && eval "$(printf '%s\n' "$out" | sed -n 's/.*undo it with: //p')") >/dev/null 2>&1 || true
+if [ -z "$(git -C "$dir" status --porcelain --untracked-files=normal)" ]; then
+  pass "gives undo commands that leave the repository as it was"
+else
+  fail "gives undo commands that leave the repository as it was"
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
