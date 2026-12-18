@@ -40,16 +40,4 @@ Before, as one dense block:
 **Zone:** yellow. A new data model, not yet used.
 ```
 
-After, with the facts first, headings, the reasoning in sentences, and one idea per bullet:
-
-```markdown
-**Zone:** yellow · a new data model, not yet used
-**Depends on:** none · **Part of:** #20
-
-### Description
-This slice adds the credit note record and its validations, behind a switch that keeps credit notes off. Showing credit notes (#22) and issuing them (#23) are separate slices.
-
-### Done when
-- [ ] a credit note with an amount and a reason can be saved against an invoice
-- [ ] a credit note that would take the invoice balance below zero is rejected
-```
+After, the same issue is the [issue template's example](../templates/issue.md#example): the facts first, headings, the reasoning in sentences, and one idea per bullet.
