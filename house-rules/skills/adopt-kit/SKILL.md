@@ -5,7 +5,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 
 # Adopt the kit
 
-**Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
+**Starts from:** the adoption check, at the start of a session or before a read-only session's first write, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
 This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates instruction files only when the repository has none, so the pointer has a place.
