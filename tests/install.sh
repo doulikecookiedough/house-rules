@@ -70,6 +70,17 @@ new_repo() {
   printf '%s\n' "$dir"
 }
 
+# A clone of the test kit on main, with the script being written, for a test
+# that needs to change the kit's state without touching the shared one.
+kit_clone() {
+  clone="$work/$1"
+  git clone -q "$kit" "$clone"
+  git -C "$clone" checkout -q -B main
+  mkdir -p "$clone/bin"
+  cp "$hrules" "$clone/bin/hrules"
+  printf '%s\n' "$clone"
+}
+
 # Every path, and every readable file's checksum, so a test can tell whether
 # anything was added, removed or changed, folders and links included.
 snapshot() {
@@ -149,12 +160,14 @@ else
   esac
 fi
 
-git -C "$kit" checkout -q -b side
+side_kit=$(kit_clone side-kit)
+git -C "$side_kit" checkout -q -b side
 dir=$(new_repo kit-on-side)
-expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, not main"
-git -C "$kit" checkout -q --detach
-expect_refusal "refuses while the kit clone is on no branch" "$dir" "is on no branch, not main"
-git -C "$kit" checkout -q main
+expect_refusal "refuses while the kit clone isn't on main" "$dir" "is on side, not main" "$side_kit/bin/hrules"
+
+detached_kit=$(kit_clone detached-kit)
+git -C "$detached_kit" checkout -q --detach
+expect_refusal "refuses while the kit clone is on no branch" "$dir" "is on no branch, not main" "$detached_kit/bin/hrules"
 
 mkdir "$work/linked-bin"
 ln -s "$hrules" "$work/linked-bin/hrules"
@@ -168,6 +181,7 @@ check "finds the kit through a linked bin/ folder" \
 
 mkdir -p "$work/loose/bin"
 cp "$hrules" "$work/loose/bin/hrules"
+dir=$(new_repo loose-target)
 expect_refusal "refuses when the folder above it isn't a kit clone" "$dir" "isn't a house-rules clone" "$work/loose/bin/hrules"
 
 new_repo cdpath-here/t >/dev/null
@@ -208,9 +222,10 @@ check "leaves no temporary folder behind" \
   '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
 check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
 
-printf 'UNCOMMITTED-EDIT\n' >> "$kit/house-rules/README.md"
+dirty_kit=$(kit_clone dirty-kit)
+printf 'UNCOMMITTED-EDIT\n' >> "$dirty_kit/house-rules/README.md"
 dir=$(new_repo from-dirty-kit)
-if ! "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
+if ! "$sh_cmd" "$dirty_kit/bin/hrules" install "$dir" >/dev/null 2>&1; then
   fail "installs from a clone with uncommitted edits"
 elif [ ! -f "$dir/house-rules/README.md" ]; then
   fail "installs from a clone with uncommitted edits: no kit copied"
@@ -219,7 +234,6 @@ elif grep -q UNCOMMITTED-EDIT "$dir/house-rules/README.md"; then
 else
   pass "copies the committed kit, not uncommitted edits in its clone"
 fi
-git -C "$kit" checkout -q -- house-rules/README.md
 
 # --- Pointing the instruction files at the kit --------------------------------
 
@@ -276,9 +290,11 @@ git_test -C "$dir" commit -q -m "add a group-writable CLAUDE.md"
 "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
 check "keeps an instruction file's permissions" '[ "$(mode "$dir/CLAUDE.md")" = "-rw-rw-r--" ]'
 
+dir=$(new_repo new-agents-mode)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
 : > "$work/made-normally"
 check "gives a new AGENTS.md the permissions any new file gets" \
-  '[ "$(mode "$work/no-instructions/AGENTS.md")" = "$(mode "$work/made-normally")" ]'
+  '[ "$(mode "$dir/AGENTS.md")" = "$(mode "$work/made-normally")" ]'
 
 dir=$(new_repo ignored-claude)
 printf 'CLAUDE.md\n' > "$dir/.gitignore"
@@ -306,9 +322,6 @@ ln -s docs/agents.md "$dir/AGENTS.md"
 git -C "$dir" add docs AGENTS.md
 git_test -C "$dir" commit -q -m "link AGENTS.md into docs"
 expect_refusal "refuses when AGENTS.md exists but can't carry the pointer" "$dir" "exists but can't carry the pointer"
-
-check "leaves no temporary file behind" \
-  '[ -z "$(cd "$work" && find . -path ./kit -prune -o -name "*.hrules.*" -print)" ]'
 
 # --- Reporting, and running twice ------------------------------------------------
 
@@ -414,11 +427,18 @@ check "cleans up when interrupted" '[ -z "$(left_behind "$dir")" ]'
 # The block is written in three places: the installer, adopt-kit and the kit's
 # own AGENTS.md. Each copy must match, or they drift apart.
 block() { sed -n '/<!-- house-rules:start -->/,/<!-- house-rules:end -->/p' "$1"; }
-installed=$(block "$work/no-instructions/AGENTS.md")
+dir=$(new_repo pointer-block)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1 || true
+installed=$(block "$dir/AGENTS.md")
 in_skill=$(block "$kit/house-rules/skills/adopt-kit/SKILL.md" | sed 's/^  //')
 in_kit=$(block "$kit/AGENTS.md")
 check "writes the same pointer block as adopt-kit and the kit's own AGENTS.md" \
   '[ -n "$installed" ] && [ "$installed" = "$in_skill" ] && [ "$installed" = "$in_kit" ]'
+
+# --- After every install above ----------------------------------------------------
+
+check "leaves no temporary file behind" \
+  '[ -z "$(cd "$work" && find . -path ./kit -prune -o -name "*.hrules.*" -print)" ]'
 
 # ---------------------------------------------------------------------------
 
