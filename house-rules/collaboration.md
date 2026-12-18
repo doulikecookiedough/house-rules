@@ -56,7 +56,7 @@ Each channel has its own voice:
 
 ### Picking up where we left off
 
-Before a session's first write, `gather-bearings` gives a short recap: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
+When a session picks up earlier work, or before its first write, `gather-bearings` gives a short recap: where things were left, what has changed since, and the proposed next step. The recap is built from real state. When there is nothing to recap, the agent says so.
 
 ### Every suggestion shows its roots
 
