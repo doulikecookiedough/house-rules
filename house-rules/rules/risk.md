@@ -36,7 +36,7 @@ flowchart TD
 - **The riskiest part decides.** One red change makes the whole issue red, however small the rest of it is.
 - **When in doubt, choose the higher zone.**
 - **The repository names its areas.** Its list, in `custom/risk-zones.md`, gives the zone for each of its areas, and an issue touching a listed area takes at least that zone. The questions above decide anything the list doesn't cover.
-- **The zone is proposed, recorded and confirmed.** For a new issue, `plan-work` proposes a zone, and `write-issue` records it on the issue as a label (`zone: green`, `zone: yellow` or `zone: red`), with the reason in the issue body. An issue that arrives any other way gets its zone from `triage-issues`. Either way, the human confirms the zone.
+- **The zone is proposed, recorded and confirmed.** For a new issue, `plan-work` proposes a zone, and `write-issue` records it on the issue as a label (`zone: green`, `zone: yellow` or `zone: red`), with the reason in the issue body. An issue that arrives any other way gets its zone from `triage-issues`. Either way, the human confirms the zone. On a tracker without labels, the zone is recorded in the body alone, and the steps that add a label are skipped.
 
 ## Changing a zone
 
@@ -56,10 +56,10 @@ A red issue can often be split so that most of its work lands in a lower zone, l
 
 ## The repository's list
 
-`custom/risk-zones.md` has one row per area, giving its zone and the reason:
+`custom/risk-zones.md` has one row per area, usually a part of the code named by its paths, with its zone and the reason. These areas follow what the code does, so they can cut across the commit areas:
 
 | Area | Zone | Why |
 |---|---|---|
-| Signed records and how they render | Red | A mistake changes a legal record |
-| Settings pages | Yellow | People rely on how they behave |
-| Marketing copy | Green | Changes wording only |
+| Signed records and how they render: `documents/` | Red | A mistake changes a legal record |
+| Settings pages: `settings/` | Yellow | People rely on how they behave |
+| Marketing copy: `site/` | Green | Changes wording only |

@@ -5,14 +5,20 @@ This kit sets out how work is done in this repository, by people and agents alik
 ## At the start of every session
 
 1. Read this file.
-2. Read the profiles, most general first:
+2. Check that the kit is adopted here: `custom/about.md` exists and names this repository, as its `origin` remote does, or its `upstream` remote in a fork.
+   - **If it doesn't,** say the kit isn't adopted here, offer [`adopt-kit`](skills/adopt-kit/SKILL.md) to set it up first, and wait for the human's answer before any other work.
+     - **Say why it helps:** the agent learns this repository's own risk zones, commit areas, checks and base branch once, instead of asking about each as it goes.
+   - **If the human declines,** carry on without reading `custom/`. Say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
+3. Read the profiles, most general first:
    1. `profiles/default.md`;
    2. `~/.house-rules/profile.md`, if it exists;
    3. anything in `custom/`.
 
-   Where they differ, the most specific wins.
-3. Read `collaboration.md`.
-4. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
+   Where they differ, the most specific wins. `custom/` holds this repository's own files on top of the shared kit, and an update to the kit never touches it.
+
+   *Known as: an overlay. Drupal keeps a site's own modules in `custom/` beside the shared ones in `contrib/` for the same reason: an update replaces what is shared and leaves what is the site's own.*
+4. Read `collaboration.md`.
+5. Gather bearings with [`gather-bearings`](skills/gather-bearings/SKILL.md).
 
 Everything else is read when a task needs it.
 
@@ -24,6 +30,8 @@ Each skill starts from what the one before it produced.
 flowchart TD
     idea(["New work, described by the human"]) --> plan["plan-work"]
     existing(["An existing issue"]) --> triage["triage-issues"]
+    copied(["A repository the kit was just copied into"]) --> adopt["adopt-kit"]
+    adopt --> review
     triage -- "needs shaping" --> plan
     plan -- "plan approved" --> write["write-issue"]
     write -- "human says start" --> implement["implement-issue"]
@@ -33,7 +41,7 @@ flowchart TD
     pr --> merge(["The human reviews and merges"])
 ```
 
-Small work takes the same path, quickly: a one-slice plan and its issue are approved together.
+An adoption goes through review like any change, and once it's merged, `triage-issues` takes the open issues without a zone. Small work takes the same path, quickly: a one-slice plan and its issue are approved together.
 
 ### Example: new work
 
@@ -52,6 +60,8 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 
 | I need to… | Read |
 |---|---|
+| Adopt the kit in a repository it was copied into | [`adopt-kit`](skills/adopt-kit/SKILL.md) |
+| Update the kit to a newer version | [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) |
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
@@ -68,6 +78,7 @@ Small work takes the same path, quickly: a one-slice plan and its issue are appr
 | Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
+| Find the base branch, or this repository's name | [About this repository](custom/about.md) |
 | Commit | [Commits](rules/commits.md) and [this repository's commit areas](custom/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](custom/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |

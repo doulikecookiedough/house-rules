@@ -51,6 +51,8 @@ Two kinds of failure are reported for what they are:
 
 ## On GitHub
 
+`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+
 | Step | Command |
 |---|---|
 | Update from the base | `git fetch origin`, then `git merge origin/<base>` |

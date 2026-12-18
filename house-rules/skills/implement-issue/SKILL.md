@@ -76,6 +76,8 @@ Leave a [handback](../../templates/handback.md) on the issue. The commits show w
 
 ## On GitHub
 
+`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+
 | Step | Command |
 |---|---|
 | Check for uncommitted work | `git status` |

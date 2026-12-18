@@ -4,7 +4,7 @@ An issue is the brief that work is built from. Agents are stateless, so the issu
 
 ## Title
 
-A short description in the imperative, in the same voice as a commit description: "Add credit notes to invoices". The title carries no prefix, type or zone; the zone is a label.
+A short description in the imperative, in the same voice as a commit description: "Add credit notes to invoices". The title carries no prefix, type or zone; the zone is a label, or on a tracker without labels, the Zone line alone.
 
 ## Template
 
@@ -42,7 +42,7 @@ An issue is ready to build when:
 
 - [ ] the description tells what exists, why it needs to change, and what changes
 - [ ] the checklist holds the pieces of the work, each concrete enough to check
-- [ ] the zone label is set, its reason is on the Zone line, and the human has confirmed it
+- [ ] the zone is set (a label, or on a tracker without labels, the Zone line alone), its reason is on the Zone line, and the human has confirmed it
 - [ ] no question about the product, the domain, legal matters, money or security is open
 - [ ] everything it depends on has merged
 

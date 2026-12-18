@@ -48,6 +48,8 @@ When there is nothing to report, say so plainly. Then:
 
 ## On GitHub
 
+`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+
 | Check | Command |
 |---|---|
 | Branch and uncommitted work | `git status` |

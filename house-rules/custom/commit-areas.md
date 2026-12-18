@@ -6,6 +6,7 @@ These are the commit areas for the house-rules repository. A repository that cop
 |---|---|
 | `collaboration` | `collaboration.md` |
 | `custom` | `custom/` |
+| `instructions` | `AGENTS.md` and any other agent instruction file at the repository root |
 | `layout` | Moving or renaming files and folders across the kit |
 | `lessons` | `LESSONS.md` at the repository root |
 | `profiles` | `profiles/` |
@@ -14,3 +15,5 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `skills` | `skills/` |
 | `standards` | `standards/` |
 | `templates` | `templates/` |
+
+Older history also uses two spellings this list retires: `project`, now `custom`, and `docs`, now `collaboration`.
