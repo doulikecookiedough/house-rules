@@ -73,7 +73,7 @@ On the human's yes, create any of the three labels that don't exist yet:
 
 Then list every label to check all three exist. A filtered search can miss a label created moments before.
 
-On a tracker without labels, the Zone line in each issue's body is the zone's only record, and `triage-issues` finds the issues without a zone by reading their bodies. No custom fields are used.
+On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says, and no custom fields are used.
 
 ## 6. Hand over
 
