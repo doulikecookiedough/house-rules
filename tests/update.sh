@@ -211,6 +211,16 @@ dir=$(installed_repo outside-only)
 out=$("$sh_cmd" "$outside/bin/hrules" update "$dir" 2>&1) || true
 check "says when no commit changed the kit's files" 'has "$out" "only VERSION moves forward"'
 
+# A clone whose only new commit changes the kit's own custom/.
+custom_only=$(kit_clone custom-only-kit)
+printf 'The kit repository'"'"'s own check.\n' >> "$custom_only/house-rules/custom/checks.md"
+git -C "$custom_only" add house-rules/custom
+git_test -C "$custom_only" commit -q -m "only the kit's own custom"
+dir=$(installed_repo custom-only)
+out=$("$sh_cmd" "$custom_only/bin/hrules" update "$dir" 2>&1) || true
+check "leaves out commits to the kit's own custom/, which it never copies" \
+  '! has "$out" "only the kit'"'"'s own custom" && has "$out" "only VERSION moves forward"'
+
 # --- Stopping partway ------------------------------------------------------------
 
 # An mv that fails on the calls listed in MV_FAIL_AT, counted across the run,

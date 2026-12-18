@@ -302,8 +302,9 @@ update_kit() {
   # Nothing is committed, so the last commit still holds the old kit, and the
   # diff shows the update, including any edit to a kit file it overwrote.
   # List the kit's own commits between the two versions, so the developer
-  # knows what changed before reading the diff.
-  changes=$(git -C "$kit_repo" log --oneline --no-decorate "$old_commit..HEAD" -- house-rules)
+  # knows what changed before reading the diff. A commit to the kit's own
+  # custom/ is left out, since the update never copies it.
+  changes=$(git -C "$kit_repo" log --oneline --no-decorate "$old_commit..HEAD" -- house-rules ':(exclude)house-rules/custom')
   printf '%s\n' "Updated house-rules from $old_version to $version in $target/house-rules."
   if [ -n "$changes" ]; then
     printf '%s\n' "The kit's commits since $old_version:"
