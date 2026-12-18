@@ -24,7 +24,7 @@ What changes, told as the next part of the story: how it will work, the choices 
 - **A question still open becomes a task,** such as "Check which date format the bank's import expects", or is settled before the issue is ready to build. A settled one is part of the story, as [Writing](../standards/writing.md) describes.
 - **Related issues are linked in the sentence they relate to:** the parent, anything that must merge first, and any issue that covers something a reader would expect to find here.
 - **The checklist is the work:** one item for each piece, in the imperative like a commit line, with a result someone can check. "Work on the logo" can't be checked, while "Show the uploaded logo on the settings page" can. Nothing else goes in it.
-- **A diagram follows the paragraph it explains,** when the work involves a flow, a lifecycle, a race or a structure, following the [diagram standards](../standards/diagrams.md).
+- **A diagram is added** when the work involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe.
 - **The text follows [Writing](../standards/writing.md).**
 
 ## From a plan

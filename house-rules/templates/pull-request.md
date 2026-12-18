@@ -27,7 +27,7 @@ Closes #<issue>.
 - **The Summary has at most five bullets,** each a change in the imperative, like a commit line.
 - **What this does names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
 - **A P1 found in review, a departure from the approved plan, or a commit over five files** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
-- **A diagram follows the paragraph it explains,** when the change involves a flow, a lifecycle, a race or a structure, following the [diagram standards](../standards/diagrams.md). GitHub draws Mermaid diagrams in pull requests.
+- **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe. GitHub draws Mermaid diagrams in pull requests.
 - **After deploy is left out** when nothing needs doing.
 - **`Closes #<issue>` stays plain text,** so GitHub closes the issue when the pull request merges.
 
