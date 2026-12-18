@@ -9,6 +9,10 @@
 
 set -eu
 
+# A CDPATH from the developer's shell could send the `cd` below to a folder of
+# the same name elsewhere.
+unset CDPATH
+
 # Keep the developer's own git settings out of the tests, such as commit
 # signing or a hooks folder, so they give the same result on every machine.
 GIT_CONFIG_GLOBAL=/dev/null
