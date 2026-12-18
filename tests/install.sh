@@ -221,6 +221,17 @@ else
   fail "leaves no temporary file behind"
 fi
 
+# --- Reporting, and running twice ------------------------------------------------
+
+dir=$(new_repo report)
+out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
+case $out in
+  *"Nothing is committed"*"gather your bearings"*) pass "reports that nothing is committed, and the next step" ;;
+  *) fail "reports that nothing is committed, and the next step: said '$out'" ;;
+esac
+
+expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
+
 # ---------------------------------------------------------------------------
 
 if [ "$failures" -ne 0 ]; then

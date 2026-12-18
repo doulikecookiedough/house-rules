@@ -129,6 +129,18 @@ install_kit() {
     add_pointer "$target/AGENTS.md"
     pointed=" AGENTS.md (new)"
   fi
+
+  # Say what changed and what comes next. Nothing is committed: the install
+  # is a diff for the developer to review, like any other change.
+  echo "Installed house-rules $version into $target/house-rules."
+  if [ -n "$pointed" ]; then
+    echo "Added the house-rules pointer to:$pointed."
+  fi
+  if [ -n "$linked" ]; then
+    echo "Left alone, because each is a link:$linked."
+  fi
+  echo "Nothing is committed. Review the changes with 'git status', then commit them."
+  echo "Next: start an agent session here and say \"gather your bearings\". It will offer to adopt the kit."
 }
 
 case "${1:-}" in
