@@ -26,11 +26,11 @@ The survey only reads: it installs nothing, runs none of the repository's checks
 
 ## 3. Draft `custom/`, one file at a time
 
-Fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
-
-If the branch `chore-adopt-house-rules` already exists, an adoption is under way: switch to it, and resume at the first step its commits don't yet cover. The commits on the branch record how far it got.
+First, check whether an adoption is under way. If the branch `chore-adopt-house-rules` already exists, switch to it, and resume at the first step its commits don't yet cover. Step 5 is safe to repeat, because it creates only the labels that are missing, and before step 4 raises a disagreement again, the tracker is checked for an issue already filed for it.
 
 *Known as: checkpoint and restart. A long job resumes from its last checkpoint, and here each commit is one.*
+
+Otherwise, fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
 
 The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
