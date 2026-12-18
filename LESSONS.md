@@ -52,8 +52,8 @@ These lessons come from months of pairing with an agent on a production web appl
 
 ### Preferences were repeated every session
 
-- **What happened:** No instruction file held the human's preferences, so each session began with pairing and with the human reminding the agent of them. Later, when two of the kit's own files disagreed, agents followed whichever they had read last, as in [A rule contradicted the router](#2026-12-16--a-rule-contradicted-the-router).
-- **Why it mattered:** Rules kept only in reminders couldn't be reviewed, and rules kept in two places drift apart. An instruction file that copied the kit would soon disagree with it.
+- **What happened:** No instruction file held the human's preferences, so each session began with pairing and with the human reminding the agent of them.
+- **Why it mattered:** Rules kept only in reminders couldn't be reviewed. Copying the kit into each tool's instruction file would trade that for rules kept in two places, the risk [A rule contradicted the router](#2026-12-16--a-rule-contradicted-the-router) records: an agent follows whichever file it read last.
 - **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. See [`adopt-kit`](house-rules/skills/adopt-kit/SKILL.md).
 
 ### Written rules competed with tool defaults
