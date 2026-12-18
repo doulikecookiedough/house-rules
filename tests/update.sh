@@ -199,6 +199,20 @@ before=$(snapshot "$dir/house-rules" | grep '\./custom')
 check "keeps a custom/ that is a link, even a dangling one" \
   'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(snapshot "$dir/house-rules" | grep "\./custom")" = "$before" ]'
 
+# A custom/ that is an ignored link, to a folder kept outside the repository,
+# isn't an ignored path the update would delete: it's renamed across.
+mkdir -p "$work/custom-kept-elsewhere"
+printf 'Kept elsewhere.\n' > "$work/custom-kept-elsewhere/about.md"
+dir=$(new_repo ignored-custom-link)
+"$sh_cmd" "$hrules" install "$dir" >/dev/null
+printf 'house-rules/custom\n' > "$dir/.gitignore"
+git -C "$dir" add -A
+git_test -C "$dir" commit -q -m "install the kit, with custom/ kept elsewhere"
+ln -s ../../custom-kept-elsewhere "$dir/house-rules/custom"
+"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
+check "keeps a custom/ that is an ignored link" \
+  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(readlink "$dir/house-rules/custom")" = ../../custom-kept-elsewhere ] && [ "$(cat "$dir/house-rules/custom/about.md")" = "Kept elsewhere." ]'
+
 dir=$(installed_repo edited-kit-file)
 printf 'A local edit.\n' >> "$dir/house-rules/rules/risk.md"
 git -C "$dir" add house-rules
