@@ -49,7 +49,16 @@ mkdir "$dir/house-rules"
 printf '# Copied by hand\n' > "$dir/house-rules/README.md"
 git -C "$dir" add house-rules
 git_test -C "$dir" commit -q -m "copy the kit by hand"
-expect_refusal "refuses a kit hrules didn't install" "$dir" "has no installed kit" "$newer_hrules"
+expect_refusal "refuses a kit hrules didn't install, and says what to do" "$dir" \
+  "has a house-rules/ that hrules didn't install, so there's nothing to update; move it aside, then run hrules install" "$newer_hrules"
+
+dir=$(new_repo linked-kit)
+"$sh_cmd" "$hrules" install "$(new_repo kit-elsewhere)" >/dev/null
+ln -s "$work/kit-elsewhere/house-rules" "$dir/house-rules"
+git -C "$dir" add house-rules
+git_test -C "$dir" commit -q -m "link to a kit elsewhere"
+expect_refusal "refuses a house-rules/ that is a link to a kit elsewhere" "$dir" \
+  "has a house-rules/ that hrules didn't install" "$newer_hrules"
 
 dir=$(installed_repo dirty)
 printf 'changed\n' >> "$dir/README.md"

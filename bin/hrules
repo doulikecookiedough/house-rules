@@ -44,6 +44,17 @@ quote() {
   printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"
 }
 
+# Whether a path exists, counting a link whose target is missing.
+exists() {
+  [ -e "$1" ] || [ -L "$1" ]
+}
+
+# Whether house-rules/ in the target is a kit hrules installed: a real folder,
+# not a link to one elsewhere, with the VERSION file the install wrote.
+installed_kit() {
+  [ ! -L "$target/house-rules" ] && [ -f "$target/house-rules/VERSION" ]
+}
+
 # Remove the staging folder if the script ends before the kit is in place,
 # however it ends. An update that stops mid-swap first puts the old kit back,
 # and if that fails, the staging folder is kept, since it holds custom/.
@@ -170,9 +181,13 @@ install_kit() {
   check_kit_clone
   resolve_target "${1:-.}"
 
-  # An existing kit is updated, not installed over.
-  [ ! -e "$target/house-rules" ] ||
-    refuse "$target already has house-rules; to move it forward, use hrules update"
+  # An existing kit is updated, not installed over, and a house-rules/ that
+  # hrules didn't install, a link among them, is left for the developer.
+  if installed_kit; then
+    refuse "$target already has an installed kit; to move it forward, use hrules update"
+  elif exists "$target/house-rules"; then
+    refuse "$target already has a house-rules/ that hrules didn't install; move it aside first"
+  fi
 
   check_clean
   check_not_ignored
@@ -191,11 +206,6 @@ install_kit() {
   printf '%s\n' "Nothing outside house-rules/ changed, and nothing is committed. To undo the install, delete that folder."
   printf '%s\n' "Next: start an agent session here and say: Read house-rules/README.md and gather your bearings."
   printf '%s\n' "The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch."
-}
-
-# Whether a path exists, counting a link whose target is missing.
-exists() {
-  [ -e "$1" ] || [ -L "$1" ]
 }
 
 # The commit an installed VERSION names: the hash after its last -g, or the
@@ -229,10 +239,11 @@ update_kit() {
   check_kit_clone
   resolve_target "${1:-.}"
 
-  # Only a kit hrules installed is updated: one with the VERSION file the
-  # install wrote, in a real folder rather than a link to one elsewhere.
-  if [ -L "$target/house-rules" ] || [ ! -f "$target/house-rules/VERSION" ]; then
+  # Only a kit hrules installed is updated.
+  if ! exists "$target/house-rules"; then
     refuse "$target has no installed kit to update; install one with hrules install"
+  elif ! installed_kit; then
+    refuse "$target has a house-rules/ that hrules didn't install, so there's nothing to update; move it aside, then run hrules install"
   fi
   # A checkout that writes Windows line endings adds a carriage return.
   old_version=$(sed -n 1p "$target/house-rules/VERSION" | tr -d '\r')

@@ -66,18 +66,35 @@ dir=$(new_repo excludes-kit)
 printf 'house-rules/\n' >> "$dir/.git/info/exclude"
 expect_refusal "names the ignore rule wherever it lives" "$dir" "(ignored by .git/info/exclude:"
 
-dir=$(new_repo dangling-link)
-ln -s missing "$dir/house-rules"
-git -C "$dir" add house-rules
-git_test -C "$dir" commit -q -m "add a dangling link"
-expect_refusal "refuses when git can't check its ignore rules, giving git's reason" "$dir" "beyond a symbolic link"
+# A git that fails when asked about ignore rules, and works otherwise.
+mkdir "$work/failing-check-ignore"
+real_git=$(command -v git)
+cat > "$work/failing-check-ignore/git" <<EOF
+#!/bin/sh
+for arg in "\$@"; do
+  [ "\$arg" != check-ignore ] || { echo "fatal: the ignore rules can't be read" >&2; exit 128; }
+done
+exec '$real_git' "\$@"
+EOF
+chmod +x "$work/failing-check-ignore/git"
+
+dir=$(new_repo ignore-rules-unreadable)
+saved_path=$PATH
+PATH="$work/failing-check-ignore:$PATH"
+expect_refusal "refuses when git can't check its ignore rules, giving git's reason" "$dir" \
+  "(git: the ignore rules can't be read), so nothing was changed"
+PATH=$saved_path
 
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"
 git -C "$dir" add house-rules
 git_test -C "$dir" commit -q -m "add an old kit"
-expect_refusal "refuses an existing kit" "$dir" "already has house-rules"
+expect_refusal "refuses a house-rules/ it didn't install" "$dir" "already has a house-rules/ that hrules didn't install"
+
+dir=$(new_repo dangling-kit-link)
+ln -s missing "$dir/house-rules"
+expect_refusal "refuses a house-rules link, even a dangling one" "$dir" "already has a house-rules/ that hrules didn't install"
 
 if out=$("$sh_cmd" "$hrules" install "$work/missing" 2>&1); then
   fail "refuses a missing folder: the install went ahead"
@@ -203,7 +220,7 @@ check "reports that only house-rules/ changed, and how to undo it" \
 check "gives the sentence that starts adoption" \
   'has "$out" "say: Read house-rules/README.md and gather your bearings"'
 
-expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
+expect_refusal "changes nothing on a second run, and points at update" "$dir" "already has an installed kit; to move it forward, use hrules update"
 
 # --- Permissions ----------------------------------------------------------------
 
