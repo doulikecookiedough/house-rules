@@ -8,7 +8,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 **Starts from:** the adoption check at the start of a session, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
-This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. It changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels.
+This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels.
 
 ## 1. Read the kit
 
@@ -26,10 +26,12 @@ The survey only reads: it installs nothing, commits nothing and creates nothing.
 
 ## 3. Draft `custom/`, one file at a time
 
-Before the first draft, branch from the default branch. Then draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
+Fetch, then branch from the freshly fetched default branch. Draft each file, show it, wait for the human's yes, and commit it before drafting the next. A file left from another repository is replaced by its draft.
 
-1. **`about.md`:** the repository as its `origin` remote names it, the base branch pull requests target, and the tracker, with whether it has labels. It comes first, because the adoption check and the other skills read it.
-2. **`commit-areas.md`:** the areas, from the prefixes already in the history and the folders of the code, each with what it covers. One area covers the kit itself, such as `house-rules`, and the adoption's own commits use it.
+The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. It holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit.
+
+1. **`commit-areas.md`:** the areas, from the prefixes already in the history and the folders of the code, each with what it covers. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it.
+2. **`about.md`:** the repository's `owner/name`, the base branch pull requests target, and the tracker, with whether it has labels.
 3. **`risk-zones.md`:** one row per area of the code, with its paths, its zone and why, following [Deciding a zone](../../rules/risk.md#deciding-a-zone). Anything that holds records, money or access, or is hard to undo, is red.
 4. **`checks.md`:** the commands for the Fast, Full and Extended tiers, sorted by when they can run and how long they take, following [Tiers](../../standards/testing.md#tiers), with a time budget for each. A tier with nothing in it yet says so.
 
