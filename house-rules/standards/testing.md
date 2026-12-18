@@ -34,7 +34,7 @@ Testing effort follows the issue's [risk zone](../rules/risk.md):
 
 | Zone | Tests cover |
 |---|---|
-| **Every zone** | each item on the issue's checklist, and for a bug, the test that reproduced it |
+| **Every zone** | each item on the issue's checklist that changes behaviour, and for a bug, the test that reproduced it |
 | **Yellow and red** | each rule at its boundaries and each way it can refuse; for anything with states, each change it allows and each it must refuse |
 | **Red** | also: a step failing halfway, two requests arriving at once, and each role against each action it must be allowed or refused |
 
