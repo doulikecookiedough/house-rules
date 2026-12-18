@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-17 · The templates outgrew the records they came from
+
+- **What happened:** Each round of building the kit gave a real concern its own section in the issue and pull request templates: the zone, the dependencies, decisions, a diagram, the review and flags. Rewritten into that shape, an issue told its solution twice and set three lists side by side, and the human found it harder to read than the plain records the format began as.
+- **Why it mattered:** A reader had to put the story back together, and couldn't tell which list was the work. A template that is hard to read makes every record written from it hard to read.
+- **What changed:** An issue tells its story in paragraphs and ends with one checklist of the work. A pull request has a Summary and What this does. A concern gets a sentence in the story rather than a section of its own. See the [issue template](house-rules/templates/issue.md#template).
+
 ## 2026-12-17 · Comments on issues became noise
 
 - **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
