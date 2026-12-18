@@ -167,6 +167,14 @@ fi
 
 # --- Copying the kit ---------------------------------------------------------
 
+dir=$(new_repo default-path)
+(cd "$dir" && "$sh_cmd" "$hrules" install >/dev/null 2>&1) || true
+if [ -d "$dir/house-rules" ]; then
+  pass "installs into the current folder when no path is given"
+else
+  fail "installs into the current folder when no path is given"
+fi
+
 dir=$(new_repo clean)
 head_before=$(git -C "$dir" rev-parse HEAD)
 if "$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1; then
@@ -355,6 +363,11 @@ else
 fi
 
 if [ "$(id -u)" -ne 0 ]; then
+  dir=$(new_repo read-only)
+  chmod 555 "$dir"
+  expect_refusal "refuses a repository it can't write to" "$dir" "can't be written to"
+  chmod 755 "$dir"
+
   dir=$(new_repo unreadable)
   printf '# Rules\n' > "$dir/CLAUDE.md"
   git -C "$dir" add CLAUDE.md
