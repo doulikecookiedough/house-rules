@@ -19,7 +19,7 @@ The change read as a whole: whether the approach fits the problem and the codeba
 
 ### Findings
 - **issue (P1):** what is wrong, at `path/to/file:42`
-  - Why it matters, and the principle behind it, in a sentence.
+  - Why it matters, and the principle behind it, in as many sub-bullets as it needs.
   - A suggested direction.
 - **suggestion (P2):** …
 - **nitpick (P3):** …
@@ -27,7 +27,9 @@ The change read as a whole: whether the approach fits the problem and the codeba
 - **praise:** …
 
 ### Checked
-What this review covered, such as each "Done when", the tests against the testing standard, and the commits.
+- each "Done when"
+- the tests, against the testing standard
+- the commits
 
 ### Outside this change
 - each problem that existed before this branch, proposed as an issue
@@ -35,7 +37,7 @@ What this review covered, such as each "Done when", the tests against the testin
 
 - **The text follows [Writing](../standards/writing.md).** The verdict comes first, because it says what happens next.
 - **Findings are ordered by priority,** P1 first, then questions and praise.
-- **Each finding leads with what is wrong,** with why it matters and the suggested direction beneath it.
+- **Each finding leads with what is wrong,** with why it matters and the suggested direction beneath it. A review teaches in full, so the explanation takes the room it needs.
 - **A suggested direction, not a patch.** The builder owns the fix.
 - **Nothing to report reads "None."** under a heading.
 
