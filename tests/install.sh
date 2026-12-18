@@ -302,7 +302,7 @@ fi
 dir=$(new_repo report)
 out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
 case $out in
-  *"Nothing is committed"*"gather your bearings"*) pass "reports that nothing is committed, and the next step" ;;
+  *"Nothing is committed"*"adopt-kit commits the kit"*"gather your bearings"*) pass "reports that nothing is committed, and that adoption commits it" ;;
   *) fail "reports that nothing is committed, and the next step: said '$out'" ;;
 esac
 

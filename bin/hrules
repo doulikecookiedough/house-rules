@@ -190,8 +190,8 @@ install_kit() {
     pointed=" AGENTS.md (new)"
   fi
 
-  # Say what changed and what comes next. Nothing is committed: the install
-  # is a diff for the developer to review, like any other change.
+  # Say what changed and what comes next. Nothing is committed, and it stays
+  # that way: adopt-kit reviews the install and commits it on its own branch.
   echo "Installed house-rules $version into $target/house-rules."
   if [ -n "$pointed" ]; then
     echo "Added the house-rules pointer to:$pointed."
@@ -199,7 +199,7 @@ install_kit() {
   if [ -n "$skipped" ]; then
     echo "Left alone, because git ignores it or it links elsewhere:$skipped."
   fi
-  echo "Nothing is committed. Review the changes with 'git status', then commit them."
+  echo "Nothing is committed. Leave it that way: adopt-kit commits the kit on its own branch."
   echo "Next: start an agent session here and say \"gather your bearings\". It will offer to adopt the kit."
 }
 
