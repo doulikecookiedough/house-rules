@@ -38,11 +38,11 @@ Each file is short, and its shape is the one below, because a copied kit doesn't
    ```markdown
    - **Repository:** `owner/name`, as its `origin` remote names it
    - **Base branch:** `main`, the branch pull requests target
-   - **Tracker:** GitHub issues, each with a zone label
+   - **Tracker:** GitHub issues, with labels
    ```
 
-3. **`risk-zones.md`:** a table of Area, Paths, Zone and Why, following [Deciding a zone](../../rules/risk.md#deciding-a-zone). These areas follow what the code does, so they can cut across the commit areas. Red is for whatever can change a record, move money or open access, or is hard to undo. The pages and lists around such a record are usually yellow, which keeps red work small, and the human confirms where the line falls.
-4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). Each budget is the tier's measured or CI time, with room to grow. A tier with nothing in it yet says so.
+3. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). Red is for code where a mistake could lose or corrupt a record that matters, misdirect money, weaken security or access, or be hard to undo. The pages and lists around such a record are usually yellow, which keeps red work small, and the human confirms where the line falls.
+4. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). Each budget is the tier's measured time with room to grow, and CI's times stand in for the slower tiers when they can't be run here. A tier with nothing in it yet, or run only on demand, says so.
 
 ## 4. Point the instruction files at the kit
 
