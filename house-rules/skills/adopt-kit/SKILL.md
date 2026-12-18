@@ -18,11 +18,11 @@ Read the whole kit, starting at the [router](../../README.md). The drafts follow
 
 The survey only reads: it installs nothing, commits nothing and creates nothing.
 
-- **Its remote and tracker:** the `origin` remote's name, the default branch, and whether the tracker has labels.
-- **Its history:** the commit messages, for the prefixes and areas already in use.
+- **Its remote and tracker:** the repository's `owner/name`, as the `origin` remote's URL gives it, the default branch, and the labels the tracker already has.
+- **Its history:** every commit message, with how often each prefix is used and when it was last used, so an older spelling still in use isn't missed.
 - **Its code:** the folders and what lives in each, and the parts that hold records, money or access, or that are hard to undo.
-- **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes.
-- **Its instruction files:** `AGENTS.md`, `CLAUDE.md` and any others at the root, and the rules they already set.
+- **Its checks:** the CI workflows, the scripts, and the test, lint and scan commands the README gives, with how long each takes. Where the checks can't be run here, recent CI runs give their times.
+- **Its working rules:** the instruction files at the root, such as `AGENTS.md` and `CLAUDE.md`, and any other file that sets rules for the work, such as the README, a contributing guide or a pull request template. Ask which agent tools the team uses, since each reads its own instruction file.
 
 ## 3. Draft `custom/`, one file at a time
 
@@ -75,8 +75,9 @@ A newer kit replaces every file in `house-rules/` except `custom/`, which belong
 |---|---|
 | The remote's name | `git remote get-url origin` |
 | The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
-| The history's prefixes | `git log --format=%s -n 300` |
+| Every commit message, with its date | `git log --no-merges --format='%cs %s'` |
 | The CI workflows | `ls .github/workflows` |
+| Recent CI runs, then one run's step times | `gh run list --limit 5`, then `gh run view <run-id>` |
 | Branch from the default branch | `git switch --no-track -c chore-adopt-house-rules origin/<default branch>` |
 | Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
 | Check the labels | `gh label list --limit 100` |
