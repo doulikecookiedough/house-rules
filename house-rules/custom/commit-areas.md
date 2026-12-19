@@ -10,12 +10,12 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `instructions` | `AGENTS.md` and any other agent instruction file at the repository root |
 | `layout` | Moving or renaming files and folders across the kit |
 | `lessons` | `LESSONS.md` at the repository root |
-| `profiles` | `profiles/` |
+| `profile` | `profile.md` |
 | `router` | `README.md` in the kit, which routes agents to the right file |
-| `rules` | `rules/` |
+| `rules` | `rules.md` |
 | `skills` | `skills/` |
-| `standards` | `standards/` |
-| `templates` | `templates/` |
+| `standards` | `standards.md` |
+| `templates` | `templates.md` |
 | `tests` | `tests/` at the repository root: the tests for `bin/` |
 
-Older history also uses two spellings this list retires: `project`, now `custom`, and `docs`, now `collaboration`.
+Older history also uses spellings this list retires: `project`, now `custom`; `docs`, now `collaboration`; and `profiles`, now `profile`.
