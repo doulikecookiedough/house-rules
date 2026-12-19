@@ -20,7 +20,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** After its review, the pull request for a new skill opened with about 480 words on how each piece was built and every edge case the review had argued over. The human found it hard to follow, and about 220 words told from the reader's side said more.
 - **Why it mattered:** A pull request is read by someone who wasn't there. Detail that feels essential to the builder buries the change for that reader, and the commits and the changed files already hold it.
-- **What changed:** What this does is told from the reader's side, and how each piece is built gets a sentence at most. `open-pr` rereads the draft as a newcomer before showing it. See the [pull request template](house-rules/templates.md#pull-request).
+- **What changed:** What this does is told from the reader's side, and how each piece is built gets a sentence at most. `open-pr` rereads the draft as a newcomer before showing it. See the [pull request template](house-rules/templates.md#pull-request). Superseded in part: What this does now keeps the detail a reader needs, as one connected explanation rather than a walk through the commits.
 
 ## 2026-12-17 · Issues carried detail they didn't need
 
