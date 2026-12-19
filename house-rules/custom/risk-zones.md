@@ -13,4 +13,3 @@ Nothing in this repository is red: it holds no records, money or access.
 | `tests/` | Green | Nothing outside this repository runs it |
 | `custom/` | Yellow | Changes this repository's own rules |
 | `LESSONS.md` | Green | Records history; no agent acts on it |
-| Typo and broken-link fixes anywhere | Green | Changes no meaning |

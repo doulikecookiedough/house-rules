@@ -23,7 +23,7 @@ Everything else in the kit follows from these.
 2. **Before the first write, act on that check.** If `custom/about.md` is missing or names another repository, the kit isn't adopted here: say so, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the answer. If the human declines, carry on, say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
-A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full. A session that only read leaves no handback, unless it leaves something the next session needs, such as a review or an open question.
+A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full. A session that only read ends with no handback, unless it leaves something the next session needs, such as a review or an open question. Then it gives the handback in the conversation and proposes recording what must last on the issue; that write waits for the human's yes, and doesn't bring back steps 2 and 3.
 
 ## How work flows
 
@@ -59,7 +59,7 @@ Work with no human at either end isn't part of the kit.
 
 **The human can expect an agent to:**
 
-- gather bearings before a session's first write, and leave a [handback](templates.md#handback) when a session leaves something for the next one;
+- gather bearings before a session's first write, and end with a [handback](templates.md#handback) when a session leaves something for the next one, keeping what lasts in the issue, the commits or the pull request;
 - follow the skill for the task, and match its template;
 - [stop and ask](rules.md#stop-and-ask) when the approach may be wrong or the decision isn't its own;
 - never merge, release, or approve its own work.
