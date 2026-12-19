@@ -6,7 +6,8 @@ The human's own `~/.house-rules/profile.md` holds only the settings that differ 
 
 ## Approvals
 
-- **Paired: one step at a time.** The agent proposes the next step and waits for a yes. The human approves each commit, and sees the text of any issue or pull request before it is created.
+- **The zone sets who approves the commit plan and each commit,** as [Zones](rules.md#zones) shows. This profile adds the rest.
+- **Paired: one step at a time.** The agent proposes the next step and waits for a yes, and the human sees the text of any issue or pull request before it is created.
 - **Delegated:** the human approves the issue before work starts, and the pull request text before it is opened, then reviews the code and merges it.
 - **Always:** anything that reaches other people or can't easily be taken back waits for a yes. That covers releases, messages, comments on other people's work, and anything published.
 - **Recommend, don't survey.** A question comes with a recommendation and its reason, not a list of options to choose from.
