@@ -46,7 +46,7 @@ After finding a P1, finish the review anyway. A half-finished review hides the r
 ## 4. Report
 
 - **Write the report in the shape of the [review template](../../templates.md#review),** P1 first.
-- **Teach in full.** Every finding says why it matters and the principle behind it, following [Teaching](../../collaboration.md#teaching).
+- **Teach in full.** Every finding says why it matters and the principle behind it, following [Teaching](../../profile.md#teaching).
 - **A P1 goes to the human first.** The human chooses whether the builder fixes it and continues, or the approach is rethought. Nothing is fixed until then.
 - **For an open pull request,** show the comments and wait for the human's yes before posting them.
 

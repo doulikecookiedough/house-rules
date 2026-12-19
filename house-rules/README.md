@@ -98,7 +98,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Decide whether to stop and ask | [Handing decisions back](rules.md#stop-and-ask) |
 | Ask the human a question | [How to ask](rules.md#stop-and-ask) |
 | Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards.md#diagrams) |
-| Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
+| Explain a concept | [Teaching](profile.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
 | Work alongside other agents | [More than one agent](rules.md#more-than-one-agent) |
 | End a session | Leave a [handback](templates.md#handback) |
