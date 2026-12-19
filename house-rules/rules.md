@@ -49,10 +49,10 @@ Delegated work starts only from an issue that is ready. Paired work can start so
 ## Commits
 
 - **Plan the commits, then build only the next one.** Never build wide and split the result afterwards.
-- **One concern per commit,** with its tests and the follow-on edits that keep every check passing, such as links to a moved file.
+- **One concern and one area per commit,** with its tests. The only edits outside its area are the follow-ons that keep every check passing, such as links to a moved file.
 - **Two to four files is the aim, and five the limit.** More needs a reason, such as a move or a rename, given to the human before committing when paired, and in the pull request when delegated.
 - **Every commit leaves the code working,** so any commit can be checked out, reverted or bisected on its own.
-- **Commit each piece as soon as its checks pass,** and never start new work on top of uncommitted work.
+- **Commit each piece as soon as its checks pass,** and never start new work on top of uncommitted work. Commit it first, or discard it or set it aside with the human's agreement.
 - **One line, `area: description (#issue)`,** with no body and no trailers. The description starts with a lowercase verb.
 - **The area comes from `custom/commit-areas.md`,** spelled as it is there. When none fits, check whether the commit should be split, then use the closest area that genuinely fits. A new area is only for a genuinely new part of the codebase: add it to the list in the commit that first uses it, and flag it to the human. There is no catch-all area.
 
