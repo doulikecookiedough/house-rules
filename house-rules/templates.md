@@ -11,7 +11,7 @@ The title is an imperative, like a commit line, with no prefix: "Add credit note
 
 <What exists today and why it needs to change, with links. For a bug: the steps to reproduce it, what happens, and what should.>
 
-<What changes, as the next part of the story: how it will behave, and the choices already settled with their reasons. Link the parent, anything that must merge first, and any issue covering work a reader would expect here.>
+<What changes, as the next part of the story: how it will behave, the choices already settled with their reasons, and anything the builder can't safely decide alone, such as a rule that must hold or the order work must merge in. How it's built is left to the commits and the pull request. Link the parent, anything that must merge first, and any issue covering work a reader would expect here.>
 
 - [ ] <A piece of the work, concrete enough that someone can check it's done>
 ```
