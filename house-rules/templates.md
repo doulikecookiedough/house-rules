@@ -117,7 +117,7 @@ Findings come in [priority](rules.md#reviews) order, then questions and praise. 
 
 ## Handback
 
-A handback records where a session left off. With an issue, it is a comment on that issue; without one, it goes at the top of `~/.house-rules/handbacks/<repo>.md`, keeping the last five. It fits on one screen, and nothing to report reads "none".
+A handback is the summary that ends a session, given in the conversation. What the next session must find goes where it reads: an open question as an item on the issue's checklist, progress in the commits and the branch, and review outcomes in the pull request. It fits on one screen, and nothing to report reads "none".
 
 ```markdown
 ## Handback · <YYYY-MM-DD>
