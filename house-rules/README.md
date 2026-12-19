@@ -78,8 +78,8 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
 | Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards.md#writing) |
-| Check an issue is ready to build | [Ready to build](templates.md#ready-to-build) |
-| Change an issue | [Changing an issue](templates.md#changing-an-issue) |
+| Check an issue is ready to build | [Ready to build](rules.md#ready-to-build) |
+| Change an issue | [Changing an issue](rules.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules.md#done) |
 | Write code: what matters, in order | [Code](standards.md#code) |
@@ -87,23 +87,23 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Keep code safe | [Security](standards.md#security) |
 | Write tests, or decide which checks to run | [Testing](standards.md#testing) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
-| Label and rank a review finding | [Labels](templates.md#labels) and [priorities](templates.md#priorities) |
+| Label and rank a review finding | [Labels](templates.md#labels) and [priorities](rules.md#reviews) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
 | Find the base branch, or this repository's name | [About this repository](custom/about.md) |
 | Commit | [Commits](rules.md#commits) and [this repository's commit areas](custom/commit-areas.md) |
-| Decide or change an issue's risk zone | [Risk](rules.md#risk) and [this repository's risk zones](custom/risk-zones.md) |
+| Decide or change an issue's risk zone | [Risk](rules.md#zones) and [this repository's risk zones](custom/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profile.md#approvals) |
 | Choose a model and effort | [Models](profile.md#models) |
-| Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
-| Ask the human a question | [How to ask](collaboration.md#how-to-ask) |
+| Decide whether to stop and ask | [Handing decisions back](rules.md#stop-and-ask) |
+| Ask the human a question | [How to ask](rules.md#stop-and-ask) |
 | Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards.md#diagrams) |
 | Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
-| Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
+| Work alongside other agents | [More than one agent](rules.md#more-than-one-agent) |
 | End a session | Leave a [handback](templates.md#handback) |
 
-If a task isn't listed, stop and ask, following [Handing decisions back](collaboration.md#handing-decisions-back).
+If a task isn't listed, stop and ask, following [Handing decisions back](rules.md#stop-and-ask).
 
 ## What's here
 

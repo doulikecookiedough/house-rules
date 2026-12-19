@@ -12,7 +12,7 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 
 ## 1. Start fresh
 
-- **The reviewer is a different agent from the builder:** a new session, or a sub-agent given only the issue number and the branch, or for an adoption, the branch and `adopt-kit`, following [More than one agent](../../collaboration.md#more-than-one-agent).
+- **The reviewer is a different agent from the builder:** a new session, or a sub-agent given only the issue number and the branch, or for an adoption, the branch and `adopt-kit`, following [More than one agent](../../rules.md#more-than-one-agent).
 - **It reads** the issue, the diff against the base, the code around the diff, and the house rules.
 - **It doesn't read** the builder's conversation or reasoning. That is what keeps its view independent.
 - **Paired work is reviewed too.** The human saw the builder's reasoning at every step, so the reviewer is the only view that hasn't.
@@ -53,7 +53,7 @@ After finding a P1, finish the review anyway. A half-finished review hides the r
 ## 5. Re-review
 
 - **Review the fixes only,** in a new round.
-- **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking. Stop and hand the decision to the human, following [Stop and rethink](../../collaboration.md#stop-and-rethink-the-approach-may-be-wrong).
+- **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking. Stop and hand the decision to the human, following [Stop and rethink](../../rules.md#stop-and-ask).
 - **Once nothing blocking is left,** hand over to `open-pr`: no P1 or P2 open, every P3 fixed or declined with a reason, and every question answered.
 
 ## On GitHub

@@ -12,7 +12,7 @@ This skill builds and commits on a local branch. It never opens a pull request o
 
 ## 1. Check before starting
 
-- **The issue is [ready to build](../../templates.md#ready-to-build).** Paired work can start sooner, settling open decisions as it goes.
+- **The issue is [ready to build](../../rules.md#ready-to-build).** Paired work can start sooner, settling open decisions as it goes.
 - **Everything it depends on has merged.**
 - **The working tree is clean** and the base branch is freshly fetched. Work never starts on top of uncommitted work.
 - **The zone sets the way of working:**
@@ -38,7 +38,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 - **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#reuse-or-refactor).
 - **List the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test.
 - **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
-- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../templates.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
+- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../rules.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
 
 ## 4. Build one commit at a time
 
@@ -48,7 +48,7 @@ For each commit:
 2. **Run the fast checks** listed in [this repository's checks](../../custom/checks.md).
 3. **Commit,** following [Commits](../../rules.md#commits). When paired, show the diff and wait for a yes first.
 
-Throughout, watch for the signals to [stop and rethink](../../collaboration.md#stop-and-rethink-the-approach-may-be-wrong), the patch smell first, and to [stop and ask](../../collaboration.md#stop-and-ask-the-decision-isnt-the-agents). Red work found inside a lower-zone issue raises the zone and stops the work, following [Changing a zone](../../rules.md#changing-a-zone).
+Throughout, watch for the signals to [stop and rethink](../../rules.md#stop-and-ask), the patch smell first, and to [stop and ask](../../rules.md#stop-and-ask). Red work found inside a lower-zone issue raises the zone and stops the work, following [Changing a zone](../../rules.md#changing-a-zone).
 
 Teaching stays light while building: the concept behind a choice, named in a line.
 

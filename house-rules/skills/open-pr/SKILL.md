@@ -16,7 +16,7 @@ Check the whole [Definition of Done](../../rules.md#done), including the review'
 
 ## 2. Update from the base
 
-- **Fetch the base branch and merge it into the work's branch,** so the branch includes everything merged since it began, following [More than one agent](../../collaboration.md#more-than-one-agent).
+- **Fetch the base branch and merge it into the work's branch,** so the branch includes everything merged since it began, following [More than one agent](../../rules.md#more-than-one-agent).
 - **A conflict that isn't mechanical** is a reason to stop and ask.
 - **Run the full checks again** afterwards.
 
@@ -42,7 +42,7 @@ Check the whole [Definition of Done](../../rules.md#done), including the review'
 Watch the pull request's checks until they finish, then report one of two outcomes:
 
 - **Ready:** every check passed, and the pull request is ready for the human to review and merge.
-- **A check failed:** read its log and find the cause, then report it in the shape of [How to ask](../../collaboration.md#how-to-ask), with the fix recommended. Nothing is fixed until the human says yes. The fix then goes through `implement-issue`, and the checks are watched again.
+- **A check failed:** read its log and find the cause, then report it in the shape of [How to ask](../../rules.md#stop-and-ask), with the fix recommended. Nothing is fixed until the human says yes. The fix then goes through `implement-issue`, and the checks are watched again.
 
 Two kinds of failure are reported for what they are:
 

@@ -25,12 +25,12 @@ Draft them in the shape of the [issue template](../../templates.md#issue), chang
 
 ## 3. Check each issue is ready
 
-Check each issue against [Ready to build](../../templates.md#ready-to-build). An issue that isn't ready can still be created, but say what is missing when presenting it: delegated work can't start from it until that is settled.
+Check each issue against [Ready to build](../../rules.md#ready-to-build). An issue that isn't ready can still be created, but say what is missing when presenting it: delegated work can't start from it until that is settled.
 
 ## 4. Present and wait
 
 - **Show the full text of every issue at once,** with its title and zone label, including the new body of an existing issue, and wait for the human's yes. One yes covers the set.
-- **For an existing issue, list what the new body leaves out** of the old one, each with its reason, as in [Changing an issue](../../templates.md#changing-an-issue).
+- **For an existing issue, list what the new body leaves out** of the old one, each with its reason, as in [Changing an issue](../../rules.md#changing-an-issue).
 - **Changes go into the text** before anything is created or updated.
 
 ## 5. Create or update
@@ -41,7 +41,7 @@ Create the issues in this order, so every link points at an issue that already e
 2. each slice, with its zone label, linking the parent in its description
 3. the parent's checklist, updated with each slice's issue number
 
-An existing issue is updated in place: its body is replaced and its zone label is added, with no comment, as in [Changing an issue](../../templates.md#changing-an-issue). When someone other than the human wrote it, their original text is kept at the end of the body under **Original report**, so their words aren't lost.
+An existing issue is updated in place: its body is replaced and its zone label is added, with no comment, as in [Changing an issue](../../rules.md#changing-an-issue). When someone other than the human wrote it, their original text is kept at the end of the body under **Original report**, so their words aren't lost.
 
 Then report each issue's number and link. Work starts only when the human says so.
 

@@ -32,13 +32,13 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
 - **Why it mattered:** Each comment was one more thing to scan before reaching the current state, and one of them was wrong without anyone noticing.
-- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/templates.md#changing-an-issue).
+- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/rules.md#changing-an-issue).
 
 ## 2026-12-17 · A rewritten issue lost part of its scope
 
 - **What happened:** Moving the open issues into a new layout replaced one issue's list of parts with two paragraphs of prose, and seven parts of its scope fell out. A comment on the issue said the scope was unchanged. A separate review found the loss by comparing the old body with the new one.
 - **Why it mattered:** The issue is the brief a stateless builder works from. A part missing from it is never built, and a review against the issue doesn't notice.
-- **What changed:** The pieces of the work live in the issue's checklist, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/templates.md#changing-an-issue).
+- **What changed:** The pieces of the work live in the issue's checklist, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/rules.md#changing-an-issue).
 
 ## 2026-12-16 · A rule contradicted the router
 
@@ -50,7 +50,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** A new standard, a profile link to it and a router row for it went into one four-file commit because they were related. The human asked for it to be split.
 - **Why it mattered:** Each change touched a different area and might need reverting on its own. "Related" had stretched the meaning of "one concern".
-- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#size).
+- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#commits).
 
 ## Before house-rules
 
@@ -78,13 +78,13 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
 - **Why it mattered:** Each round cost a full review, and the cause stayed in place.
-- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/collaboration.md#stop-and-rethink-the-approach-may-be-wrong).
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/rules.md#stop-and-ask).
 
 ### The builder couldn't fully check its own work
 
 - **What happened:** An independent review found that a user could sign a document different from the one they had reviewed, a concurrency gap the builder had missed.
 - **Why it mattered:** The builder's blind spots are, by definition, invisible to the builder.
-- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/rules.md#more-than-one-agent).
 
 ### Checks tested the easy case
 
@@ -96,13 +96,13 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Legal and domain questions surfaced in the middle of a build.
 - **Why it mattered:** An agent working alone would have had to guess, and a confident guess on a legal document is the worst kind of bug.
-- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/collaboration.md#handing-decisions-back).
+- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/rules.md#stop-and-ask).
 
 ### Parallel agents collided
 
 - **What happened:** Agents in parallel working copies switched branches under each other and shared one test database.
 - **Why it mattered:** Tests failed for reasons unrelated to the change, and a push could leave from the wrong branch.
-- **What changed:** Each issue gets one branch and one agent, each with its own working copy and test database. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+- **What changed:** Each issue gets one branch and one agent, each with its own working copy and test database. See [More than one agent](house-rules/rules.md#more-than-one-agent).
 
 ### Long sessions lost context
 

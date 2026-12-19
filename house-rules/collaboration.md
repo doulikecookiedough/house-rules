@@ -128,7 +128,7 @@ An agent hands a decision back to the human in two situations. The first matters
 Each of these suggests the work is treating a symptom rather than its cause. Pushing on produces more symptoms: every fix invites a review that finds the next problem, and the work spirals through rounds of fixes and reviews. The strongest signal comes first:
 
 1. **A fix feels like a patch rather than a fix at the source.** This is the biggest smell. A patch makes one symptom go away and leaves the cause in place for the next review to find. The agent stops before writing it.
-2. **The first review raises a P1.** A finding that blocks merging, raised by the first review, usually means the approach is wrong, not a line of code. The human confirms whether to continue or rethink before anything is fixed. The priority levels are defined in the [review template](templates.md#priorities).
+2. **The first review raises a P1.** A finding that blocks merging, raised by the first review, usually means the approach is wrong, not a line of code. The human confirms whether to continue or rethink before anything is fixed. The priority levels are defined in the [review template](rules.md#reviews).
 3. **New findings keep surfacing.** If a later review round finds new problems rather than leftovers from the last one, the agent stops fixing and re-examines the design with the human. *Known as: a [circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html), which stops retrying after repeated failures and escalates.*
 4. **A check would only pass if a test or check were weakened or removed.** That is a patch on the safety net.
 

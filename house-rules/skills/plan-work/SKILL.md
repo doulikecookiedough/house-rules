@@ -15,7 +15,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 - **Restate the goal** in one sentence, and why it matters: the problem, and who it is for.
 - **Read what exists:** the relevant code, any planning documents and related issues, so the plan neither duplicates nor contradicts them.
 - **When the plan starts from an existing issue,** read it with its comments and triage note, and keep what its author observed, such as the steps to reproduce a bug.
-- **If the request is unclear,** ask before shaping anything, in the shape set out in [How to ask](../../collaboration.md#how-to-ask).
+- **If the request is unclear,** ask before shaping anything, in the shape set out in [How to ask](../../rules.md#stop-and-ask).
 
 ## 2. Shape
 
@@ -27,7 +27,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 
 ## 3. Check
 
-- **A zone for each slice,** with its reason, following [Risk](../../rules.md#risk). The riskiest part decides. Look for a split that lowers a red slice.
+- **A zone for each slice,** with its reason, following [Risk](../../rules.md#zones). The riskiest part decides. Look for a split that lowers a red slice.
 - **The decisions needed from the human,** each with a recommendation. Product, domain, legal, money and security questions are never guessed.
 - **A diagram** when the work involves a flow, a lifecycle, a race or a structure, following [Diagrams](../../standards.md#diagrams).
 
