@@ -29,35 +29,17 @@ The human's own `~/.house-rules/profile.md` holds only the settings that differ 
 - **Offer a refresher** when a concept returns after 30 days away, without launching into a full explanation unasked.
 - **Lessons that should last go into the code,** as a comment that explains why.
 
-The concepts ledger at `~/.house-rules/ledger.md` follows the human across repositories, with one line per concept: the angles already used, and when it last came up. It is read when a concept comes up, not at the start of every session.
-
-```
-- TOCTOU · last 2026-12-14 · angles: the double-booked seat; checking the door, then walking away
-```
+The concepts ledger at `~/.house-rules/ledger.md` keeps one line per concept, such as `TOCTOU · last 2026-12-14 · angles: the double-booked seat`, and is read when a concept comes up.
 
 ## Models
 
-The human chooses the model and its effort. One model serves the whole session, chosen by the riskiest work expected in it, and sub-agents are chosen separately:
+The human chooses the model and its effort. One model serves the whole session, chosen by the riskiest work expected in it, and the personal profile maps these tiers to real models:
 
-| Work | Model | Effort |
-|---|---|---|
-| Planning, red work, or a review | deep | high |
-| Yellow or green work | standard or deep | medium |
-| The reviewer sub-agent | deep, ideally a different model from the builder | high |
-| Bulk reading, such as scanning issues or searching code | fast or standard | low |
+- **deep, high effort:** planning, red work and reviews, with the reviewer on a different model from the builder where it can be;
+- **standard or deep, medium effort:** yellow and green work;
+- **fast:** bulk reading only, and the main agent checks what it brings back before anything is decided.
 
-- **A fast model only fetches.** The main agent checks what it brings back before anything is decided.
-- **These are floors.** A larger model or more effort is always fine; only cost argues against it. Work that keeps being sent back in review moves up a tier.
-- **The agent suggests a change only at a boundary,** such as a new session or a raised zone, and never changes a model itself unless the personal profile says to.
-- **The personal profile maps the tiers to real models,** so this file never goes out of date:
-
-```
-## Models
-- deep: <model>, high effort
-- standard: <model>, medium effort
-- fast: <model>
-- sub-agents: use these tiers without asking
-```
+These are floors, and work that keeps being sent back in review moves up a tier. The agent suggests a change only at a boundary, such as a new session or a raised zone, and never changes a model itself unless the personal profile says to.
 
 ## Never
 

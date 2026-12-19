@@ -72,20 +72,7 @@ Hand the branch to `review-code`, then to `open-pr`. The adoption has no issue, 
 
 ## On GitHub
 
-`<base>` is the base branch the survey found.
-
-| Step | Command |
-|---|---|
-| The repository's `owner/name` | `git remote get-url origin`, or `upstream` in a fork |
-| The default branch | `gh repo view --json defaultBranchRef -q .defaultBranchRef.name` |
-| The branches recent pull requests target | `gh pr list --state all --limit 10 --json baseRefName` |
-| The CI workflows | `ls .github/workflows` |
-| Recent CI runs, then one run's job times | `gh run list --limit 5`, then `gh run view <run-id>` |
-| Fetch, then branch from the base | `git fetch origin`, then `git switch --no-track -c chore-adopt-house-rules origin/<base>` |
-| Create a zone label | `gh label create "zone: yellow" --color FBCA04 --description "Delegated; the commit plan is approved before building"` |
-| Check the labels | `gh label list --limit 100` |
-
-How often each prefix is used, and when one was last used:
+`<base>` is the base branch the survey found. The branches recent pull requests target show whether it is the default branch: `gh pr list --state all --limit 10 --json baseRefName`. Branch with `git switch --no-track -c chore-adopt-house-rules origin/<base>`, so a later push can't land on the base, and check the labels with `gh label list --limit 100`, since it lists only 30 by default. How often each commit prefix is used, and when one was last used:
 
 ```sh
 git log --no-merges --format=%s | sed -n 's/^\([A-Za-z0-9-]*\)[(:].*/\1/p' | sort | uniq -c | sort -rn

@@ -30,14 +30,4 @@ Leave a [handback](../../templates.md#handback) on the issue. The commits show w
 
 ## On GitHub
 
-`<base>` is the base branch named in `custom/about.md`.
-
-| Step | Command |
-|---|---|
-| Fetch the base | `git fetch origin` |
-| Branch from the base | `git switch --no-track -c <branch> origin/<base>` |
-| Tick an item on the issue's checklist | `gh issue edit <number> --body-file <file>` |
-| Leave a handback | `gh issue comment <number> --body-file <file>` |
-| Push fixes to an open pull request | `git push` |
-
-`--no-track` stops the new branch from treating the base as its upstream, so a later push can't land on the base by mistake.
+Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch named in `custom/about.md`. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.
