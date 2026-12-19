@@ -60,7 +60,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Dozens of working rules, covering commit format, approvals and review thresholds, existed only in one agent's private memory on one machine.
 - **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
-- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless).
+- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/README.md#five-principles).
 
 ### Preferences were repeated every session
 
@@ -108,10 +108,10 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Decisions made in conversation vanished when a session ran out of room and the older conversation was summarized.
 - **Why it mattered:** The next session could undo a decision nobody had written down.
-- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless) and the [handback template](house-rules/templates.md#handback).
+- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
 
 ### The human became the bottleneck
 
 - **What happened:** Approving every commit kept quality high, but the largest pull requests grew to dozens of commits.
 - **Why it mattered:** A pull request too big to review carefully gets reviewed carelessly.
-- **What changed:** Delegated work has two checkpoints, and pull requests stay small. See [Ways of working](house-rules/collaboration.md#ways-of-working).
+- **What changed:** Delegated work has two checkpoints, and pull requests stay small. See [Ways of working](house-rules/README.md#ways-of-working).

@@ -12,7 +12,7 @@ Every issue has a risk zone. The zone sets how closely the human is involved, so
 | **Yellow** | change behaviour that people or other systems rely on, in a way tests, review and a revert can catch | approved by the human before building | made by the agent |
 | **Green** | change nothing anyone relies on, or change it only narrowly | shown to the human, with no wait | made by the agent |
 
-Red work is paired, and yellow and green work is delegated, as [Ways of working](collaboration.md#ways-of-working) describes.
+Red work is paired, and yellow and green work is delegated, as [Ways of working](README.md#ways-of-working) describes.
 
 ### Deciding a zone
 
