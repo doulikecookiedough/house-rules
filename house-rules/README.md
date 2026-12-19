@@ -43,16 +43,18 @@ flowchart LR
 
 For example:
 
-1. **"Customers should be able to download an invoice as a PDF."** `plan-work` proposes a plan with two yellow slices, and on a yes, creates the issues #30, #31 and #32.
+1. **"Customers should be able to download an invoice as a PDF."** `plan-work` proposes a plan with two yellow slices. On a yes, it shows the text of a parent issue and two slice issues, and on a second yes, creates them as #30, #31 and #32.
 2. **"Start on #31."** It's yellow, so `implement-issue` shows the commit plan and waits for a yes, then builds it.
 3. `review-code` reviews it as a second agent, `open-pr` shows the pull request text and opens it on a yes, and the human merges.
 
 ## Ways of working
 
-| Mode | The human | Fits |
-|---|---|---|
-| **Paired** | approves each step | red work, and judgement calls the issue can't settle in advance |
-| **Delegated** | approves the issue, and for yellow work the commit plan, then the pull request | work the issue settles |
+| Mode | Fits |
+|---|---|
+| **Paired** | red work, and judgement calls the issue can't settle in advance |
+| **Delegated** | work the issue settles |
+
+What the human approves in each is set by [Zones](rules.md#zones) and the [profile](profile.md#approvals).
 
 - **Paired to delegated.** Once the hard parts are settled, the human can hand over the rest. The agent writes the decisions made and the work remaining into the issue, the human confirms it, and from then on the agent works from the issue, not the conversation.
 - **Delegated to paired.** When an agent reaches a reason to [stop and ask](rules.md#stop-and-ask), work continues paired until the question is settled.
