@@ -1,6 +1,6 @@
 # Standards
 
-The quality bar for what gets written in the repository, code and records alike. It holds only what a capable agent wouldn't do without being told.
+The quality bar for what gets written in the repository, code and records alike.
 
 ## Code
 
@@ -27,7 +27,7 @@ Checks run in three tiers, with the commands and time budgets in `custom/checks.
 | **Full** | before a pull request, and in CI | every essential check, slow ones included, a security scanner and a dependency audit |
 | **Extended** | on demand, on a schedule, or before a release | checks that are slow, costly or depend on outside services |
 
-- **Every repository defines all three tiers,** even when two run the same command. When a tier outgrows its budget, propose moving its slowest tests down a tier, never to hide a flaky one.
+- **Every repository defines all three tiers,** even when they share a command. When a tier outgrows its budget, propose moving its slowest tests down a tier, never to hide a flaky one.
 - **A test checks behaviour, not implementation,** faking only what is slow or outside its control, such as the network, the clock and outside services.
 - **It has been seen to fail.** A bug fix starts with a test that reproduces the bug.
 - **It covers the worst case:** zero, one, the limit and one past it, the empty state, the failure path, and the user who isn't allowed.
