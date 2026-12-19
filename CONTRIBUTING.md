@@ -12,11 +12,6 @@ The kit holds only what a capable agent wouldn't do without being told. Ordinary
 
 This repository follows its own kit, so a change is built the way the kit describes: [`plan-work`](house-rules/skills/plan-work/SKILL.md) shapes it into an issue, [`implement-issue`](house-rules/skills/implement-issue/SKILL.md) builds it one commit at a time, [`review-code`](house-rules/skills/review-code/SKILL.md) has a second agent or person review it, and [`open-pr`](house-rules/skills/open-pr/SKILL.md) opens the pull request. The repository's own commit areas, risk zones and checks are in [`house-rules/custom/`](house-rules/custom/about.md).
 
-Before every commit, the fast checks in [`custom/checks.md`](house-rules/custom/checks.md) pass: the links, the Mermaid diagrams, and the tests for `hrules`:
-
-```sh
-sh tests/install.sh
-sh tests/update.sh
-```
+Before every commit, the fast checks in [`custom/checks.md`](house-rules/custom/checks.md) pass.
 
 The maintainer reviews every pull request and merges it.
