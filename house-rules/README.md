@@ -78,8 +78,8 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
 | Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards.md#writing) |
-| Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
-| Change an issue | [Changing an issue](templates/issue.md#changing-an-issue) |
+| Check an issue is ready to build | [Ready to build](templates.md#ready-to-build) |
+| Change an issue | [Changing an issue](templates.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules.md#done) |
 | Write code: what matters, in order | [Code](standards.md#code) |
@@ -87,7 +87,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Keep code safe | [Security](standards.md#security) |
 | Write tests, or decide which checks to run | [Testing](standards.md#testing) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
-| Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
+| Label and rank a review finding | [Labels](templates.md#labels) and [priorities](templates.md#priorities) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
 | Find the base branch, or this repository's name | [About this repository](custom/about.md) |
@@ -101,7 +101,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
 | Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
-| End a session | Leave a [handback](templates/handback.md) |
+| End a session | Leave a [handback](templates.md#handback) |
 
 If a task isn't listed, stop and ask, following [Handing decisions back](collaboration.md#handing-decisions-back).
 
@@ -115,7 +115,7 @@ house-rules/
 ├── rules.md           rules for everyone who works in the repository
 ├── skills/            step-by-step procedures, one folder per task
 ├── standards.md       the quality bar for what gets written
-├── templates/         the shape of what agents write
+├── templates.md       the shape of what agents write
 └── custom/            this repository's own additions, which take precedence
 ```
 

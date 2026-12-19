@@ -23,7 +23,7 @@ This skill sorts and labels issues. It never rewrites one. An issue is reshaped 
 - **Read it:** the body, its comments, linked pull requests, and enough of the code it touches to place it.
 - **Propose a zone and its reason,** following [Risk](../../rules.md#risk) and the repository's [risk zones](../../custom/risk-zones.md). When in doubt, choose the higher zone.
 - **Give it a verdict:**
-  - **Ready:** once its zone is confirmed, it meets [Ready to build](../../templates/issue.md#ready-to-build) as it stands.
+  - **Ready:** once its zone is confirmed, it meets [Ready to build](../../templates.md#ready-to-build) as it stands.
   - **Needs work:** list what is missing against Ready to build.
   - **Too big:** it holds more than one slice, so it needs a plan.
   - **Close?:** it is already done, a duplicate, or out of date. Say which, and link the evidence.

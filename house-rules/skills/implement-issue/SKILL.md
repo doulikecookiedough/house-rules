@@ -12,7 +12,7 @@ This skill builds and commits on a local branch. It never opens a pull request o
 
 ## 1. Check before starting
 
-- **The issue is [ready to build](../../templates/issue.md#ready-to-build).** Paired work can start sooner, settling open decisions as it goes.
+- **The issue is [ready to build](../../templates.md#ready-to-build).** Paired work can start sooner, settling open decisions as it goes.
 - **Everything it depends on has merged.**
 - **The working tree is clean** and the base branch is freshly fetched. Work never starts on top of uncommitted work.
 - **The zone sets the way of working:**
@@ -38,7 +38,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 - **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#reuse-or-refactor).
 - **List the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test.
 - **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
-- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../templates/issue.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
+- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../templates.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
 
 ## 4. Build one commit at a time
 
@@ -72,7 +72,7 @@ Each fix is a normal commit. Then check the Definition of Done again and hand th
 
 ## If the session ends first
 
-Leave a [handback](../../templates/handback.md) on the issue. The commits show what is done, and the handback says what comes next.
+Leave a [handback](../../templates.md#handback) on the issue. The commits show what is done, and the handback says what comes next.
 
 ## On GitHub
 

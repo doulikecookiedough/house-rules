@@ -177,7 +177,7 @@ Before, as one dense block:
 **Zone:** yellow. A new data model, not yet used.
 ```
 
-After, the same issue is the [issue template's example](templates/issue.md#example): a story in a few paragraphs, then one checklist of the work.
+After, the same issue is the [issue template's example](templates.md#example): a story in a few paragraphs, then one checklist of the work.
 
 ## Diagrams
 

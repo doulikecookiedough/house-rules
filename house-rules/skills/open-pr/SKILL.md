@@ -22,7 +22,7 @@ Check the whole [Definition of Done](../../rules.md#done), including the review'
 
 ## 3. Draft the text
 
-- **Write it in the shape of the [pull request template](../../templates/pull-request.md).**
+- **Write it in the shape of the [pull request template](../../templates.md#pull-request).**
 - **From the review,** only a P1 and how it was resolved goes into the text. The rest stays in the review.
 - **Reread it as someone who wasn't there,** then check it against the template's test: someone a year from now, with only this pull request and its issue, can explain why the change was needed and why it is built this way.
 
