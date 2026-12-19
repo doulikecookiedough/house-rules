@@ -52,7 +52,8 @@ Work that touches security is red.
 - **Every action checks permission on the server.** Access is denied by default and allowed for each role, with a test for who is refused. A check that errors, or a service that doesn't answer, refuses access.
 - **Anything guessable has limited attempts:** logins, password resets and one-time codes.
 - **Secrets come from the secret store,** never from the code, and never appear in logs, URLs, error messages or commits. A missing secret fails loudly when it is needed.
-- **Personal data is collected, kept and logged only as far as needed.** Data that isn't held can't leak.
+- **Personal data is collected only when needed, kept only as long as needed, and never logged.** Data that isn't held can't leak.
+- **For web apps, the browser's protections are on:** HTTPS only, cookies that are secure and that scripts can't read, and a content security policy.
 - **Errors tell the user little and the logs a lot,** without secrets or personal data.
 - **A security check is never silenced.** Code a scanner flags is restructured until the scanner can see it is safe. The full checks include a security scanner and a dependency audit, and dependencies are updated one at a time, with their release notes read.
 
