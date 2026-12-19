@@ -35,11 +35,11 @@ Check, in this order, at the depth the zone calls for:
 1. **The issue.** Each item on its checklist has evidence: a test, or a note that it was seen working. Nothing goes beyond the issue. An adoption has no issue, so its branch is checked against the steps of `adopt-kit` instead.
 2. **The source.** A patch where the cause could be fixed is a P1.
 3. **Correctness.** Logic, edges, failure paths, and the stack's known performance traps. For red work, also races and steps that fail halfway.
-4. **Tests,** against [Testing](../../standards/testing.md), including how much testing the zone calls for.
-5. **Security and data,** against [Security](../../standards/security.md). Permissions, input and output, secrets, personal data and migrations.
+4. **Tests,** against [Testing](../../standards.md#testing), including how much testing the zone calls for.
+5. **Security and data,** against [Security](../../standards.md#security). Permissions, input and output, secrets, personal data and migrations.
 6. **Commits,** against [Commits](../../rules.md#commits).
 7. **Records.** Comments explain why, documentation is updated, and nothing carries meta-commentary.
-8. **Simplicity,** against [Code](../../standards/code.md). Dead code, a rule written in two places, and abstractions the change doesn't need.
+8. **Simplicity,** against [Code](../../standards.md#code). Dead code, a rule written in two places, and abstractions the change doesn't need.
 
 After finding a P1, finish the review anyway. A half-finished review hides the rest.
 

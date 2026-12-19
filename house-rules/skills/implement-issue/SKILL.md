@@ -35,7 +35,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 
 ## 3. Plan the commits
 
-- **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards/code.md#reuse-or-refactor).
+- **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#reuse-or-refactor).
 - **List the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test.
 - **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
 - **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../templates/issue.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
@@ -44,7 +44,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 
 For each commit:
 
-1. **Write the code and its test,** following [Code](../../standards/code.md), [Security](../../standards/security.md) and [Testing](../../standards/testing.md). For a bug, the test that reproduces it comes first.
+1. **Write the code and its test,** following [Code](../../standards.md#code), [Security](../../standards.md#security) and [Testing](../../standards.md#testing). For a bug, the test that reproduces it comes first.
 2. **Run the fast checks** listed in [this repository's checks](../../custom/checks.md).
 3. **Commit,** following [Commits](../../rules.md#commits). When paired, show the diff and wait for a yes first.
 

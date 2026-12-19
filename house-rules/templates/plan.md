@@ -35,7 +35,7 @@ When the work involves a flow, a lifecycle, a race or a structure.
 ```
 
 - **The heading states the goal,** and the description tells the story as the [issue template](issue.md#template) describes.
-- **The text follows [Writing](../standards/writing.md).** A plan has no zone of its own, so the slices table, where each slice's zone shows, comes straight after "Done when".
+- **The text follows [Writing](../standards.md#writing).** A plan has no zone of its own, so the slices table, where each slice's zone shows, comes straight after "Done when".
 - **Nothing to report reads "None."** under a heading. The Diagram section is left out when nothing calls for one.
 - **"Done when" lists outcomes, not activities.** Write "a reviewer can see the uploaded logo on the settings page", not "work on the logo". An issue's checklist then holds the work that delivers it, such as "Show the uploaded logo on the settings page".
 - **Small work is a plan with one slice.**

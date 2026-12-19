@@ -77,15 +77,15 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Plan new work | [`plan-work`](skills/plan-work/SKILL.md) |
 | Triage existing issues, one or all | [`triage-issues`](skills/triage-issues/SKILL.md) |
 | Write an issue | [`write-issue`](skills/write-issue/SKILL.md) |
-| Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards/writing.md) |
+| Lay out an issue, plan, review, pull request or handback so it can be scanned | [Writing](standards.md#writing) |
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
 | Change an issue | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules.md#done) |
-| Write code: what matters, in order | [Code](standards/code.md) |
-| Reuse a pattern, refactor, or name something | [Reuse or refactor](standards/code.md#reuse-or-refactor) and [Names](standards/code.md#names) |
-| Keep code safe | [Security](standards/security.md) |
-| Write tests, or decide which checks to run | [Testing](standards/testing.md) and [this repository's checks](custom/checks.md) |
+| Write code: what matters, in order | [Code](standards.md#code) |
+| Reuse a pattern, refactor, or name something | [Reuse or refactor](standards.md#reuse-or-refactor) and [Names](standards.md#names) |
+| Keep code safe | [Security](standards.md#security) |
+| Write tests, or decide which checks to run | [Testing](standards.md#testing) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
 | Label and rank a review finding | [Labels](templates/review.md#labels) and [priorities](templates/review.md#priorities) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
@@ -97,7 +97,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Choose a model and effort | [Models](profiles/default.md#models) |
 | Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
 | Ask the human a question | [How to ask](collaboration.md#how-to-ask) |
-| Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards/diagrams.md) |
+| Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards.md#diagrams) |
 | Explain a concept | [Teaching](collaboration.md#teaching), then the concepts ledger at `~/.house-rules/ledger.md` |
 | Switch between paired and delegated work | [Ways of working](collaboration.md#ways-of-working) |
 | Work alongside other agents | [More than one agent](collaboration.md#more-than-one-agent) |
@@ -114,7 +114,7 @@ house-rules/
 ├── profiles/          how the human likes to work
 ├── rules.md           rules for everyone who works in the repository
 ├── skills/            step-by-step procedures, one folder per task
-├── standards/         the quality bar for what gets written
+├── standards.md       the quality bar for what gets written
 ├── templates/         the shape of what agents write
 └── custom/            this repository's own additions, which take precedence
 ```

@@ -90,7 +90,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** A pre-deploy check rendered a typical document and passed, while the longest possible content overflowed its page.
 - **Why it mattered:** A check that only covers the easy case passes exactly when it is least needed.
-- **What changed:** Tests cover the worst case, not only the typical one, and red work covers the failure paths too. See [Testing](house-rules/standards/testing.md#what-makes-a-test-good).
+- **What changed:** Tests cover the worst case, not only the typical one, and red work covers the failure paths too. See [Testing](house-rules/standards.md#what-makes-a-test-good).
 
 ### Some decisions weren't the agent's to make
 

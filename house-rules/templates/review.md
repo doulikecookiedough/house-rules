@@ -35,7 +35,7 @@ The change read as a whole: whether the approach fits the problem and the codeba
 - each problem that existed before this branch, proposed as an issue
 ```
 
-- **The text follows [Writing](../standards/writing.md).** The verdict comes first, because it says what happens next.
+- **The text follows [Writing](../standards.md#writing).** The verdict comes first, because it says what happens next.
 - **Findings are ordered by priority,** P1 first, then questions and praise.
 - **Each finding leads with what is wrong,** with why it matters and the suggested direction beneath it. A review teaches in full, so the explanation takes the room it needs.
 - **A suggested direction, not a patch.** The builder owns the fix.

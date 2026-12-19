@@ -23,14 +23,14 @@ Anything someone must do once it ships, and how to check that it worked.
 Closes #<issue>.
 ```
 
-- **The text follows [Writing](../standards/writing.md).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
+- **The text follows [Writing](../standards.md#writing).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](../profiles/default.md#communication).*
 - **What this does is told from the reader's side:** the problem and the change as someone who wasn't there would meet them. *Known as: the [curse of knowledge](https://en.wikipedia.org/wiki/Curse_of_knowledge). Once you know the details, it's hard to imagine not knowing them, so every one seems worth saying.*
 - **How each piece is built gets a sentence at most,** because the commits and the changed files hold the breakdown.
 - **The Summary has at most five bullets,** each a change in the imperative, like a commit line.
 - **What this does names the options not taken.** Without them, the choice looks arbitrary, and someone eventually changes it back to the option already rejected.
 - **A P1 found in review, a departure from the approved plan, a commit over five files or a new commit area** gets a sentence where it matters, with its reason. The rest of the review stays in the review.
 - **What was seen working, where a test can't show it,** gets a sentence too, such as a page checked in the running app.
-- **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards/diagrams.md) describe. GitHub draws Mermaid diagrams in pull requests.
+- **A diagram is added** when the change involves a flow, a lifecycle, a race or a structure, placed and framed as the [diagram standards](../standards.md#diagrams) describe. GitHub draws Mermaid diagrams in pull requests.
 - **After deploy is left out** when nothing needs doing.
 - **`Closes #<issue>.` ends the body,** after what a reader checks first, and stays plain text so GitHub closes the issue when the pull request merges. Work without an issue, such as an adoption, has no `Closes` line.
 

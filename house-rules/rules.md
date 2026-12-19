@@ -124,7 +124,7 @@ Work is done when it is ready to merge. This list is the bar every issue clears,
 ### Definition of Done
 
 - [ ] every item on the issue's checklist is done, and ticked in the issue, or for an adoption, every step of `adopt-kit`
-- [ ] the full checks pass, following [Testing](standards/testing.md) and the commands in `custom/checks.md`
+- [ ] the full checks pass, following [Testing](standards.md#testing) and the commands in `custom/checks.md`
 - [ ] a change that can be seen or run has been seen working, not only tested
 - [ ] documentation that describes the changed behaviour is updated
 - [ ] problems found beyond the issue are written up as issues, not fixed here

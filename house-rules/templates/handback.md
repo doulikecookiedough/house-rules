@@ -25,7 +25,7 @@ A handback records where a session left off, so the next session can start from 
 **Watch for:** anything else the next session must know
 ```
 
-- **The text follows [Writing](../standards/writing.md).** The next step and the open questions come first, because they are what the next session acts on.
+- **The text follows [Writing](../standards.md#writing).** The next step and the open questions come first, because they are what the next session acts on.
 - **Every line is a fact,** so a handback fits on one screen, and its parts lead with bold labels rather than section headings.
 - **Nothing to report reads "none".**
 
