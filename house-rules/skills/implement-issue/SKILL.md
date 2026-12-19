@@ -26,7 +26,7 @@ Findings are answered on the same branch, under the same rules, as [Reviews](../
 
 ## If the session ends first
 
-Give a [handback](../../templates.md#handback) in the conversation, and put any open question on the issue's checklist. The commits and the ticked items show what is done, so the next session can find its place from the issue and the branch.
+Give a [handback](../../templates.md#handback) in the conversation, and put what must last where the handback template says, so the next session can find its place from the issue and the branch.
 
 ## On GitHub
 
