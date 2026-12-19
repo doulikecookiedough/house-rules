@@ -40,7 +40,7 @@ For the issues the human names, or every open issue without a zone, oldest first
 
 ## On GitHub
 
-An issue's body goes in a file, as in `gh issue create --title "<title>" --body-file <file> --label "zone: yellow"`, so backticks and quotes reach GitHub unchanged. Check the zone labels with a full `gh label list`, because a filtered search can miss a label created moments before. The open issues without a zone, oldest first:
+An issue's body goes in a file, as in `gh issue create --title "<title>" --body-file <file> --label "zone: yellow"`, so backticks and quotes reach GitHub unchanged. Check the zone labels with `gh label list --limit 100`, because it lists only 30 by default and a filtered search can miss a label created moments before. The open issues without a zone, oldest first:
 
 ```sh
 gh issue list --state open --search '-label:"zone: green" -label:"zone: yellow" -label:"zone: red" sort:created-asc'

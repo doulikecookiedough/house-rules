@@ -72,7 +72,7 @@ Hand the branch to `review-code`, then to `open-pr`. The adoption has no issue, 
 
 ## On GitHub
 
-`<base>` is the base branch the survey found. The branches recent pull requests target show whether it is the default branch: `gh pr list --state all --limit 10 --json baseRefName`. How often each commit prefix is used, and when one was last used:
+`<base>` is the base branch the survey found. The branches recent pull requests target show whether it is the default branch: `gh pr list --state all --limit 10 --json baseRefName`. Branch with `git switch --no-track -c chore-adopt-house-rules origin/<base>`, so a later push can't land on the base, and check the labels with `gh label list --limit 100`, since it lists only 30 by default. How often each commit prefix is used, and when one was last used:
 
 ```sh
 git log --no-merges --format=%s | sed -n 's/^\([A-Za-z0-9-]*\)[(:].*/\1/p' | sort | uniq -c | sort -rn
