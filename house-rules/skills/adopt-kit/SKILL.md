@@ -12,7 +12,7 @@ This skill is always paired, because only the human can confirm the repository i
 
 ## 1. Survey, changing nothing
 
-Read the kit, starting at the [README](../../README.md). Then survey the repository. The survey installs, commits and creates nothing, and runs one of the repository's checks only on a yes, to time it.
+Read the kit, starting at the [README](../../README.md). Then survey the repository. The survey installs, commits and creates nothing. It runs one of the repository's checks only on a yes, to time it, and never runs the Extended tier.
 
 - **Its remote:** the repository's `owner/name`, from the `origin` remote, or `upstream` in a fork; the base branch pull requests target; and the labels its tracker already has.
 - **Its history:** each commit prefix, with how often it is used and when it was last used, and the format, such as a type like `feat` with a scope in brackets, or a trailer a check requires.
@@ -22,7 +22,7 @@ Read the kit, starting at the [README](../../README.md). Then survey the reposit
 
 ## 2. Draft `custom/`, one file at a time
 
-If the branch `chore-adopt-house-rules` exists, an adoption is under way: switch to it, and resume at the first step its commits don't cover. Otherwise, branch from the freshly fetched base, and remove any `custom/` files left from another repository, so none is read as this one's.
+If the branch `chore-adopt-house-rules` exists, an adoption is under way: switch to it, and resume at the first step its commits don't cover. Otherwise, branch from the freshly fetched base, with nothing uncommitted apart from the installed kit, and remove any `custom/` files left from another repository, so none is read as this one's.
 
 Draft each file, show it, and commit it on the human's yes before drafting the next. The first commit adds the kit itself with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules.md#commits) allows, because the kit is reviewed as one unit; say so before making it, and settle any disagreement about the commit format first. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides what to do.
 
