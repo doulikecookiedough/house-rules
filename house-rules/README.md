@@ -20,7 +20,7 @@ Everything else in the kit follows from these.
 ## At the start of every session
 
 1. **Read this file and the profiles,** most general first: [`profile.md`](profile.md), then `~/.house-rules/profile.md` if it exists, then the files in `custom/`, but only when `custom/about.md` names this repository, as its `origin` remote does, or its `upstream` remote in a fork. A `custom/` copied from another repository describes that one. Where they differ, the most specific wins.
-2. **Before the first write, check the kit is adopted here:** `custom/about.md` names this repository. If it doesn't, say so, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the answer. If the human declines, carry on, say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
+2. **Before the first write, act on that check.** If `custom/about.md` is missing or names another repository, the kit isn't adopted here: say so, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the answer. If the human declines, carry on, say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
 A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full. A session that only read leaves no handback, unless it leaves something the next session needs, such as a review or an open question.
@@ -90,4 +90,4 @@ house-rules/
 └── custom/        this repository's own files, which take precedence
 ```
 
-An update to the kit replaces everything here except `custom/`, which belongs to the repository. Anything the kit doesn't cover is a reason to stop and ask.
+An update to the kit replaces everything here except `custom/`, which belongs to the repository, as [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) describes. Anything the kit doesn't cover is a reason to stop and ask.
