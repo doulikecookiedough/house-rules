@@ -8,7 +8,7 @@ description: Find out where work stands (the last handback, what has changed sin
 This skill only reads. When something needs changing, it proposes the change.
 
 1. **Read the last handback.** The work's issue is the one the human named, or else the one the current branch or its pull request names; read the latest handback comment on it. Without an issue, read the top of `~/.house-rules/handbacks/<repo>.md`, where `<repo>` is the repository's name. If there is no handback, say so.
-2. **Check what has changed since.** Fetch, then look at the current branch and any uncommitted work, new commits on the base branch, pull requests opened, merged or reviewed with their CI, and new issues and comments. Read the body of any new issue that touches the work.
+2. **Check what has changed since the handback,** or without one, since the current branch's last commit. Fetch, then look at the current branch and any uncommitted work, new commits on the base branch, pull requests opened, merged or reviewed with their CI, and new issues and comments. Read the body of any new issue that touches the work.
 3. **Spot anything stuck:** uncommitted work, a branch whose pull request has merged, failing CI, a review comment with no answer, or an open question from the handback.
 4. **Recap and propose,** in the conversation voice and about five lines: where things were left, what has changed, anything stuck, and the proposed next step as a question. When there is nothing to report, say so plainly.
 5. **Wait for the human's go,** unless the next step continues a delegated plan the human has already approved. Partway through a session, the write the human just asked for is the proposed next step, and it still waits, because the recap can turn up something that changes it.
