@@ -35,7 +35,7 @@ One issue, one branch, from the freshly fetched base, named `<topic>-<issue numb
 
 ## 3. Plan the commits
 
-- **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#reuse-or-refactor).
+- **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#code).
 - **List the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test.
 - **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
 - **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../rules.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.

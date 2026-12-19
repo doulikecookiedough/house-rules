@@ -83,7 +83,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
 | Know when work is done | [Done](rules.md#done) |
 | Write code: what matters, in order | [Code](standards.md#code) |
-| Reuse a pattern, refactor, or name something | [Reuse or refactor](standards.md#reuse-or-refactor) and [Names](standards.md#names) |
+| Reuse a pattern, refactor, or name something | [Reuse or refactor](standards.md#code) and [Names](standards.md#code) |
 | Keep code safe | [Security](standards.md#security) |
 | Write tests, or decide which checks to run | [Testing](standards.md#testing) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |

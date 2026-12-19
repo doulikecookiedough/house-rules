@@ -38,7 +38,7 @@ Each file is short, and its shape is the one below.
 
 1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. A type such as `feat` or `fix` isn't an area, though a scope in brackets is close to one. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
 2. **`risk-zones.md`:** the table [The repository's list](../../rules.md#deciding-a-zone) describes, with each zone decided as in [Deciding a zone](../../rules.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
-3. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
+3. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards.md#testing). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
 
 ## 4. Point the instruction files at the kit
 
