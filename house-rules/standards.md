@@ -24,7 +24,7 @@ Checks run in three tiers, with the commands and time budgets in `custom/checks.
 | Tier | Runs | Holds |
 |---|---|---|
 | **Fast** | before every commit | focused tests of the changed code, linters and formatters |
-| **Full** | before a pull request, and in CI | every essential check, slow ones included, and security scans |
+| **Full** | before a pull request, and in CI | every essential check, slow ones included, a security scanner and a dependency audit |
 | **Extended** | on demand, on a schedule, or before a release | checks that are slow, costly or depend on outside services |
 
 - **Every repository defines all three tiers,** even when two run the same command. When a tier outgrows its budget, propose moving its slowest tests down a tier, never to hide a flaky one.
@@ -45,11 +45,12 @@ How much testing an issue needs follows its zone:
 Work that touches security is red.
 
 - **Access is denied by default** and checked on the server for every action, with a test for who is refused. A check that errors, or a service that doesn't answer, refuses access.
+- **Anything guessable has limited attempts:** logins, password resets and one-time codes.
 - **Secrets never appear in the code, logs, URLs, error messages or commits,** and a missing secret fails loudly when it is needed.
 - **Personal data is collected only when needed, kept only as long as needed, and never logged.**
 - **For web apps, the browser's protections are on:** HTTPS only, cookies that are secure and that scripts can't read, and a content security policy.
 - **A security check is never silenced.** Code a scanner flags is restructured until the scanner can see it is safe.
-- **Dependency updates are the human's to merge.** An agent that updates a dependency, such as to fix a failing scan, reads its release notes first.
+- **An agent that updates a dependency,** such as to fix a failing scan, reads its release notes first.
 
 ## Writing
 
