@@ -19,13 +19,4 @@ This skill pushes and opens a pull request only after the human approves its tex
 
 ## On GitHub
 
-`<base>` is the base branch named in `custom/about.md`.
-
-| Step | Command |
-|---|---|
-| Update from the base | `git fetch origin`, then `git merge origin/<base>` |
-| Confirm the branch | `git branch --show-current` |
-| Push | `git push -u origin <branch>` |
-| Open the pull request | `gh pr create --base <base> --title "<title>" --body-file <file>` |
-| Watch the checks | `gh pr checks <number> --watch` |
-| Read a failed check's log | `gh run view <run-id> --log-failed` |
+`<base>` is the base branch named in `custom/about.md`. Open the pull request with `gh pr create --base <base> --title "<title>" --body-file <file>`, so the body reaches GitHub unchanged, and read a failed check with `gh run view <run-id> --log-failed`.

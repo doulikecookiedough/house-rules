@@ -17,12 +17,4 @@ This skill only reads. When something needs changing, it proposes the change.
 
 ## On GitHub
 
-`<base>` is the base branch named in `custom/about.md`.
-
-| Check | Command |
-|---|---|
-| Branch and uncommitted work | `git status` |
-| Remote changes | `git fetch` |
-| New commits on the base branch | `git log --oneline HEAD..origin/<base>` |
-| Open pull requests and CI | `gh pr list`, `gh pr checks <number>` |
-| The work's issue and its comments | `gh issue view <number> --json title,body,comments` |
+`<base>` is the base branch named in `custom/about.md`. Read an issue with `gh issue view <number> --json title,body,comments`, because `--comments` can print nothing outside a terminal.
