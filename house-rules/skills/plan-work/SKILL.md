@@ -8,13 +8,13 @@ description: Turn new work into issues (shape a plan with what done means, slice
 **Starts from:** the human describing new work, an issue picked to build that isn't ready, or issues to triage.
 **Hands to:** [`implement-issue`](../implement-issue/SKILL.md), when the human says to start.
 
-This skill writes plans and issues. It never writes code or starts the work.
+This skill writes plans and issues. It never writes code or starts the work. If a zone label doesn't exist yet, it stops and asks before creating or labelling anything; on a tracker without labels, the Zone line alone records the zone.
 
 ## New work
 
 1. **Understand.** Restate the goal in one sentence, and why it matters. Read the code, planning documents and related issues it touches, so the plan neither duplicates nor contradicts them. If the request is unclear, ask before shaping anything.
 2. **Shape the plan** in the shape of the [plan template](../../templates.md#plan): the story, what done means as outcomes someone can check, slices that each ship on their own as one issue and one pull request, and the decisions needed, each with a recommendation. Each slice gets a zone and its reason, following [Deciding a zone](../../rules.md#deciding-a-zone), and a red slice is split where it can be. Product, domain, legal, money and security questions are never guessed. Small work is a plan with one slice.
-3. **Present it and wait for approval.** Changes go into the plan itself.
+3. **Present it and wait for approval.** Changes go into the plan itself. For small work, a one-slice plan and its issue's text are shown and approved together, in place of steps 3 and 5.
 4. **Draft the issues** from the approved plan word for word, in the shape of the [issue template](../../templates.md#issue). One slice becomes one issue. Several become a parent issue, whose checklist lists the slices, plus one issue per slice; the plan's Done when is shared out among the slices' checklists. Check each against [Ready to build](../../rules.md#ready-to-build), and say what is missing.
 5. **Show the full text of every issue at once,** with its title and zone label, and wait for one yes for the set.
 6. **Create them:** the parent first, then each slice with its zone label, linking the parent, then the parent's checklist with each slice's number. Report the links. Work starts only when the human says so.
@@ -38,8 +38,6 @@ For the issues the human names, or every open issue without a zone, oldest first
 
 4. **Apply it:** add each zone label and put the Zone line, with its reason, at the top of the body. Close each issue approved for closing, with a comment saying why.
 
-If a zone label doesn't exist yet, stop and ask before creating or applying anything.
-
 ## On GitHub
 
 | Step | Command |
@@ -51,6 +49,6 @@ If a zone label doesn't exist yet, stop and ask before creating or applying anyt
 | Open issues without a zone, oldest first | `gh issue list --state open --search '-label:"zone: green" -label:"zone: yellow" -label:"zone: red" sort:created-asc'` |
 | Read an issue and its comments | `gh issue view <number> --json title,body,comments` |
 | Close as a duplicate | `gh issue close <number> --duplicate-of <other>` |
-| Close for another reason | `gh issue close <number> --reason "not planned" --comment "<why>"` |
+| Close for another reason | `gh issue close <number> --reason "<completed or not planned>" --comment "<why>"` |
 
 The body goes in a file, so backticks and quotes reach GitHub unchanged.
