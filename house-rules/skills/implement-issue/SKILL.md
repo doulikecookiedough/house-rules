@@ -1,74 +1,28 @@
 ---
 name: implement-issue
-description: Build a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then check the Definition of Done and hand over to review. Use when the human says to start work on an issue, or when review findings need answering.
+description: Build a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then hand over to review. Use when the human says to start work on an issue, or when review findings need answering.
 ---
 
 # Implement issue
 
 **Starts from:** a ready issue, when the human says to start, from [`plan-work`](../plan-work/SKILL.md); or findings to answer, from [`review-code`](../review-code/SKILL.md).
-**Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work meets the Definition of Done apart from the review.
+**Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work is [done](../../rules.md#done) apart from the review.
 
 This skill builds and commits on a local branch. It never opens a pull request or merges, and it pushes only fixes to a branch whose pull request is already open.
 
-## 1. Check before starting
+## Build
 
-- **The issue is [ready to build](../../rules.md#ready-to-build).** Paired work can start sooner, settling open decisions as it goes.
-- **Everything it depends on has merged.**
-- **The working tree is clean** and the base branch is freshly fetched. Work never starts on top of uncommitted work.
-- **The zone sets the way of working:**
+1. **Check before starting:** the issue is [ready to build](../../rules.md#ready-to-build), though paired work can start sooner; everything it depends on has merged; and the working tree is clean.
+2. **Plan the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. The issue's [zone](../../rules.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead.
+3. **Branch** from the freshly fetched base, named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
+4. **Build one commit at a time:** the code and its test, following [Standards](../../standards.md), with the reproducing test first for a bug; then the fast checks in `custom/checks.md`; then the commit, after a yes on the diff when the zone calls for one.
+5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](../../rules.md#done) apart from the review, running the full checks and ticking each item on the issue's checklist. Then hand over to `review-code`.
 
-| Zone | The commit plan | Each commit |
-|---|---|---|
-| **Red** | Approved by the human | Approved by the human, after seeing the diff |
-| **Yellow** | Approved by the human before building | Made by the agent |
-| **Green** | Shown to the human, with no wait | Made by the agent |
-
-A zone the human has lowered for this issue, as recorded in the issue, applies instead.
-
-## 2. Branch
-
-One issue, one branch, from the freshly fetched base, named `<topic>-<issue number>-<short description>`: for example, `feature-31-invoice-pdf-download`.
-
-- **feature:** new behaviour;
-- **fix:** a bug;
-- **chore:** upkeep, such as dependencies, tooling and docs.
-
-## 3. Plan the commits
-
-- **Look for existing patterns first.** When the work repeats a pattern for the third time, plan the refactor as its own commit ahead of the change, following [Reuse or refactor](../../standards.md#code).
-- **List the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test.
-- **The plan is a forecast,** so it stays in the conversation and isn't recorded. When building changes it, say so.
-- **A change to what the work does or why** is recorded in the issue, following [Changing an issue](../../rules.md#changing-an-issue), and anything beyond the issue is a reason to stop and ask. A choice about how it's built goes in the commits and the pull request.
-
-## 4. Build one commit at a time
-
-For each commit:
-
-1. **Write the code and its test,** following [Code](../../standards.md#code), [Security](../../standards.md#security) and [Testing](../../standards.md#testing). For a bug, the test that reproduces it comes first.
-2. **Run the fast checks** listed in [this repository's checks](../../custom/checks.md).
-3. **Commit,** following [Commits](../../rules.md#commits). When paired, show the diff and wait for a yes first.
-
-Throughout, watch for the signals to [stop and rethink](../../rules.md#stop-and-ask), the patch smell first, and to [stop and ask](../../rules.md#stop-and-ask). Red work found inside a lower-zone issue raises the zone and stops the work, following [Changing a zone](../../rules.md#changing-a-zone).
-
-Teaching stays light while building: the concept behind a choice, named in a line.
-
-## 5. Finish
-
-- **Read the whole diff as one change** before handing over, asking the questions `review-code` asks first: the approach, the fit, anything missing, and whether it reads as one change.
-- **Check the [Definition of Done](../../rules.md#done),** apart from the review. Run the full checks, and tick each item on the issue's checklist as it is done.
-- **Hand over to `review-code`,** run by a different agent that reads only the issue and the diff.
+Throughout, watch for the reasons to [stop and ask](../../rules.md#stop-and-ask), the patch smell first. The plan is a forecast: when building changes it, say so. A change to what the work does or why goes into the issue, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone, as [Changing a zone](../../rules.md#changing-a-zone) says.
 
 ## Answering a review
 
-Findings from `review-code`, review comments on an open pull request, and approved fixes for failed checks are answered on the same branch, following the same rules as building. For each finding:
-
-- **P1:** wait for the human to choose: fix it and continue, or rethink the approach.
-- **P2:** fix it, or decline it only with the human's yes.
-- **P3:** fix it, or decline it with a reason.
-- **Question:** answer it. An answer that shows a problem becomes a finding.
-- **Outside this change:** propose an issue, through `plan-work`.
-
-Each fix is a normal commit. Then check the Definition of Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
+Findings are answered on the same branch, under the same rules, as [Reviews](../../rules.md#reviews) sets out for each priority. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through `plan-work`. Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
 ## If the session ends first
 
@@ -76,11 +30,10 @@ Leave a [handback](../../templates.md#handback) on the issue. The commits show w
 
 ## On GitHub
 
-`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+`<base>` is the base branch named in `custom/about.md`.
 
 | Step | Command |
 |---|---|
-| Check for uncommitted work | `git status` |
 | Fetch the base | `git fetch origin` |
 | Branch from the base | `git switch --no-track -c <branch> origin/<base>` |
 | Tick an item on the issue's checklist | `gh issue edit <number> --body-file <file>` |
