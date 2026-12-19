@@ -37,7 +37,7 @@ Check, in this order, at the depth the zone calls for:
 3. **Correctness.** Logic, edges, failure paths, and the stack's known performance traps. For red work, also races and steps that fail halfway.
 4. **Tests,** against [Testing](../../standards/testing.md), including how much testing the zone calls for.
 5. **Security and data,** against [Security](../../standards/security.md). Permissions, input and output, secrets, personal data and migrations.
-6. **Commits,** against [Commits](../../rules/commits.md).
+6. **Commits,** against [Commits](../../rules.md#commits).
 7. **Records.** Comments explain why, documentation is updated, and nothing carries meta-commentary.
 8. **Simplicity,** against [Code](../../standards/code.md). Dead code, a rule written in two places, and abstractions the change doesn't need.
 

@@ -80,4 +80,4 @@ stateDiagram-v2
 Issuing is one way, so an issued credit note can't be edited.
 ````
 
-Slices 1 and 2 build the feature while it is switched off, so only the small slice 3 is red. That is [split before you override](../rules/risk.md#split-before-you-override) in practice.
+Slices 1 and 2 build the feature while it is switched off, so only the small slice 3 is red. That is [split before you override](../rules.md#split-before-you-override) in practice.

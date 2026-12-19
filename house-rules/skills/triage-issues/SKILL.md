@@ -21,7 +21,7 @@ This skill sorts and labels issues. It never rewrites one. An issue is reshaped 
 ## 2. Assess each issue
 
 - **Read it:** the body, its comments, linked pull requests, and enough of the code it touches to place it.
-- **Propose a zone and its reason,** following [Risk](../../rules/risk.md) and the repository's [risk zones](../../custom/risk-zones.md). When in doubt, choose the higher zone.
+- **Propose a zone and its reason,** following [Risk](../../rules.md#risk) and the repository's [risk zones](../../custom/risk-zones.md). When in doubt, choose the higher zone.
 - **Give it a verdict:**
   - **Ready:** once its zone is confirmed, it meets [Ready to build](../../templates/issue.md#ready-to-build) as it stands.
   - **Needs work:** list what is missing against Ready to build.
@@ -47,7 +47,7 @@ For each approved row:
 - **add the zone label,** and post a triage note as a comment;
 - **or, if the human approved closing it,** close the issue with a comment saying why. A closed issue needs no zone.
 
-**If a zone label doesn't exist yet** in the repository, stop and ask before applying anything. On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says.
+**If a zone label doesn't exist yet** in the repository, stop and ask before applying anything. On a tracker without labels, the zone is recorded as [Risk](../../rules.md#deciding-a-zone) says.
 
 The triage note:
 

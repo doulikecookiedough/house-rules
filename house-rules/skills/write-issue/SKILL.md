@@ -45,7 +45,7 @@ An existing issue is updated in place: its body is replaced and its zone label i
 
 Then report each issue's number and link. Work starts only when the human says so.
 
-**If a zone label doesn't exist yet** in the repository, stop and ask before creating anything. On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says.
+**If a zone label doesn't exist yet** in the repository, stop and ask before creating anything. On a tracker without labels, the zone is recorded as [Risk](../../rules.md#deciding-a-zone) says.
 
 ## On GitHub
 

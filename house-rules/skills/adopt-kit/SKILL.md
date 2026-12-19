@@ -12,7 +12,7 @@ This skill is always paired. Everything it writes describes the repository, and 
 
 ## 1. Read the kit
 
-Read the whole kit, starting at the [router](../../README.md). The drafts follow [Risk](../../rules/risk.md), [Commits](../../rules/commits.md) and [Testing](../../standards/testing.md), and step 4 compares every rule in the kit with the repository's own.
+Read the whole kit, starting at the [router](../../README.md). The drafts follow [Risk](../../rules.md#risk), [Commits](../../rules.md#commits) and [Testing](../../standards/testing.md), and step 4 compares every rule in the kit with the repository's own.
 
 ## 2. Survey the repository
 
@@ -32,12 +32,12 @@ First, check whether an adoption is under way. If the branch `chore-adopt-house-
 
 Otherwise, fetch, then branch from the freshly fetched base branch, with nothing uncommitted apart from the copied kit. Any `custom/` files left from another repository are removed first, so none of them is ever read as this one's. Draft each file, show it, wait for the human's yes, and commit it before drafting the next.
 
-The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
+The first commit adds the kit itself together with `commit-areas.md`, so the kit's own area is registered in the commit that first uses it. That commit holds more files than [Commits](../../rules.md#size) allows, and the human hears why before it's made: the kit is copied in whole and reviewed as one unit. Any disagreement about the commit format is settled before it, since every adoption commit uses that format. If the kit is already committed, the first commit holds only `commit-areas.md`. Each commit runs the repository's Fast checks, and if one rejects the kit's own files, the human decides how to handle it.
 
 Each file is short, and its shape is the one below.
 
 1. **`commit-areas.md`:** a table of Area and Use for, from the prefixes already in the history and the folders of the code. A type such as `feat` or `fix` isn't an area, though a scope in brackets is close to one. One area covers the kit itself and the pointer block, such as `house-rules`, and the adoption's own commits use it. A spelling the history uses but the list retires is named under the table, with the area that replaces it.
-2. **`risk-zones.md`:** the table [The repository's list](../../rules/risk.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules/risk.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
+2. **`risk-zones.md`:** the table [The repository's list](../../rules.md#the-repositorys-list) describes, with each zone decided as in [Deciding a zone](../../rules.md#deciding-a-zone). The human confirms where the line between red and yellow falls.
 3. **`checks.md`:** a table of Tier, Budget and Checks, with the commands for the Fast, Full and Extended tiers, following [Tiers](../../standards/testing.md#tiers). All three tiers are defined, even when two run the same command or one has no checks yet. Each budget comes from the tier's recent times, with room to grow.
 
 ## 4. Point the instruction files at the kit
@@ -66,7 +66,7 @@ On the human's yes, create any of the three labels that don't exist yet:
 
 Then list every label to check all three exist. A filtered search can miss a label created moments before.
 
-On a tracker without labels, the zone is recorded as [Risk](../../rules/risk.md#deciding-a-zone) says, and no custom fields are used.
+On a tracker without labels, the zone is recorded as [Risk](../../rules.md#deciding-a-zone) says, and no custom fields are used.
 
 ## 6. Mark the repository adopted
 
@@ -88,7 +88,7 @@ The adoption is a change like any other: hand the branch to `review-code`, then 
 
 ## Updating the kit
 
-`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and removes a file the newer kit no longer has, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change. The update is one commit, however many files it touches, because a kit split across commits would leave some of them holding half of each version; that commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made.
+`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and removes a file the newer kit no longer has, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change. The update is one commit, however many files it touches, because a kit split across commits would leave some of them holding half of each version; that commit holds more files than [Commits](../../rules.md#size) allows, and the human hears why before it's made.
 
 When the newer kit's pointer block, shown in [step 4](#4-point-the-instruction-files-at-the-kit), differs from the block in the instruction files, bring each file's block in line, in the same commit as the update, so every session reads the newer pointer.
 

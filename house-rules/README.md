@@ -81,7 +81,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Check an issue is ready to build | [Ready to build](templates/issue.md#ready-to-build) |
 | Change an issue | [Changing an issue](templates/issue.md#changing-an-issue) |
 | Build an issue | [`implement-issue`](skills/implement-issue/SKILL.md) |
-| Know when work is done | [Done](rules/done.md) |
+| Know when work is done | [Done](rules.md#done) |
 | Write code: what matters, in order | [Code](standards/code.md) |
 | Reuse a pattern, refactor, or name something | [Reuse or refactor](standards/code.md#reuse-or-refactor) and [Names](standards/code.md#names) |
 | Keep code safe | [Security](standards/security.md) |
@@ -91,8 +91,8 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
 | Find the base branch, or this repository's name | [About this repository](custom/about.md) |
-| Commit | [Commits](rules/commits.md) and [this repository's commit areas](custom/commit-areas.md) |
-| Decide or change an issue's risk zone | [Risk](rules/risk.md) and [this repository's risk zones](custom/risk-zones.md) |
+| Commit | [Commits](rules.md#commits) and [this repository's commit areas](custom/commit-areas.md) |
+| Decide or change an issue's risk zone | [Risk](rules.md#risk) and [this repository's risk zones](custom/risk-zones.md) |
 | Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
 | Choose a model and effort | [Models](profiles/default.md#models) |
 | Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
@@ -112,7 +112,7 @@ house-rules/
 ├── README.md          where to start, and where to look
 ├── collaboration.md   how the human, agents and the codebase work together
 ├── profiles/          how the human likes to work
-├── rules/             rules for everyone who works in the repository
+├── rules.md           rules for everyone who works in the repository
 ├── skills/            step-by-step procedures, one folder per task
 ├── standards/         the quality bar for what gets written
 ├── templates/         the shape of what agents write

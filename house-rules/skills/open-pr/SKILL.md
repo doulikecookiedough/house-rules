@@ -12,7 +12,7 @@ This skill pushes and opens a pull request only after the human approves its tex
 
 ## 1. Check the Definition of Done
 
-Check the whole [Definition of Done](../../rules/done.md), including the review's findings. Anything unmet goes back to `implement-issue`.
+Check the whole [Definition of Done](../../rules.md#done), including the review's findings. Anything unmet goes back to `implement-issue`.
 
 ## 2. Update from the base
 

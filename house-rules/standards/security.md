@@ -1,6 +1,6 @@
 # Security
 
-Security mistakes are the costly kind: they leak data, let the wrong person in, or can't be taken back. Work that touches security is red, following [Risk](../rules/risk.md). This standard sets what safe code does, whatever the stack.
+Security mistakes are the costly kind: they leak data, let the wrong person in, or can't be taken back. Work that touches security is red, following [Risk](../rules.md#risk). This standard sets what safe code does, whatever the stack.
 
 ## Input and output
 

@@ -27,7 +27,7 @@ This skill produces a plan, not code and not issues. The plan stays a proposal u
 
 ## 3. Check
 
-- **A zone for each slice,** with its reason, following [Risk](../../rules/risk.md). The riskiest part decides. Look for a split that lowers a red slice.
+- **A zone for each slice,** with its reason, following [Risk](../../rules.md#risk). The riskiest part decides. Look for a split that lowers a red slice.
 - **The decisions needed from the human,** each with a recommendation. Product, domain, legal, money and security questions are never guessed.
 - **A diagram** when the work involves a flow, a lifecycle, a race or a structure, following [Diagrams](../../standards/diagrams.md).
 

@@ -30,7 +30,7 @@ Checks are grouped by when they run, so it is always clear what must pass now.
 
 ## How much is enough
 
-Testing effort follows the issue's [risk zone](../rules/risk.md):
+Testing effort follows the issue's [risk zone](../rules.md#risk):
 
 | Zone | Tests cover |
 |---|---|

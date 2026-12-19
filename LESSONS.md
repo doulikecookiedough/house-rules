@@ -50,7 +50,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** A new standard, a profile link to it and a router row for it went into one four-file commit because they were related. The human asked for it to be split.
 - **Why it mattered:** Each change touched a different area and might need reverting on its own. "Related" had stretched the meaning of "one concern".
-- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules/commits.md#size).
+- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#size).
 
 ## Before house-rules
 

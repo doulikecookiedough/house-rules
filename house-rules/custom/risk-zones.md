@@ -1,6 +1,6 @@
 # Risk zones
 
-These are the risk zones for the house-rules repository. A repository that copies house-rules replaces this file with its own list. The questions in [Risk](../rules/risk.md#deciding-a-zone) decide anything the list doesn't cover.
+These are the risk zones for the house-rules repository. A repository that copies house-rules replaces this file with its own list. The questions in [Risk](../rules.md#deciding-a-zone) decide anything the list doesn't cover.
 
 Nothing in this repository is red: it holds no records, money or access.
 
