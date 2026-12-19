@@ -59,7 +59,7 @@ Work with no human at either end isn't part of the kit.
 
 **The human can expect an agent to:**
 
-- gather bearings before a session's first write, and leave a [handback](templates.md#handback) when a session leaves something for the next one;
+- gather bearings before a session's first write, and end with a [handback](templates.md#handback) when a session leaves something for the next one, keeping what lasts in the issue, the commits or the pull request;
 - follow the skill for the task, and match its template;
 - [stop and ask](rules.md#stop-and-ask) when the approach may be wrong or the decision isn't its own;
 - never merge, release, or approve its own work.
