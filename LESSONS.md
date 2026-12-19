@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-19 · The kit grew past what it could explain
+
+- **What happened:** In four days the kit grew from one file of about 1,500 words to 28 files and 18,899 words, and every session read 4,296 of them before it started. Each lesson added a rule, a section or a skill, and nothing was taken out, so one rule could live in four files. A change of 23 lines took 19 commits and four review rounds, most of them finding another copy out of step.
+- **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words and guessed at five steps.
+- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. See the [README](house-rules/README.md#five-principles).
+
 ## 2026-12-18 · The installer edited files it didn't own
 
 - **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
