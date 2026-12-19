@@ -7,7 +7,7 @@ House-rules is a small kit of Markdown rules, skills and templates that sets out
 ### What you need
 
 - git, and a POSIX shell: macOS, Linux, or WSL or Git Bash on Windows
-- the GitHub CLI, `gh`, signed in, for the steps that read and write issues and pull requests
+- a repository on GitHub, and the GitHub CLI, `gh`, signed in, for the steps that read and write issues and pull requests
 - an agent that reads an instruction file at the top of your repository
 
 ### Install
@@ -19,7 +19,7 @@ git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
 echo 'export PATH="$HOME/house-rules/bin:$PATH"' >> ~/.zshrc
 ```
 
-Use `~/.bashrc` if your shell is bash, and open a new terminal. Put the folder on `PATH` rather than linking the script elsewhere, because `hrules` finds the kit next to itself and refuses to run through a link.
+Use `~/.bashrc` if your shell is bash, use your own folder if you cloned the kit somewhere else, and open a new terminal. Put the folder on `PATH` rather than linking the script elsewhere, because `hrules` finds the kit next to itself and refuses to run through a link.
 
 Then, at the top of the repository you want the kit in, with nothing uncommitted:
 
@@ -36,7 +36,7 @@ Next: start an agent session here and say: Read house-rules/README.md and gather
 The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch.
 ```
 
-`hrules` checks everything before it writes anything, and a refusal says why in one line. It refuses a subfolder of a repository, uncommitted changes, ignore rules that would hide the kit's files, a repository that already has a `house-rules/` folder, and a kit clone that isn't on `main`, so work that hasn't merged never reaches your repository.
+`<version>` is the commit of the kit you installed from. `hrules` checks everything before it writes anything, and a refusal says why in one line. It refuses a subfolder of a repository, uncommitted changes, ignore rules that would hide the kit's files, a repository that already has a `house-rules/` folder, and a kit clone that isn't on `main`, so work that hasn't merged never reaches your repository.
 
 ### Adopt
 
