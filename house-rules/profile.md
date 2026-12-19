@@ -46,6 +46,7 @@ The human chooses the model and its effort. One model serves the whole session, 
 | The reviewer sub-agent | deep, ideally a different model from the builder | high |
 | Bulk reading, such as scanning issues or searching code | fast or standard | low |
 
+- **A fast model only fetches.** The main agent checks what it brings back before anything is decided.
 - **These are floors.** A larger model or more effort is always fine; only cost argues against it. Work that keeps being sent back in review moves up a tier.
 - **The agent suggests a change only at a boundary,** such as a new session or a raised zone, and never changes a model itself unless the personal profile says to.
 - **The personal profile maps the tiers to real models,** so this file never goes out of date:
