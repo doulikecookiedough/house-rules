@@ -1,11 +1,11 @@
 ---
 name: adopt-kit
-description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check finds the kit isn't adopted, or when the human asks to adopt the kit.
+description: Set house-rules up in a repository it has been copied into (survey the repository without changing it, draft its own custom/ files one at a time for the human to approve, point its instruction files at the kit, and create the zone labels), ending on a branch ready for review. Use when the adoption check finds the kit isn't adopted, when the human asks to adopt the kit, or when an installed kit is updated.
 ---
 
 # Adopt the kit
 
-**Starts from:** the adoption check, when `custom/about.md` is missing or names another repository, or the human asking to adopt the kit.
+**Starts from:** the adoption check, when `custom/about.md` is missing or names another repository, the human asking to adopt the kit, or the report of `hrules update`, for [Updating the kit](#updating-the-kit).
 **Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
 
 This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates instruction files only when the repository has none, so the pointer has a place.
@@ -88,7 +88,9 @@ The adoption is a change like any other: hand the branch to `review-code`, then 
 
 ## Updating the kit
 
-A newer kit replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and a file the newer kit no longer has is removed, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change.
+`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, which belongs to this repository, and removes a file the newer kit no longer has, so nothing retired is still read. Edits made to the kit's own files here are lost in an update, so a rule specific to this repository goes in `custom/`. Review the update's diff before committing it, like any other change. The update is one commit, however many files it touches, because a kit split across commits would leave some of them holding half of each version; that commit holds more files than [Commits](../../rules/commits.md#size) allows, and the human hears why before it's made.
+
+When the newer kit's pointer block, shown in [step 4](#4-point-the-instruction-files-at-the-kit), differs from the block in the instruction files, bring each file's block in line, in the same commit as the update, so every session reads the newer pointer.
 
 ## On GitHub
 

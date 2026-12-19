@@ -7,109 +7,8 @@
 # The second line runs everything under dash too. On macOS, sh is bash in
 # disguise and accepts bash-only syntax that a strict POSIX shell rejects.
 
-set -eu
-
-# A CDPATH from the developer's shell could send the `cd` below to a folder of
-# the same name elsewhere.
-unset CDPATH
-
-# Keep the developer's own git settings out of the tests, such as commit
-# signing or a hooks folder, so they give the same result on every machine.
-GIT_CONFIG_GLOBAL=/dev/null
-GIT_CONFIG_NOSYSTEM=1
-export GIT_CONFIG_GLOBAL GIT_CONFIG_NOSYSTEM
-
-repo_root=$(cd "$(dirname "$0")/.." && pwd -P)
-sh_cmd=${TEST_SH:-sh}
-
-# Everything happens in a temporary folder, removed however the tests end.
-# Its name has a space in it, so every test also checks that paths with
-# spaces are quoted.
-base=$(mktemp -d)
-trap 'chmod -R u+w "$base" 2>/dev/null; rm -rf "$base"' EXIT
-work="$base/with space"
-mkdir "$work"
-
-# The tests run the script being written against a clone of the kit, so the
-# kit's state, committed or not, is whatever a test makes it.
-kit="$work/kit"
-git clone -q "$repo_root" "$kit"
-git -C "$kit" checkout -q -B main
-mkdir -p "$kit/bin"
-cp "$repo_root/bin/hrules" "$kit/bin/hrules"
-hrules="$kit/bin/hrules"
-
-failures=0
-pass() { printf 'ok   %s\n' "$1"; }
-fail() { printf 'FAIL %s\n' "$1"; failures=$((failures + 1)); }
-
-# Pass or fail a test on one condition, given in single quotes so its
-# variables are read when the test runs: check "what it does" '[ -d "$dir" ]'.
-check() {
-  if eval "$2"; then pass "$1"; else fail "$1"; fi
-}
-
-# Whether some output contains a phrase.
-has() {
-  case $1 in
-    *"$2"*) return 0 ;;
-  esac
-  return 1
-}
-
-git_test() { git -c user.name=test -c user.email=test@example.com "$@"; }
-
-# A repository with one commit and a README.
-new_repo() {
-  dir="$work/$1"
-  mkdir -p "$dir"
-  git -C "$dir" init -q -b main
-  printf '# %s\n' "$1" > "$dir/README.md"
-  git -C "$dir" add README.md
-  git_test -C "$dir" commit -q -m "start"
-  printf '%s\n' "$dir"
-}
-
-# A clone of the test kit on main, with the script being written, for a test
-# that needs to change the kit's state without touching the shared one.
-kit_clone() {
-  clone="$work/$1"
-  git clone -q "$kit" "$clone"
-  git -C "$clone" checkout -q -B main
-  mkdir -p "$clone/bin"
-  cp "$hrules" "$clone/bin/hrules"
-  printf '%s\n' "$clone"
-}
-
-# Every path, and every readable file's checksum, so a test can tell whether
-# anything was added, removed or changed, folders and links included.
-snapshot() {
-  (
-    cd "$1"
-    find . -path ./.git -prune -o -print | sort
-    find . -path ./.git -prune -o -type f -exec cksum {} + 2>/dev/null | sort
-  ) || true
-}
-
-# A refusal fails, says why in one line, and changes nothing.
-expect_refusal() {
-  name=$1 dir=$2 why=$3 script=${4:-$hrules}
-  before=$(snapshot "$dir")
-  if out=$("$sh_cmd" "$script" install "$dir" 2>&1); then
-    fail "$name: the install went ahead"
-    return 0
-  fi
-  if [ "$(snapshot "$dir")" != "$before" ]; then
-    fail "$name: files changed"
-  elif [ "$(printf '%s\n' "$out" | wc -l | tr -d ' ')" != 1 ]; then
-    fail "$name: said more than one line"
-  else
-    case $out in
-      *"$why"*) pass "$name" ;;
-      *) fail "$name: said '$out'" ;;
-    esac
-  fi
-}
+cmd=install
+. "$(dirname "$0")/helpers.sh"
 
 # --- Refusals ---------------------------------------------------------------
 
@@ -167,18 +66,35 @@ dir=$(new_repo excludes-kit)
 printf 'house-rules/\n' >> "$dir/.git/info/exclude"
 expect_refusal "names the ignore rule wherever it lives" "$dir" "(ignored by .git/info/exclude:"
 
-dir=$(new_repo dangling-link)
-ln -s missing "$dir/house-rules"
-git -C "$dir" add house-rules
-git_test -C "$dir" commit -q -m "add a dangling link"
-expect_refusal "refuses when git can't check its ignore rules, giving git's reason" "$dir" "beyond a symbolic link"
+# A git that fails when asked about ignore rules, and works otherwise.
+mkdir "$work/failing-check-ignore"
+real_git=$(command -v git)
+cat > "$work/failing-check-ignore/git" <<EOF
+#!/bin/sh
+for arg in "\$@"; do
+  [ "\$arg" != check-ignore ] || { echo "fatal: the ignore rules can't be read" >&2; exit 128; }
+done
+exec '$real_git' "\$@"
+EOF
+chmod +x "$work/failing-check-ignore/git"
+
+dir=$(new_repo ignore-rules-unreadable)
+saved_path=$PATH
+PATH="$work/failing-check-ignore:$PATH"
+expect_refusal "refuses when git can't check its ignore rules, giving git's reason" "$dir" \
+  "(git: the ignore rules can't be read), so nothing was changed"
+PATH=$saved_path
 
 dir=$(new_repo has-kit)
 mkdir "$dir/house-rules"
 printf 'old\n' > "$dir/house-rules/README.md"
 git -C "$dir" add house-rules
 git_test -C "$dir" commit -q -m "add an old kit"
-expect_refusal "refuses an existing kit" "$dir" "already has house-rules"
+expect_refusal "refuses a house-rules/ it didn't install" "$dir" "already has a house-rules/ that hrules didn't install"
+
+dir=$(new_repo dangling-kit-link)
+ln -s missing "$dir/house-rules"
+expect_refusal "refuses a house-rules link, even a dangling one" "$dir" "already has a house-rules/ that hrules didn't install"
 
 if out=$("$sh_cmd" "$hrules" install "$work/missing" 2>&1); then
   fail "refuses a missing folder: the install went ahead"
@@ -253,10 +169,17 @@ copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
 check "copies every committed kit file, and nothing else" '[ "$copied" = "$expected" ]'
 check "leaves custom/ behind" '[ ! -e "$dir/house-rules/custom" ]'
 check "writes VERSION from git describe" \
-  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always)" ]'
+  '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always --long --abbrev=40)" ]'
 check "leaves no temporary folder behind" \
   '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
 check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
+
+tagged=$(kit_clone tagged-kit)
+git -C "$tagged" tag stable
+dir=$(new_repo from-tagged-kit)
+"$sh_cmd" "$tagged/bin/hrules" install "$dir" >/dev/null 2>&1 || true
+check "keeps the commit in VERSION on a tagged commit" \
+  '[ "$(cat "$dir/house-rules/VERSION")" = "stable-0-g$(git -C "$tagged" rev-parse HEAD)" ]'
 
 dirty_kit=$(kit_clone dirty-kit)
 printf 'UNCOMMITTED-EDIT\n' >> "$dirty_kit/house-rules/README.md"
@@ -297,7 +220,7 @@ check "reports that only house-rules/ changed, and how to undo it" \
 check "gives the sentence that starts adoption" \
   'has "$out" "say: Read house-rules/README.md and gather your bearings"'
 
-expect_refusal "changes nothing on a second run" "$dir" "already has house-rules"
+expect_refusal "changes nothing on a second run, and points at update" "$dir" "already has an installed kit; to move it forward, use hrules update"
 
 # --- Permissions ----------------------------------------------------------------
 
@@ -357,8 +280,4 @@ check "keeps adopt-kit's pointer block the same as the kit's own AGENTS.md" \
 
 # ---------------------------------------------------------------------------
 
-if [ "$failures" -ne 0 ]; then
-  echo "$failures failed"
-  exit 1
-fi
-echo "all passed"
+finish
