@@ -7,8 +7,8 @@ Each rule in house-rules exists because something went wrong without it. This lo
 ## 2026-12-19 · The kit grew past what it could explain
 
 - **What happened:** In four days the kit grew from one file of about 1,500 words to 28 files and 18,899 words, and every session read 4,296 of them before it started. Each lesson added a rule, a section or a skill, and nothing was taken out, so one rule could live in four files. A change of 23 lines took 19 commits and four review rounds, most of them finding another copy out of step.
-- **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words and guessed at five steps.
-- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. See the [README](house-rules/README.md#five-principles).
+- **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words and guessed at five steps; after the cut, the same reader read about 4,200 and rated its confidence four out of five, up from three.
+- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](house-rules/README.md#five-principles).
 
 ## 2026-12-18 · The installer edited files it didn't own
 
@@ -50,13 +50,13 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** Adding the one-area rule exposed a line in the kit's README that required a new file and its router row to land in the same commit, which is exactly the bundling the new rule forbids.
 - **Why it mattered:** When two files disagree, an agent follows whichever one it read last, and its behaviour stops being predictable.
-- **What changed:** The router row now lands in the commit after the file. A file without a row is only undiscovered, while a row without a file is a broken link, so the file goes first. See the [README](house-rules/README.md).
+- **What changed:** The router row now lands in the commit after the file. A file without a row is only undiscovered, while a row without a file is a broken link, so the file goes first. See the [README](house-rules/README.md). Superseded: the router no longer has rows, as [The kit grew past what it could explain](#2026-12-19--the-kit-grew-past-what-it-could-explain) records.
 
 ## 2026-12-16 · Related changes were bundled into one commit
 
 - **What happened:** A new standard, a profile link to it and a router row for it went into one four-file commit because they were related. The human asked for it to be split.
 - **Why it mattered:** Each change touched a different area and might need reverting on its own. "Related" had stretched the meaning of "one concern".
-- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#commits).
+- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#commits). Superseded in part: follow-on edits that keep checks passing now ride in the commit that needs them, as [The kit grew past what it could explain](#2026-12-19--the-kit-grew-past-what-it-could-explain) records.
 
 ## Before house-rules
 
