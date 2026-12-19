@@ -6,7 +6,7 @@ Nothing in this repository is red: it holds no records, money or access.
 
 | Area | Zone | Why |
 |---|---|---|
-| `collaboration.md`, `profile.md`, `rules.md`, `skills/`, `standards.md`, `templates.md` | Yellow | Changes how every agent behaves |
+| `profile.md`, `rules.md`, `skills/`, `standards.md`, `templates.md` | Yellow | Changes how every agent behaves |
 | `README.md` in the kit | Yellow | Changes where agents look |
 | `AGENTS.md` and any other agent instruction file at the repository root | Yellow | Points every agent at the kit |
 | `bin/` | Yellow | Writes into other people's repositories |

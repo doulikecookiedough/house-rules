@@ -5,7 +5,6 @@ These are the commit areas for the house-rules repository. A repository that cop
 | Area | Use for |
 |---|---|
 | `bin` | `bin/` at the repository root: the `hrules` command |
-| `collaboration` | `collaboration.md` |
 | `custom` | `custom/` |
 | `instructions` | `AGENTS.md` and any other agent instruction file at the repository root |
 | `layout` | Moving or renaming files and folders across the kit |
@@ -18,4 +17,4 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `templates` | `templates.md` |
 | `tests` | `tests/` at the repository root: the tests for `bin/` |
 
-Older history also uses spellings this list retires: `project`, now `custom`; `docs`, now `collaboration`; and `profiles`, now `profile`.
+Older history also uses spellings this list retires: `project`, now `custom`; `profiles`, now `profile`; and `docs` and `collaboration`, for a file since folded into `router`, `rules` and `profile`.
