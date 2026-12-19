@@ -84,4 +84,4 @@ house-rules/
 └── custom/        this repository's own files, which take precedence
 ```
 
-An update to the kit replaces everything here except `custom/`, which belongs to the repository, as [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) describes. The kit holds only what a capable agent wouldn't do without being told, so ordinary good practice is left to the agent, and a decision neither settles is a reason to stop and ask.
+An update to the kit replaces everything here except `custom/`, which belongs to the repository, as [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) describes. The kit itself lives at [github.com/doulikecookiedough/house-rules](https://github.com/doulikecookiedough/house-rules), where a change to it is proposed. The kit holds only what a capable agent wouldn't do without being told, so ordinary good practice is left to the agent, and a decision neither settles is a reason to stop and ask.
