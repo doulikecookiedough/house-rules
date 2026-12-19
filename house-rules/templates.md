@@ -70,7 +70,7 @@ The test: someone a year from now, with only the pull request and its issue, can
 <Why it was needed and what changes, as a reader who wasn't there would meet them. Then why it is built this way, with the options not taken. How each piece is built gets a sentence at most.>
 
 ## After deploy
-<What someone must do once it ships, and how to check it worked. Left out when nothing needs doing.>
+- [ ] <A step someone must do once it ships, and how to check it worked, ticked when done. Left out when nothing needs doing.>
 
 Closes #<issue>.
 ```
