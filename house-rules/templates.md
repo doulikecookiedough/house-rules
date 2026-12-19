@@ -117,7 +117,7 @@ Findings come in [priority](rules.md#reviews) order, then questions and praise. 
 
 ## Handback
 
-A handback is the summary that ends a session, given in the conversation. What the next session must find goes where it reads: an open question as an item on the issue's checklist, progress in the commits and the branch, and review outcomes in the pull request. It fits on one screen, and nothing to report reads "none".
+A handback is the summary that ends a session, given in the conversation. What the next session must find goes where it reads: an open question or an unfixed review finding as an item on the issue's checklist, progress in the commits and the branch, and a review of an open pull request in its comments. Work without an issue, such as an adoption, keeps an open question in the conversation, and proposes an issue for it if the session ends first. It fits on one screen, and nothing to report reads "none".
 
 ```markdown
 ## Handback · <YYYY-MM-DD>
