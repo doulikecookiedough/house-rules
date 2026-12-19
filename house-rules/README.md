@@ -41,12 +41,6 @@ flowchart LR
 
 [`plan-work`](skills/plan-work/SKILL.md) shapes new work into a plan, and the approved plan into issues. It also triages issues that have no zone, and an issue that is already ready goes straight to [`implement-issue`](skills/implement-issue/SKILL.md), then [`review-code`](skills/review-code/SKILL.md) and [`open-pr`](skills/open-pr/SKILL.md). [`adopt-kit`](skills/adopt-kit/SKILL.md) sets the kit up in a new repository, and its branch goes through review like any other change.
 
-For example:
-
-1. **"Customers should be able to download an invoice as a PDF."** `plan-work` proposes a plan with two yellow slices. On a yes, it shows the text of a parent issue and two slice issues, and on a second yes, creates them as #30, #31 and #32.
-2. **"Start on #31."** It's yellow, so `implement-issue` shows the commit plan and waits for a yes, then builds it.
-3. `review-code` reviews it as a second agent, `open-pr` shows the pull request text and opens it on a yes, and the human merges.
-
 ## Ways of working
 
 | Mode | Fits |
@@ -90,4 +84,4 @@ house-rules/
 └── custom/        this repository's own files, which take precedence
 ```
 
-An update to the kit replaces everything here except `custom/`, which belongs to the repository, as [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) describes. Anything the kit doesn't cover is a reason to stop and ask.
+An update to the kit replaces everything here except `custom/`, which belongs to the repository, as [Updating the kit](skills/adopt-kit/SKILL.md#updating-the-kit) describes. The kit holds only what a capable agent wouldn't do without being told, so ordinary good practice is left to the agent, and a decision neither settles is a reason to stop and ask.
