@@ -7,7 +7,7 @@ House-rules is a small kit of Markdown rules, skills and templates that sets out
 ### What you need
 
 - git, and a POSIX shell: macOS, Linux, or WSL or Git Bash on Windows
-- a repository on GitHub, and the GitHub CLI, `gh`, signed in, for the steps that read and write issues and pull requests
+- a repository on GitHub, and the GitHub CLI, `gh`, signed in, for the agent's steps that read and write issues and pull requests; `hrules` itself needs only git and a shell
 - an agent that reads an instruction file at the top of your repository
 
 ### Install
