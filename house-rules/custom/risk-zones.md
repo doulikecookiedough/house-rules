@@ -1,12 +1,12 @@
 # Risk zones
 
-These are the risk zones for the house-rules repository. A repository that copies house-rules replaces this file with its own list. The questions in [Risk](../rules/risk.md#deciding-a-zone) decide anything the list doesn't cover.
+These are the risk zones for the house-rules repository. A repository that copies house-rules replaces this file with its own list. The questions in [Risk](../rules.md#deciding-a-zone) decide anything the list doesn't cover.
 
 Nothing in this repository is red: it holds no records, money or access.
 
 | Area | Zone | Why |
 |---|---|---|
-| `collaboration.md`, `profiles/`, `rules/`, `skills/`, `standards/`, `templates/` | Yellow | Changes how every agent behaves |
+| `profile.md`, `rules.md`, `skills/`, `standards.md`, `templates.md` | Yellow | Changes how every agent behaves |
 | `README.md` in the kit | Yellow | Changes where agents look |
 | `AGENTS.md` and any other agent instruction file at the repository root | Yellow | Points every agent at the kit |
 | `bin/` | Yellow | Writes into other people's repositories |

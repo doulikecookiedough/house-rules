@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-19 · The kit grew past what it could explain
+
+- **What happened:** In four days the kit grew from one file of about 1,500 words to 28 files and 18,899 words, and every session read 4,296 of them before it started. Each lesson added a rule, a section or a skill, and nothing was taken out, so one rule could live in four files. A change of 23 lines took 19 commits and four review rounds, most of them finding another copy out of step.
+- **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words and guessed at five steps; after the cut, the same reader read about 4,200 and rated its confidence four out of five, up from three.
+- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](house-rules/README.md#five-principles).
+
 ## 2026-12-18 · The installer edited files it didn't own
 
 - **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
@@ -14,43 +20,43 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** After its review, the pull request for a new skill opened with about 480 words on how each piece was built and every edge case the review had argued over. The human found it hard to follow, and about 220 words told from the reader's side said more.
 - **Why it mattered:** A pull request is read by someone who wasn't there. Detail that feels essential to the builder buries the change for that reader, and the commits and the changed files already hold it.
-- **What changed:** What this does is told from the reader's side, and how each piece is built gets a sentence at most. `open-pr` rereads the draft as a newcomer before showing it. See the [pull request template](house-rules/templates/pull-request.md#template).
+- **What changed:** What this does is told from the reader's side, and how each piece is built gets a sentence at most. `open-pr` rereads the draft as a newcomer before showing it. See the [pull request template](house-rules/templates.md#pull-request).
 
 ## 2026-12-17 · Issues carried detail they didn't need
 
 - **What happened:** A second rewrite of the open issues dropped six details, even with a rule to compare the old and new bodies item by item. Only two mattered: a step that must not run twice, and the order two issues merge in. The other four were detail the builder settles while building, or that the Definition of Done already checks. A "scope" kept as a concept had invited issues to list everything.
 - **Why it mattered:** Every detail in an issue is one more thing a rewrite can lose and a reader must hold, and the details that matter get lost among the ones that don't.
-- **What changed:** An issue holds the what and the why, plus anything the builder can't safely decide alone, and the kit no longer speaks of scope. See the [issue template](house-rules/templates/issue.md#template).
+- **What changed:** An issue holds the what and the why, plus anything the builder can't safely decide alone, and the kit no longer speaks of scope. See the [issue template](house-rules/templates.md#issue).
 
 ## 2026-12-17 · The templates outgrew the records they came from
 
 - **What happened:** Each round of building the kit gave a real concern its own section in the issue and pull request templates: the zone, the dependencies, decisions, a diagram, the review and flags. Rewritten into that shape, an issue told its solution twice and set three lists side by side, and the human found it harder to read than the plain records the format began as.
 - **Why it mattered:** A reader had to put the story back together, and couldn't tell which list was the work. A template that is hard to read makes every record written from it hard to read.
-- **What changed:** An issue tells its story in paragraphs and ends with one checklist of the work. A pull request has a Summary and What this does. A concern gets a sentence in the story rather than a section of its own. See the [issue template](house-rules/templates/issue.md#template).
+- **What changed:** An issue tells its story in paragraphs and ends with one checklist of the work. A pull request has a Summary and What this does. A concern gets a sentence in the story rather than a section of its own. See the [issue template](house-rules/templates.md#issue).
 
 ## 2026-12-17 · Comments on issues became noise
 
 - **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
 - **Why it mattered:** Each comment was one more thing to scan before reaching the current state, and one of them was wrong without anyone noticing.
-- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
+- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/rules.md#changing-an-issue).
 
 ## 2026-12-17 · A rewritten issue lost part of its scope
 
 - **What happened:** Moving the open issues into a new layout replaced one issue's list of parts with two paragraphs of prose, and seven parts of its scope fell out. A comment on the issue said the scope was unchanged. A separate review found the loss by comparing the old body with the new one.
 - **Why it mattered:** The issue is the brief a stateless builder works from. A part missing from it is never built, and a review against the issue doesn't notice.
-- **What changed:** The pieces of the work live in the issue's checklist, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/templates/issue.md#changing-an-issue).
+- **What changed:** The pieces of the work live in the issue's checklist, so a rewrite has somewhere to put them. Before an issue's body is replaced, the new one is compared with the old one item by item, and anything left out is named for the human. See [Changing an issue](house-rules/rules.md#changing-an-issue).
 
 ## 2026-12-16 · A rule contradicted the router
 
 - **What happened:** Adding the one-area rule exposed a line in the kit's README that required a new file and its router row to land in the same commit, which is exactly the bundling the new rule forbids.
 - **Why it mattered:** When two files disagree, an agent follows whichever one it read last, and its behaviour stops being predictable.
-- **What changed:** The router row now lands in the commit after the file. A file without a row is only undiscovered, while a row without a file is a broken link, so the file goes first. See the [README](house-rules/README.md).
+- **What changed:** The router row now lands in the commit after the file. A file without a row is only undiscovered, while a row without a file is a broken link, so the file goes first. See the [README](house-rules/README.md). Superseded: the router no longer has rows, as [The kit grew past what it could explain](#2026-12-19--the-kit-grew-past-what-it-could-explain) records.
 
 ## 2026-12-16 · Related changes were bundled into one commit
 
 - **What happened:** A new standard, a profile link to it and a router row for it went into one four-file commit because they were related. The human asked for it to be split.
 - **Why it mattered:** Each change touched a different area and might need reverting on its own. "Related" had stretched the meaning of "one concern".
-- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules/commits.md#size).
+- **What changed:** One area per commit. Follow-on edits get their own commits, after the change they depend on. See [Commits](house-rules/rules.md#commits). Superseded in part: follow-on edits that keep checks passing now ride in the commit that needs them, as [The kit grew past what it could explain](#2026-12-19--the-kit-grew-past-what-it-could-explain) records.
 
 ## Before house-rules
 
@@ -60,7 +66,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Dozens of working rules, covering commit format, approvals and review thresholds, existed only in one agent's private memory on one machine.
 - **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
-- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless).
+- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/README.md#five-principles).
 
 ### Preferences were repeated every session
 
@@ -78,40 +84,40 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
 - **Why it mattered:** Each round cost a full review, and the cause stayed in place.
-- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/collaboration.md#stop-and-rethink-the-approach-may-be-wrong).
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/rules.md#stop-and-ask).
 
 ### The builder couldn't fully check its own work
 
 - **What happened:** An independent review found that a user could sign a document different from the one they had reviewed, a concurrency gap the builder had missed.
 - **Why it mattered:** The builder's blind spots are, by definition, invisible to the builder.
-- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/rules.md#more-than-one-agent).
 
 ### Checks tested the easy case
 
 - **What happened:** A pre-deploy check rendered a typical document and passed, while the longest possible content overflowed its page.
 - **Why it mattered:** A check that only covers the easy case passes exactly when it is least needed.
-- **What changed:** Tests cover the worst case, not only the typical one, and red work covers the failure paths too. See [Testing](house-rules/standards/testing.md#what-makes-a-test-good).
+- **What changed:** Tests cover the worst case, not only the typical one, and red work covers the failure paths too. See [Testing](house-rules/standards.md#testing).
 
 ### Some decisions weren't the agent's to make
 
 - **What happened:** Legal and domain questions surfaced in the middle of a build.
 - **Why it mattered:** An agent working alone would have had to guess, and a confident guess on a legal document is the worst kind of bug.
-- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/collaboration.md#handing-decisions-back).
+- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/rules.md#stop-and-ask).
 
 ### Parallel agents collided
 
 - **What happened:** Agents in parallel working copies switched branches under each other and shared one test database.
 - **Why it mattered:** Tests failed for reasons unrelated to the change, and a push could leave from the wrong branch.
-- **What changed:** Each issue gets one branch and one agent, each with its own working copy and test database. See [More than one agent](house-rules/collaboration.md#more-than-one-agent).
+- **What changed:** Each issue gets one branch and one agent, each with its own working copy and test database. See [More than one agent](house-rules/rules.md#more-than-one-agent).
 
 ### Long sessions lost context
 
 - **What happened:** Decisions made in conversation vanished when a session ran out of room and the older conversation was summarized.
 - **Why it mattered:** The next session could undo a decision nobody had written down.
-- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/collaboration.md#agents-are-stateless) and the [handback template](house-rules/templates/handback.md).
+- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
 
 ### The human became the bottleneck
 
 - **What happened:** Approving every commit kept quality high, but the largest pull requests grew to dozens of commits.
 - **Why it mattered:** A pull request too big to review carefully gets reviewed carelessly.
-- **What changed:** Delegated work has two checkpoints, and pull requests stay small. See [Ways of working](house-rules/collaboration.md#ways-of-working).
+- **What changed:** Delegated work has two checkpoints, and pull requests stay small. See [Ways of working](house-rules/README.md#ways-of-working).

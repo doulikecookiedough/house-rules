@@ -22,11 +22,14 @@ installed_repo() {
 }
 
 # A newer kit: the test kit plus one commit that changes a kit file, adds one
-# and retires one, and one commit outside the kit.
+# and retires one, and one commit outside the kit. The retired file and the
+# edited one come from the kit itself, so the tests follow its layout.
 newer=$(kit_clone newer-kit)
+retired=$(git -C "$newer" ls-files 'house-rules/skills/*' | sed -n 1p)
+edited=$(git -C "$newer" ls-files 'house-rules/skills/*' | sed -n 2p)
 printf 'A newer line.\n' >> "$newer/house-rules/README.md"
-printf '# Added\n' > "$newer/house-rules/rules/added.md"
-git -C "$newer" rm -q house-rules/templates/handback.md
+printf '# Added\n' > "$newer/house-rules/added.md"
+git -C "$newer" rm -q "$retired"
 git -C "$newer" add house-rules
 git_test -C "$newer" commit -q -m "a newer kit"
 printf 'Outside the kit.\n' >> "$newer/LESSONS.md"
@@ -69,7 +72,7 @@ printf 'added.md\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore added.md"
 expect_refusal "refuses when git would ignore a file the newer kit adds" "$dir" \
-  "git would ignore the kit file house-rules/rules/added.md" "$newer_hrules"
+  "git would ignore the kit file house-rules/added.md" "$newer_hrules"
 
 # --- Moving only forward ---------------------------------------------------------
 
@@ -150,7 +153,7 @@ printf '*.local.md\n' > "$dir/.gitignore"
 git -C "$dir" add .gitignore
 git_test -C "$dir" commit -q -m "ignore local notes"
 printf 'Mine.\n' > "$dir/house-rules/skills/a.local.md"
-printf 'Mine.\n' > "$dir/house-rules/rules/b.local.md"
+printf 'Mine.\n' > "$dir/house-rules/b.local.md"
 expect_refusal "names how many ignored paths the update would delete" "$dir" \
   "holds 2 paths git ignores, such as" "$newer_hrules"
 check "says them for more than one" 'has "$out" "move or delete them first"'
@@ -178,7 +181,7 @@ expected=$(git -C "$newer" ls-tree -r --name-only HEAD house-rules | grep -v '^h
 copied=$(cd "$dir" && find house-rules -type f ! -name VERSION ! -path 'house-rules/custom/*' | sort)
 check "holds exactly the newer kit's files, outside custom/" '[ "$copied" = "$expected" ]'
 check "brings in a changed kit file" 'grep -q "A newer line." "$dir/house-rules/README.md"'
-check "removes a file the newer kit retired" '[ ! -e "$dir/house-rules/templates/handback.md" ]'
+check "removes a file the newer kit retired" '[ ! -e "$dir/$retired" ]'
 check "rewrites VERSION from git describe" \
   '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$newer" describe --tags --always --long --abbrev=40)" ]'
 check "leaves custom/ byte-for-byte unchanged" '[ "$(snapshot "$dir/house-rules/custom")" = "$custom_before" ]'
@@ -214,12 +217,12 @@ check "keeps a custom/ that is an ignored link" \
   'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(readlink "$dir/house-rules/custom")" = ../../custom-kept-elsewhere ] && [ "$(cat "$dir/house-rules/custom/about.md")" = "Kept elsewhere." ]'
 
 dir=$(installed_repo edited-kit-file)
-printf 'A local edit.\n' >> "$dir/house-rules/rules/risk.md"
+printf 'A local edit.\n' >> "$dir/$edited"
 git -C "$dir" add house-rules
 git_test -C "$dir" commit -q -m "edit a kit file"
 "$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
 check "overwrites an edit to a kit file, so the diff shows it" \
-  '! grep -q "A local edit." "$dir/house-rules/rules/risk.md" && has "$(git -C "$dir" diff -- house-rules/rules/risk.md)" "-A local edit."'
+  '! grep -q "A local edit." "$dir/$edited" && has "$(git -C "$dir" diff -- "$edited")" "-A local edit."'
 
 # --- Reporting ----------------------------------------------------------------
 
@@ -295,7 +298,7 @@ check "keeps the staging folder, custom/ included, when the old kit can't be put
 # runs only for other users.
 if [ "$(id -u)" -ne 0 ]; then
   dir=$(installed_repo old-kit-stuck)
-  chmod 555 "$dir/house-rules/rules"
+  chmod 555 "$dir/house-rules/skills"
   out=$("$sh_cmd" "$newer_hrules" update "$dir" 2>&1) && status=0 || status=$?
   check "reports a staging folder it can't remove, without failing the update" \
     '[ "$status" -eq 0 ] && has "$out" "the update worked, but" && has "$out" "Updated house-rules from" && grep -q "A newer line." "$dir/house-rules/README.md"'

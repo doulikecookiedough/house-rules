@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Take a reviewed branch to an open pull request (check the full Definition of Done, update from the base, and draft the text for the human to approve), then push, open it and watch its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
+description: Take a reviewed branch to an open pull request (check Done, update from the base, and draft the text for the human to approve), then push, open it and watch its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
 ---
 
 # Open PR
@@ -10,48 +10,16 @@ description: Take a reviewed branch to an open pull request (check the full Defi
 
 This skill pushes and opens a pull request only after the human approves its text. It never merges.
 
-## 1. Check the Definition of Done
-
-Check the whole [Definition of Done](../../rules/done.md), including the review's findings. Anything unmet goes back to `implement-issue`.
-
-## 2. Update from the base
-
-- **Fetch the base branch and merge it into the work's branch,** so the branch includes everything merged since it began, following [More than one agent](../../collaboration.md#more-than-one-agent).
-- **A conflict that isn't mechanical** is a reason to stop and ask.
-- **Run the full checks again** afterwards.
-
-## 3. Draft the text
-
-- **Write it in the shape of the [pull request template](../../templates/pull-request.md).**
-- **From the review,** only a P1 and how it was resolved goes into the text. The rest stays in the review.
-- **Reread it as someone who wasn't there,** then check it against the template's test: someone a year from now, with only this pull request and its issue, can explain why the change was needed and why it is built this way.
-
-## 4. Show the text, then stop
-
-- **Show the title and body, and end the turn.** The yes comes in the human's next message. It is never assumed, and the text is never shown and opened in the same turn.
-- **Changes go into the text** before anything is pushed.
-
-## 5. Push and open
-
-1. **Confirm the current branch is the work's branch.** Parallel working copies can switch branches underneath a session.
-2. **Push the branch,** and open the pull request against the base branch with the approved text.
-3. **Report the link.**
-
-## 6. Watch the checks
-
-Watch the pull request's checks until they finish, then report one of two outcomes:
-
-- **Ready:** every check passed, and the pull request is ready for the human to review and merge.
-- **A check failed:** read its log and find the cause, then report it in the shape of [How to ask](../../collaboration.md#how-to-ask), with the fix recommended. Nothing is fixed until the human says yes. The fix then goes through `implement-issue`, and the checks are watched again.
-
-Two kinds of failure are reported for what they are:
-
-- **A check that fails, then passes on a re-run,** is reported as flaky. It is never quietly re-run until it passes.
-- **A failure unrelated to the change,** such as an outage, is reported as exactly that, so no one fixes code that isn't broken.
+1. **Check [Done](../../rules.md#done)** in full, including the review's findings. Anything unmet goes back to `implement-issue`.
+2. **Update from the base:** merge the freshly fetched base branch into the work's branch, then run the full checks again. A conflict that isn't mechanical is a reason to stop and ask.
+3. **Draft the text** in the shape of the [pull request template](../../templates.md#pull-request). From the review, only a P1 and how it was resolved goes in. Reread it as someone who wasn't there.
+4. **Show the title and body, and end the turn.** The yes comes in the human's next message. It is never assumed, and the text is never shown and opened in the same turn. Changes go into the text before anything is pushed.
+5. **Push and open:** confirm the current branch is the work's branch, since parallel working copies can switch it underneath a session; push it; open the pull request against the base with the approved text; and report the link.
+6. **Watch the checks** until they finish, then report that the pull request is ready for the human, or that a check failed, with its cause and a recommended fix, in the shape [Stop and ask](../../rules.md#stop-and-ask) sets out. Nothing is fixed until the human says yes, and the fix goes through `implement-issue`. A check that passes on a re-run is reported as flaky, never quietly re-run, and a failure unrelated to the change, such as an outage, is reported as exactly that.
 
 ## On GitHub
 
-`<base>` is the base branch named in [`custom/about.md`](../../custom/about.md).
+`<base>` is the base branch named in `custom/about.md`.
 
 | Step | Command |
 |---|---|

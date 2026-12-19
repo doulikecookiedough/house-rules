@@ -1,6 +1,6 @@
 # Checks
 
-The checks for each testing tier in this repository, following [Testing](../standards/testing.md#tiers).
+The checks for each testing tier in this repository, following [Testing](../standards.md#testing).
 
 | Tier | Budget | Checks |
 |---|---|---|
