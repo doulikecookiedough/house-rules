@@ -19,7 +19,7 @@ git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
 echo 'export PATH="$HOME/house-rules/bin:$PATH"' >> ~/.zshrc
 ```
 
-Use `~/.bashrc` if your shell is bash, use your own folder if you cloned the kit somewhere else, and open a new terminal. Put the folder on `PATH` rather than linking the script elsewhere, because `hrules` finds the kit next to itself and refuses to run through a link.
+Use your shell's own startup file if it isn't zsh, such as `~/.bashrc`, or `~/.bash_profile` for bash on macOS, use your own folder if you cloned the kit somewhere else, and open a new terminal. Put the folder on `PATH` rather than linking the script elsewhere, because `hrules` finds the kit next to itself and refuses to run through a link.
 
 Then, at the top of the repository you want the kit in, with nothing uncommitted:
 
