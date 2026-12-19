@@ -9,11 +9,12 @@ When two of these pull against each other, the earlier one wins:
 1. **Correct and safe.** It does what the issue says, keeps data intact, and keeps out whoever isn't allowed in.
 2. **Conventional and simple.** It follows the framework's way and the patterns already in the codebase.
 3. **Clear.** Someone reading it cold understands it, in the domain's own words, and comments say why.
-4. **Fast enough, as measured.** Only what a measurement shows is slow gets optimised.
+4. **Fast enough, as measured.** The stack's known traps, such as a database query for each row of a list, are bugs. Beyond those, only what a measurement shows is slow gets optimised.
 
 - **Boring over clever.** Established tools over new ones, and plain code over metaprogramming. A new library needs a reason the established one can't meet.
 - **The simplest thing that meets the issue,** with no options or general cases it doesn't need. Code the change makes unused is deleted in the same change.
 - **Follow the existing pattern,** even where it would be designed differently today. If the pattern itself is the problem, fixing it is its own issue.
+- **A rule lives in one place.** A fact about the domain, such as a limit or who may do what, is written once and used everywhere.
 - **Share similar code the third time, not the first.** When the third time arrives inside an issue, the refactor comes first, in its own commit, and changes no behaviour.
 
 ## Testing
