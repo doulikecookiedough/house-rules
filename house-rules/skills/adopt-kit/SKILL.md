@@ -6,7 +6,7 @@ description: Set house-rules up in a repository it has been copied into (survey 
 # Adopt the kit
 
 **Starts from:** the adoption check, when `custom/about.md` is missing or names another repository, the human asking to adopt the kit, or the report of `hrules update`, for [Updating the kit](#updating-the-kit).
-**Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`triage-issues`](../triage-issues/SKILL.md) for the open issues without a zone.
+**Hands to:** [`review-code`](../review-code/SKILL.md), and once the adoption is merged, [`plan-work`](../plan-work/SKILL.md) to triage the open issues without a zone.
 
 This skill is always paired. Everything it writes describes the repository, and only the human can confirm the description is right. Besides committing the kit itself, it changes nothing outside `custom/`, the pointer block in the instruction files and the zone labels. It creates instruction files only when the repository has none, so the pointer has a place.
 
@@ -84,7 +84,7 @@ The adoption check trusts this file: once it names this repository, every new se
 
 ## 7. Hand over
 
-The adoption is a change like any other: hand the branch to `review-code`, then to `open-pr`. It has no issue, so this skill is its brief. The review checks the branch against its steps, which stand in for an issue's checklist in the Definition of Done. Findings are answered here, paired, the way `implement-issue` answers them, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer `triage-issues` for the open issues without a zone.
+The adoption is a change like any other: hand the branch to `review-code`, then to `open-pr`. It has no issue, so this skill is its brief. The review checks the branch against its steps, which stand in for an issue's checklist in the Definition of Done. Findings are answered here, paired, the way `implement-issue` answers them, and the pull request is titled `Chore: Adopt house-rules`, with no `Closes` line. Once it is merged, offer to triage the open issues without a zone, through `plan-work`.
 
 ## Updating the kit
 

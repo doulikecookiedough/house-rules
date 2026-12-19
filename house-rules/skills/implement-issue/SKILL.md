@@ -5,7 +5,7 @@ description: Build a ready issue on its own branch, one planned commit at a time
 
 # Implement issue
 
-**Starts from:** a ready issue, when the human says to start, from [`write-issue`](../write-issue/SKILL.md) or [`triage-issues`](../triage-issues/SKILL.md); or findings to answer, from [`review-code`](../review-code/SKILL.md).
+**Starts from:** a ready issue, when the human says to start, from [`plan-work`](../plan-work/SKILL.md); or findings to answer, from [`review-code`](../review-code/SKILL.md).
 **Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work meets the Definition of Done apart from the review.
 
 This skill builds and commits on a local branch. It never opens a pull request or merges, and it pushes only fixes to a branch whose pull request is already open.
@@ -66,7 +66,7 @@ Findings from `review-code`, review comments on an open pull request, and approv
 - **P2:** fix it, or decline it only with the human's yes.
 - **P3:** fix it, or decline it with a reason.
 - **Question:** answer it. An answer that shows a problem becomes a finding.
-- **Outside this change:** propose an issue, through `write-issue`.
+- **Outside this change:** propose an issue, through `plan-work`.
 
 Each fix is a normal commit. Then check the Definition of Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
