@@ -40,15 +40,8 @@ For the issues the human names, or every open issue without a zone, oldest first
 
 ## On GitHub
 
-| Step | Command |
-|---|---|
-| Check the zone labels | `gh label list --search zone` |
-| Create an issue | `gh issue create --title "<title>" --body-file <file> --label "zone: yellow"` |
-| Update an issue's body | `gh issue edit <number> --body-file <file>` |
-| Add a zone label | `gh issue edit <number> --add-label "zone: yellow"` |
-| Open issues without a zone, oldest first | `gh issue list --state open --search '-label:"zone: green" -label:"zone: yellow" -label:"zone: red" sort:created-asc'` |
-| Read an issue and its comments | `gh issue view <number> --json title,body,comments` |
-| Close as a duplicate | `gh issue close <number> --duplicate-of <other>` |
-| Close for another reason | `gh issue close <number> --reason "<completed or not planned>" --comment "<why>"` |
+An issue's body goes in a file, as in `gh issue create --title "<title>" --body-file <file> --label "zone: yellow"`, so backticks and quotes reach GitHub unchanged. Check the zone labels with a full `gh label list`, because a filtered search can miss a label created moments before. The open issues without a zone, oldest first:
 
-The body goes in a file, so backticks and quotes reach GitHub unchanged.
+```sh
+gh issue list --state open --search '-label:"zone: green" -label:"zone: yellow" -label:"zone: red" sort:created-asc'
+```

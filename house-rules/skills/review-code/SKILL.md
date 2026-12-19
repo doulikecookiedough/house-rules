@@ -27,11 +27,4 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 
 ## On GitHub
 
-`<base>` is the base branch named in `custom/about.md`.
-
-| Step | Command |
-|---|---|
-| The diff against the base | `git diff origin/<base>...<branch>` |
-| The commits on the branch | `git log --oneline origin/<base>..<branch>` |
-| An open pull request's diff | `gh pr diff <number>` |
-| Post a review on a pull request | `gh pr review <number> --comment --body-file <file>` |
+`<base>` is the base branch named in `custom/about.md`. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
