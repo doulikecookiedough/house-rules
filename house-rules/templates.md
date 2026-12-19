@@ -191,7 +191,7 @@ Anything someone must do once it ships, and how to check that it worked.
 Closes #<issue>.
 ```
 
-- **The text follows [Writing](standards.md#writing).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](profiles/default.md#communication).*
+- **The text follows [Writing](standards.md#writing).** The Summary can be read in ten seconds, and What this does tells the full story below it. *Known as: the inverted pyramid, as in the [profile](profile.md#communication).*
 - **What this does is told from the reader's side:** the problem and the change as someone who wasn't there would meet them. *Known as: the [curse of knowledge](https://en.wikipedia.org/wiki/Curse_of_knowledge). Once you know the details, it's hard to imagine not knowing them, so every one seems worth saying.*
 - **How each piece is built gets a sentence at most,** because the commits and the changed files hold the breakdown.
 - **The Summary has at most five bullets,** each a change in the imperative, like a commit line.

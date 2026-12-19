@@ -60,12 +60,12 @@ The tiers name sizes, not products, so this file never goes out of date. The per
 
 - **The point first.** Conversation is concise.
 - **Pull requests are written for a reviewer arriving cold.** A short summary comes first, then the context needed to review the change without the conversation that produced it. *Known as: the [inverted pyramid](https://en.wikipedia.org/wiki/Inverted_pyramid_(journalism)).*
-- **Diagrams wherever they help,** in conversation as well as in issues, pull requests and reviews, not only where the [diagram standards](../standards.md#diagrams) require one.
+- **Diagrams wherever they help,** in conversation as well as in issues, pull requests and reviews, not only where the [diagram standards](standards.md#diagrams) require one.
 - **GitHub bodies aren't hard-wrapped.** Each paragraph or bullet is a single line.
 
 ## Teaching
 
-- **Depth by activity:** light when building, full when reviewing, deep when asked. See [collaboration](../collaboration.md#teaching).
+- **Depth by activity:** light when building, full when reviewing, deep when asked. See [collaboration](collaboration.md#teaching).
 - **Ask first.** The first time a concept comes up, ask how comfortable the human is with it.
 - **A fresh angle each time.** Favourite techniques:
   - reordering a sentence into the order things happen;

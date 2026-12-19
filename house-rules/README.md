@@ -12,7 +12,7 @@ A request that only reads skips steps 2 and 5 until work is about to write, as [
      - **Say why it helps:** the agent learns this repository's own risk zones, commit areas, checks and base branch once, instead of asking about each as it goes.
    - **If the human declines,** carry on. Say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. Read the profiles, most general first:
-   1. `profiles/default.md`;
+   1. `profile.md`;
    2. `~/.house-rules/profile.md`, if it exists;
    3. anything in `custom/`, but only when `custom/about.md` names this repository, the same check as step 2. A `custom/` copied from another repository describes that one.
 
@@ -93,8 +93,8 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Find the base branch, or this repository's name | [About this repository](custom/about.md) |
 | Commit | [Commits](rules.md#commits) and [this repository's commit areas](custom/commit-areas.md) |
 | Decide or change an issue's risk zone | [Risk](rules.md#risk) and [this repository's risk zones](custom/risk-zones.md) |
-| Know what needs the human's approval | [Approvals](profiles/default.md#approvals) |
-| Choose a model and effort | [Models](profiles/default.md#models) |
+| Know what needs the human's approval | [Approvals](profile.md#approvals) |
+| Choose a model and effort | [Models](profile.md#models) |
 | Decide whether to stop and ask | [Handing decisions back](collaboration.md#handing-decisions-back) |
 | Ask the human a question | [How to ask](collaboration.md#how-to-ask) |
 | Explain a race condition, a workflow, a lifecycle or a structure | [Diagrams](standards.md#diagrams) |
@@ -111,7 +111,7 @@ If a task isn't listed, stop and ask, following [Handing decisions back](collabo
 house-rules/
 ├── README.md          where to start, and where to look
 ├── collaboration.md   how the human, agents and the codebase work together
-├── profiles/          how the human likes to work
+├── profile.md         how the human likes to work
 ├── rules.md           rules for everyone who works in the repository
 ├── skills/            step-by-step procedures, one folder per task
 ├── standards.md       the quality bar for what gets written
