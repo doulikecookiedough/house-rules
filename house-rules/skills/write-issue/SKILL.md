@@ -18,7 +18,7 @@ This skill writes issues, then creates them or updates an existing one. It never
 
 ## 2. Draft the issues
 
-Draft them in the shape of the [issue template](../../templates.md#issue), changing the plan only as [From a plan](../../templates.md#from-a-plan) describes:
+Draft them in the shape of the [issue template](../../templates.md#issue), changing the plan only as [From a plan](../../templates.md#issue) describes:
 
 - **Titles** are short descriptions in the imperative.
 - **Each slice issue** gets its zone as a label, with the reason on its Zone line. The parent gets no zone.

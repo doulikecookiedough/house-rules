@@ -87,7 +87,7 @@ An adoption goes through review like any change, and once it's merged, `triage-i
 | Keep code safe | [Security](standards.md#security) |
 | Write tests, or decide which checks to run | [Testing](standards.md#testing) and [this repository's checks](custom/checks.md) |
 | Review a branch or a pull request | [`review-code`](skills/review-code/SKILL.md) |
-| Label and rank a review finding | [Labels](templates.md#labels) and [priorities](rules.md#reviews) |
+| Label and rank a review finding | [Labels](templates.md#review) and [priorities](rules.md#reviews) |
 | Answer a review | [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) |
 | Open a pull request | [`open-pr`](skills/open-pr/SKILL.md) |
 | Find the base branch, or this repository's name | [About this repository](custom/about.md) |
