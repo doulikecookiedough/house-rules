@@ -58,6 +58,7 @@ Records are read far more often than they are written, and mostly scanned, so wh
 
 - **An issue, a plan or a pull request tells a story,** in as many paragraphs as it needs: what exists, why it needs to change, and what changes. The first sentence of each paragraph says what it is about.
 - **A settled choice is part of the story,** stated as how the thing behaves, with its reason. Related work is linked in the sentence it relates to.
+- **An outside source is named with the part relied on,** linked where possible, with the version or date read if it changes. Quoting it means copying its own words, checked word for word.
 - **One list, one kind of thing.** Reasoning goes in sentences, because a list of fragments drops the "so" and the "because". Each bullet holds one idea in about 30 words at most.
 - **Headings mark parts a reader jumps between.** A record that fits on one screen leads its parts with bold labels instead.
 
