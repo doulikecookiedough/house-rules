@@ -88,6 +88,17 @@ Work is ready to merge when:
 - [ ] nothing is left uncommitted
 - [ ] the review's findings are resolved
 
+## Releases
+
+`custom/about.md` says how the repository releases. The step that ships to production, a merge or a tag, is the human's, and it is the release. Before it, the agent drafts the release pull request, the tag message and the notes, with dependency updates in one line, for one yes. That yes covers opening the release pull request and what follows the release:
+
+- tagging it when releases are tagged, unless the tag itself ships;
+- publishing the notes;
+- bringing the base level with production by fast-forward, or else by merging production in, stopping to ask at a conflict that isn't mechanical;
+- listing the After deploy steps for the human.
+
+A problem on production, such as a failing check or a bug, is fixed on the base and shipped with the next release, or, when it can't wait, as a hotfix with production as its base, so unreleased work stays out of it. The agent recommends which by severity, and the human decides. A hotfix's pull request is its release pull request.
+
 ## Stop and ask
 
 An agent hands a decision back to the human when the approach may be wrong. The strongest signal comes first:
