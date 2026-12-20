@@ -12,7 +12,7 @@ Everything else in the kit follows from these.
    *Known as: stateless processes with a shared store, the pattern that lets web servers scale behind one database.*
 3. **Small, checked steps.** Work moves one commit at a time, each with its tests, and a second agent reviews the whole change before it goes to the human.
    *Known as: maker-checker, or separation of duties.*
-4. **The human owns what can't be undone.** Agents never merge, release or approve their own work, and anything that reaches other people waits for a yes.
+4. **The human owns what can't be undone.** Agents never merge, [release](rules.md#releases) or approve their own work, and anything that reaches other people waits for a yes.
    *Known as: one-way and two-way doors. A decision that can be walked back is cheap to delegate; one that can't gets a human.*
 5. **Read freely, and orient before writing.** Reading costs nothing, so a request that only reads starts at once. A session gathers its bearings before its first write.
    *Known as: lazy initialization. The costly setup runs on first use, so a request that never writes never pays for it.*
@@ -62,7 +62,7 @@ Work with no human at either end isn't part of the kit.
 - gather bearings before a session's first write, and end with a [handback](templates.md#handback) when a session leaves something for the next one, keeping what lasts in the issue, the commits or the pull request;
 - follow the skill for the task, and match its template;
 - [stop and ask](rules.md#stop-and-ask) when the approach may be wrong or the decision isn't its own;
-- never merge, release, or approve its own work.
+- never merge, [release](rules.md#releases), or approve its own work.
 
 **An agent can expect the human to:**
 
@@ -77,7 +77,7 @@ Work with no human at either end isn't part of the kit.
 house-rules/
 ├── README.md      this file: the principles, the flow and the agreement
 ├── profile.md     how the human likes to work
-├── rules.md       zones, issues, commits, reviews, done, and when to stop and ask
+├── rules.md       zones, issues, commits, reviews, done, releases, and when to stop and ask
 ├── standards.md   the bar for code, tests, security, writing and diagrams
 ├── templates.md   the shape of issues, plans, pull requests, reviews and handbacks
 ├── skills/        one procedure for each step of the flow
