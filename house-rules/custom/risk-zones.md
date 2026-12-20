@@ -12,4 +12,5 @@ Nothing in this repository is red: it holds no records, money or access.
 | `bin/` | Yellow | Writes into other people's repositories |
 | `tests/` | Green | Nothing outside this repository runs it |
 | `custom/` | Yellow | Changes this repository's own rules |
+| `README.md` and `CONTRIBUTING.md` at the repository root | Green | Written for people; no agent acts on them |
 | `LESSONS.md` | Green | Records history; no agent acts on it |
