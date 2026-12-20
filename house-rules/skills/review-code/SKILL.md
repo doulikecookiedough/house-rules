@@ -18,7 +18,7 @@ This skill reads and reports. It never changes the code: the builder fixes what 
    3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway.
    4. **Tests, security and data,** against [Standards](../../standards.md).
    5. **Commits,** against [Commits](../../rules.md#commits).
-   6. **Records:** comments explain why, documentation is updated, and nothing carries meta-commentary.
+   6. **Records,** against [Writing](../../standards.md#writing): comments explain why, documentation is updated, quotations match their sources, and nothing carries meta-commentary.
    7. **Simplicity:** dead code, a rule written in two places, and abstractions the change doesn't need.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
