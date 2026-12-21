@@ -2,6 +2,21 @@
 
 House-rules is a small kit of Markdown rules, skills and templates that sets out how coding agents work in your repository. Every piece of work gets a risk zone that decides how much you approve, work moves from a plan to an issue, a build, a second agent's review and a pull request, and you always merge. The kit lives in a `house-rules/` folder in your repository and works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`. Its own [README](house-rules/README.md) is written for agents; this page is for you.
 
+## Five principles
+
+Everything else in the kit follows from these.
+
+1. **Risk decides how much the human approves.** Every issue has a zone, green, yellow or red, and the zone sets whether the human approves each commit, only the plan, or only the result, as [Zones](house-rules/rules.md#zones) sets out.
+   *Known as: levels of driving automation. Paired work is like a car that helps while the driver supervises every moment; delegated work is like one that drives and hands back control when it meets something it can't handle.*
+2. **Write it down.** An agent remembers nothing between sessions, so the issue body holds the current truth, and the commits and the pull request tell how the work got there. A decision made in conversation is recorded before it is acted on.
+   *Known as: stateless processes with a shared store, the pattern that lets web servers scale behind one database.*
+3. **Small, checked steps.** Work moves one commit at a time, each with its tests, and a second agent reviews the whole change before it goes to the human.
+   *Known as: maker-checker, or separation of duties.*
+4. **The human owns what can't be undone.** Agents never merge, [release](house-rules/rules.md#releases) or approve their own work, and anything that reaches other people waits for a yes.
+   *Known as: one-way and two-way doors. A decision that can be walked back is cheap to delegate; one that can't gets a human.*
+5. **Read freely, and orient before writing.** Reading costs nothing, so a request that only reads starts at once. A session gathers its bearings before its first write.
+   *Known as: lazy initialization. The costly setup runs on first use, so a request that never writes never pays for it.*
+
 ## Getting started
 
 ### What you need
