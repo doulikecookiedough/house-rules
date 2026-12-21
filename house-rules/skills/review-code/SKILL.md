@@ -15,15 +15,15 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, and nothing goes beyond the issue. An adoption is checked against the steps of `adopt-kit`.
    2. **The source:** a patch where the cause could be fixed is a P1.
-   3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway.
-   4. **Tests, security and data,** against [Standards](../../standards.md).
+   3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway. Remove each input, and change it between being read and being used, to see whether the result notices.
+   4. **Code, tests, security and data,** against [Standards](../../standards.md).
    5. **Commits,** against [Commits](../../rules.md#commits).
    6. **Records,** against [Writing](../../standards.md#writing): comments explain why, documentation is updated, quotations match their sources, and nothing carries meta-commentary.
    7. **Simplicity:** dead code, a rule written in two places, and abstractions the change doesn't need.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
 4. **Report** in the shape of the [review template](../../templates.md#review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Re-review only the P1 and P2 fixes,** as [Reviews](../../rules.md#reviews) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, and every question is answered, hand over to `open-pr`.
+5. **Review again after P1 and P2 fixes,** as [Reviews](../../rules.md#reviews) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## On GitHub
 

@@ -72,8 +72,8 @@ The builder and the reviewer are different agents, and the reviewer never reads 
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
-- **Only P1 and P2 fixes are reviewed again,** and only those fixes. A P3 is fixed or declined with no further round.
-- **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking: stop and ask.
+- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
+- **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
 
 ## Done
@@ -110,7 +110,7 @@ An agent hands a decision back to the human when the approach may be wrong. The 
 
 It also hands back a decision that isn't the agent's:
 
-- the issue doesn't settle a question about the product, the domain, legal matters, money or security;
+- the issue doesn't settle a question about the product, the domain, legal matters, money or security, such as whether a known risk to a record or to money is acceptable;
 - the work would go beyond the issue or the approved plan;
 - a step would be hard to undo: deleting data, changing existing records, rewriting shared history or releasing;
 - the agent isn't sure.
