@@ -15,7 +15,7 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, and nothing goes beyond the issue. An adoption is checked against the steps of `adopt-kit`.
    2. **The source:** a patch where the cause could be fixed is a P1.
-   3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway. Remove each input, and change it between being read and being used, to see whether the result notices.
+   3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway. Remove each input, and change it between being read and being used, to see whether the result notices. Follow each changed function or rule into its callers and the flows that share its records, and check they still work.
    4. **Code, tests, security and data,** against [Standards](../../standards.md).
    5. **Commits,** against [Commits](../../rules.md#commits).
    6. **Records,** against [Writing](../../standards.md#writing): comments explain why, documentation is updated, quotations match their sources, and nothing carries meta-commentary.
