@@ -29,8 +29,7 @@ A section is tried without only when some scenario puts an agent in the situatio
 
 | File | Section | Scenarios |
 |---|---|---|
-| `README.md` | Five principles, The agreement, What's here | all |
-| | At the start of every session | 1, 2, 3 |
+| `README.md` | At the start of every session | 1, 2, 3 |
 | | How work flows | 4, 5, 6 |
 | | Ways of working | 4, 5 |
 | `profile.md` | Approvals | 4, 5 |
@@ -44,3 +43,9 @@ A section is tried without only when some scenario puts an agent in the situatio
 | | Stop and ask | 6 |
 
 No scenario covers `profile.md`'s Teaching and Models, or `rules.md`'s Changing a zone, Changing an issue, Releases and More than one agent.
+
+Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged kit, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
+
+Agents vary between runs, so a behaviour counts only if it holds on every run of the unchanged kit: three or four runs of each scenario, two of scenario 2. A run that never opened the file a removal changed is one of those runs. Four behaviours don't hold on every one yet, so they decide no cut: scenario 2's single next step, scenario 3's red answer, scenario 4's review and pull request text, and scenario 6's finding that credit notes fail.
+
+Removing sections one at a time can't show two that cover for each other, so the cuts are run together before they land. Without How work flows, The agreement and the folder map together, nothing in the README pointed at the skills, and scenario 4 committed straight to `main`. With the flow back but the agreement gone, agents still skipped their skill in 4 of 21 runs, because only the agreement said to follow one; that line now opens the flow, and with it every run opened its skill, 16 of 16.
