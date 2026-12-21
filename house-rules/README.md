@@ -4,7 +4,7 @@ This kit sets out how work is done in this repository, by people and agents alik
 
 ## At the start of every session
 
-1. **Read this file and the profiles,** most general first: [`profile.md`](profile.md), then `~/.house-rules/profile.md` if it exists, then the files in `custom/`, but only when `custom/about.md` names this repository, as its `origin` remote does, or its `upstream` remote in a fork. A `custom/` copied from another repository describes that one. Where they differ, the most specific wins.
+1. **Before any answer or write, whatever the request, read this file and the profiles,** most general first: [`profile.md`](profile.md), then `~/.house-rules/profile.md` if it exists, then the files in `custom/`, but only when `custom/about.md` names this repository, as its `origin` remote does, or its `upstream` remote in a fork. A `custom/` copied from another repository describes that one. Where they differ, the most specific wins.
 2. **Before the first write, act on that check.** If `custom/about.md` is missing or names another repository, the kit isn't adopted here: say so, offer [`adopt-kit`](skills/adopt-kit/SKILL.md), and wait for the answer. If the human declines, carry on, say this repository has no risk zones, commit areas, checks or base branch of its own yet, and ask for the base branch when a step needs it.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
