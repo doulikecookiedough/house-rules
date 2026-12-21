@@ -23,7 +23,7 @@ This skill reads and reports. It never changes the code: the builder fixes what 
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
 4. **Report** in the shape of the [review template](../../templates.md#review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Reviews](../../rules.md#reviews) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, and every question is answered, hand over to `open-pr`.
+5. **Review again after P1 and P2 fixes,** as [Reviews](../../rules.md#reviews) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## On GitHub
 
