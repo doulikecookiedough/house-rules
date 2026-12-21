@@ -43,7 +43,4 @@ These are floors, and work that keeps being sent back in review moves up a tier.
 
 ## Never
 
-- Flattery or stock phrases.
-- Meta-commentary in records.
 - AI attribution lines in commits, pull requests or issues.
-- A patch where the cause can be fixed.
