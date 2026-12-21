@@ -16,6 +16,7 @@ When two of these pull against each other, the earlier one wins:
 - **Follow the existing pattern,** even where it would be designed differently today. If the pattern itself is the problem, fixing it is its own issue.
 - **A rule lives in one place.** A fact about the domain, such as a limit or who may do what, is written once and used everywhere.
 - **A record that can't be corrected later takes every value from one frozen copy,** so an amount printed beside a signature was read at the same moment as what was signed.
+- **A gate, such as a readiness check, passes only on what it confirmed.** A missing or unreadable value fails it unless the issue says otherwise, and a test covers that case.
 - **Share similar code the third time, not the first.** When the third time arrives inside an issue, the refactor comes first, in its own commit, and changes no behaviour.
 
 ## Testing
