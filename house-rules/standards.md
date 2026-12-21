@@ -15,6 +15,7 @@ When two of these pull against each other, the earlier one wins:
 - **The simplest thing that meets the issue,** with no options or general cases it doesn't need. Code the change makes unused is deleted in the same change.
 - **Follow the existing pattern,** even where it would be designed differently today. If the pattern itself is the problem, fixing it is its own issue.
 - **A rule lives in one place.** A fact about the domain, such as a limit or who may do what, is written once and used everywhere.
+- **A record that can't be corrected later takes every value from one frozen copy,** so an amount printed beside a signature was read at the same moment as what was signed.
 - **Share similar code the third time, not the first.** When the third time arrives inside an issue, the refactor comes first, in its own commit, and changes no behaviour.
 
 ## Testing
