@@ -4,11 +4,23 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-20 · Reviews checked only where they were pointed
+
+- **What happened:** Twice a review confirmed what it was pointed at and looked no further. In a red-zone build, the builder's brief named what to check, bypassing the rule that a reviewer starts from only the issue and the branch, and the first two of four reviews confirmed those concerns and passed problems the last two caught; what found them was a reviewer that changed an input between being read and being used. Later, after two fixes on another branch, a reviewer asked to check them confirmed both, as the rule that only fixes are reviewed again allowed, and a pass over the whole branch then found regressions in a form and a race that predated the branch.
+- **Why it mattered:** A reviewer handed a list checks the list, and stops once it has found what it was told to look for. A verdict on the named items read as a verdict on the branch.
+- **What changed:** After fixes, the whole branch is reviewed again at its new commit before earlier findings are checked off, a review names the commit it read, and a check of only named fixes says so in its verdict. Every review removes each input and changes it between being read and being used, and red work gets a second independent review. See [Reviews](house-rules/rules.md#reviews) and [`review-code`](house-rules/skills/review-code/SKILL.md).
+
 ## 2026-12-19 · The kit grew past what it could explain
 
 - **What happened:** In four days the kit grew from one file of about 1,500 words to 28 files and 18,899 words, and every session read 4,296 of them before it started. Each lesson added a rule, a section or a skill, and nothing was taken out, so one rule could live in four files. A change of 23 lines took 19 commits and four review rounds, most of them finding another copy out of step.
 - **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words before its first write; after the cut, the same reader read about 4,200.
-- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](house-rules/README.md#five-principles).
+- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](house-rules/README.md#five-principles). Superseded in part: after fixes, the whole branch is now reviewed again, as [Reviews checked only where they were pointed](#2026-12-20--reviews-checked-only-where-they-were-pointed) records.
+
+## 2026-12-18 · Builders settled open questions on their own
+
+- **What happened:** A red-zone build printed, on a signed record, a value read at one moment beside one frozen at another, and each line read correctly on its own. It copied a precedent's main path without its guards, twice, put a guard where data is edited rather than where it is used, and judged on its own that a rare mismatch on a legal record was acceptable. A later green-zone readiness check passed on a response that carried neither of the values it judged, because the builder had decided that a missing value was not a failing one and never said so.
+- **Why it mattered:** Each was a choice the builder made silently. None looked wrong line by line, so a review found them only by asking where each value came from, and by removing or changing inputs.
+- **What changed:** A record that can't be corrected later takes every value from one frozen copy, a gate passes only on what it confirmed, and a precedent is followed whole or what is left out is named. Whether a known risk to a record or to money is acceptable is a question for the human. See [Code](house-rules/standards.md#code) and [Stop and ask](house-rules/rules.md#stop-and-ask).
 
 ## 2026-12-18 · The installer edited files it didn't own
 
