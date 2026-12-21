@@ -110,7 +110,7 @@ An agent hands a decision back to the human when the approach may be wrong. The 
 
 It also hands back a decision that isn't the agent's:
 
-- the issue doesn't settle a question about the product, the domain, legal matters, money or security;
+- the issue doesn't settle a question about the product, the domain, legal matters, money or security, such as whether a known risk to a record or to money is acceptable;
 - the work would go beyond the issue or the approved plan;
 - a step would be hard to undo: deleting data, changing existing records, rewriting shared history or releasing;
 - the agent isn't sure.
