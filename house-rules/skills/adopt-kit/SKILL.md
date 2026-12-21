@@ -14,7 +14,7 @@ This skill is always paired, because only the human can confirm the repository i
 
 Read the kit, starting at the [README](../../README.md). Then survey the repository. The survey installs, commits and creates nothing. It runs one of the repository's checks only on a yes, to time it, and never runs the Extended tier.
 
-- **Its remote:** the repository's `owner/name`, from the `origin` remote, or `upstream` in a fork; the base branch pull requests target; and the labels its tracker already has.
+- **Its remote:** the repository's `owner/name`, from the `origin` remote, or `upstream` in a fork; the base branch pull requests target; how a release reaches production, such as a production branch or tags; and the labels its tracker already has.
 - **Its history:** each commit prefix, with how often it is used and when it was last used, and the format, such as a type like `feat` with a scope in brackets, or a trailer a check requires.
 - **Its code:** the folders and what lives in each, and the parts that hold records, money or access, or are hard to undo.
 - **Its checks:** the CI workflows, scripts, and the test, lint and scan commands, with how long each takes in recent CI runs.
@@ -54,11 +54,12 @@ On the human's yes, create whichever of these don't exist yet, then list every l
 
 ## 5. Mark the repository adopted
 
-Draft `about.md` last, as its own commit, once everything else is in place. The adoption check trusts this file, so it appears only when the other `custom/` files are this repository's. It names the repository's `owner/name`, the base branch, the tracker and whether it has labels, and any other branch an agent must know about, such as one that deploys to production.
+Draft `about.md` last, as its own commit, once everything else is in place. The adoption check trusts this file, so it appears only when the other `custom/` files are this repository's. It names the repository's `owner/name`, the base branch, the tracker and whether it has labels, any other branch an agent must know about, such as one that deploys to production, and how a release is made, such as by tag.
 
 ```markdown
 - **Repository:** `owner/name`, as its `origin` remote names it, or its `upstream` remote in a fork
 - **Base branch:** `main`, the branch pull requests target
+- **Releases:** a merge into `production` deploys, and each release is tagged
 - **Tracker:** GitHub issues, with labels
 ```
 
@@ -68,7 +69,7 @@ Hand the branch to `review-code`, then to `open-pr`. The adoption has no issue, 
 
 ## Updating the kit
 
-`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, and removes any file the newer kit retired, so nothing retired is still read. Edits made to the kit's own files here are lost, so a rule specific to this repository belongs in `custom/`. Review the update's diff with the human, and bring each instruction file's pointer block in line with [step 3](#3-point-the-instruction-files-at-the-kit). The update is one commit, however many files it touches, because a kit split across commits would mix two versions; say so before making it.
+`hrules update`, run from a clone of the newer kit, replaces every file in `house-rules/` except `custom/`, and removes any file the newer kit retired, so nothing retired is still read. Edits made to the kit's own files here are lost, so a rule specific to this repository belongs in `custom/`. Review the update's diff with the human, bring each instruction file's pointer block in line with [step 3](#3-point-the-instruction-files-at-the-kit), and add whatever the newer kit asks of `custom/`, such as a line `about.md` lacks. The update is one commit, however many files it touches, because a kit split across commits would mix two versions; say so before making it.
 
 ## On GitHub
 
