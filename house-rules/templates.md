@@ -97,9 +97,9 @@ Closes #31.
 A review goes in the conversation for a branch, or as comments on an open pull request after the human's yes.
 
 ```markdown
-## Review · <branch or pull request> · round <n>
+## Review · <branch or pull request> at <commit> · round <n>
 
-**Verdict:** <ready for a pull request, fix and re-review, or a P1 for the human>
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or only the named fixes checked>
 
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 
@@ -108,7 +108,7 @@ A review goes in the conversation for a branch, or as comments on an open pull r
   - <why it matters, and the principle behind it>
   - <a suggested direction, not a patch>
 
-**Checked:** <each checklist item, the tests, the commits>
+**Checked:** <each checklist item, the tests, the commits, and in a later round, each earlier finding>
 
 **Outside this change:** <each problem that predates the branch, proposed as an issue>
 ```
