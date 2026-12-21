@@ -72,8 +72,7 @@ The builder and the reviewer are different agents, and the reviewer never reads 
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
-- **Only P1 and P2 fixes are reviewed again,** and only those fixes. A P3 is fixed or declined with no further round.
-- **New findings in a later round,** not caused by the fixes, mean the approach needs rethinking: stop and ask.
+- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
 
 ## Done
