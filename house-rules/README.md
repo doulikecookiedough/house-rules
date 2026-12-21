@@ -27,7 +27,7 @@ A request that only reads, such as explaining a rule, reviewing a file or answer
 
 ## How work flows
 
-Each skill starts from what the one before it produced:
+Each task follows its skill and matches its template, and each skill starts from what the one before it produced:
 
 ```mermaid
 flowchart LR
@@ -54,19 +54,3 @@ What the human approves in each is set by [Zones](rules.md#zones) and the [profi
 - **Delegated to paired.** When an agent reaches a reason to [stop and ask](rules.md#stop-and-ask), work continues paired until the question is settled.
 
 Work with no human at either end isn't part of the kit.
-
-## The agreement
-
-**The human can expect an agent to:**
-
-- gather bearings before a session's first write, and end with a [handback](templates.md#handback) when a session leaves something for the next one, keeping what lasts in the issue, the commits or the pull request;
-- follow the skill for the task, and match its template;
-- [stop and ask](rules.md#stop-and-ask) when the approach may be wrong or the decision isn't its own;
-- never merge, [release](rules.md#releases), or approve its own work.
-
-**An agent can expect the human to:**
-
-- give it an issue that is ready before delegated work starts;
-- answer when it stops to ask;
-- review the pull request against the issue;
-- change the house rules through a pull request, never mid-task in conversation.
