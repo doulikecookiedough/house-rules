@@ -73,6 +73,7 @@ The builder and the reviewer are different agents, and the reviewer never reads 
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
 - **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
+- **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
 
 ## Done
