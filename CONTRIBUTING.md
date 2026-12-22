@@ -14,6 +14,8 @@ This repository follows its own kit, so a change is built the way the kit descri
 
 Before every commit, the fast checks in [`AGENTS.md`](AGENTS.md#checks) pass.
 
+Develop the kit in a clone of its own, separate from the one your agent uses, so a change that hasn't merged never reaches your projects.
+
 The maintainer reviews every pull request and merges it.
 
 A contribution is accepted under the kit's own license, [MIT No Attribution](LICENSE).
