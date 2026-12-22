@@ -13,9 +13,9 @@ This skill builds a ready issue on a local branch, following the [guidelines](..
 2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead.
 3. **Branch** from the freshly fetched base, or production for a [hotfix](../open-pr/SKILL.md#releasing), named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
 4. **Build one commit at a time,** never wide and split afterwards: the code and its test, built to [the bar](#the-bar); then the fast checks; then the commit, after a yes on the diff when the work is paired.
-5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](#done) apart from the review, running the full checks and ticking each item on the issue's checklist. Then hand over to `review-code`: delegated work goes straight on, without waiting for the human.
+5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](#done) apart from the review, running the full checks. Then hand over to `review-code`: delegated work goes straight on, without waiting for the human.
 
-Throughout, watch for the reasons to [ask the human](../README.md#asking-the-human), the patch smell first. The plan is a forecast: when building changes it, say so. A change to what the work does goes into the issue's checklist with its reason, as [Changing an issue](../plan-work/SKILL.md#changing-an-issue) says, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone.
+Throughout, watch for the reasons to [ask the human](../README.md#asking-the-human), the patch smell first. The plan is a forecast: when building changes it, say so. What surfaces while building goes in the pull request, not the issue, as [Changing an issue](../plan-work/SKILL.md#changing-an-issue) says, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone.
 
 ## Commits
 
@@ -51,7 +51,7 @@ Agents already write sound code, so the bar holds only what a capable agent stil
 
 Work is ready to merge when:
 
-- [ ] every item on the issue's checklist is done and ticked
+- [ ] every item on the issue's checklist is done, or the pull request says why not
 - [ ] the full checks pass
 - [ ] a change that can be seen or run has been seen working, not only tested
 - [ ] documentation that describes the changed behaviour is updated
@@ -72,4 +72,4 @@ Findings are answered on the same branch, under the same rules, as [the prioriti
 
 ## On GitHub
 
-Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.
+Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake.

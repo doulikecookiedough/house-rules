@@ -19,28 +19,15 @@ An issue picked to build that isn't ready is shaped the same way, starting from 
 
 ## Ready to build
 
-Delegated work starts only from an issue that is ready. Paired work can start sooner, writing each answer into the issue as it's settled.
-
-- [ ] the story tells what exists, why it needs to change, and what changes
-- [ ] the checklist holds the pieces of the work, each concrete enough to check
-- [ ] the zone is set, and the human has confirmed it
-- [ ] no question about the product, the domain, legal matters, money or security is open
-- [ ] everything it depends on has merged
+Delegated work starts only from an issue whose story says what exists, why it needs to change and what changes, whose zone the human has confirmed, and which leaves no question about the product, the domain, legal matters, money or security open. Paired work can start sooner, settling those questions as it goes.
 
 ## Changing an issue
 
-- **Once an issue is ready, its story stays as first written,** and the checklist is what changes: a piece of work added or changed is edited into it, worded as decided and with its reason, and a dropped one comes out as "Nothing is dropped unnoticed" says. Where the two differ, the checklist is the work. A change of zone goes on the Zone line, as the [guidelines](../README.md#zones) say.
-- **How the work changed goes in the pull request,** with the decisions along the way and their outcomes, and the commits hold the detail. No comment records a change.
-- **Nothing is dropped unnoticed.** Before a body is replaced, compare it with the old one and name anything left out, with its reason, for the human to confirm.
+An issue is where the work started, not a record kept in step with it. Once work starts, the issue isn't edited to follow the work: what surfaced while building, and any change to what the work does, goes in the pull request, in a sentence or two when a reader needs it. The issue is edited only to tick its checklist when the pull request opens, to change its Zone line as the [guidelines](../README.md#zones) say, and when paired work is handed over to delegated, as [Ways of working](../../README.md#ways-of-working) says.
 
 ## Triage
 
-For the issues the human names, or every open issue without a zone, oldest first in batches of about ten: read each one with its comments and linked pull requests, then propose a zone with its reason and a verdict, which is ready, needs work, too big for one issue, or close, with the evidence. Show the batch as one table and wait for one yes, then add each zone label and Zone line, and close each issue approved for closing with a comment saying why.
-
-| Issue | Zone | Why | Verdict | Missing, or evidence |
-|---|---|---|---|---|
-| #18 Export invoices as CSV | Yellow | Changes a report staff rely on | Needs work | A checklist |
-| #9 Add a dark theme | — | — | Close | Duplicate of #21 |
+For the issues the human names, or every open issue without a zone, propose a zone with its reason and a verdict for each: ready, needs work, too big for one issue, or close. Show them as one table for one yes, then add each zone label and Zone line, and close each issue approved for closing with a comment saying why.
 
 ## The issue
 
@@ -56,7 +43,7 @@ The title is an imperative, like a commit line, with no prefix: "Add credit note
 - [ ] <A piece of the work, concrete enough that someone can check it's done>
 ```
 
-The checklist holds only the work, with the reasons [Changing an issue](#changing-an-issue) adds once the issue is ready. A question still open becomes an item, such as "Check which date format the bank's import expects", or is settled before the issue is ready. A parent issue lists its slices by number, and has no zone, because it is never built.
+The checklist holds only the work. A question still open becomes an item, such as "Check which date format the bank's import expects", or is settled before the issue is ready. A parent issue lists its slices by number, and has no zone, because it is never built.
 
 ```markdown
 Title: Add the credit note record, switched off
