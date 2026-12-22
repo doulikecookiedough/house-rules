@@ -1,6 +1,80 @@
 # House Rules
 
-House Rules is a small kit of Markdown files, a page and five skills, that sets out how coding agents work with you in your repository. Every piece of work gets a risk zone that decides how much you approve, work moves from a plan to an issue, a build, a second agent's review and a pull request, and you always merge. The kit lives in a `house-rules/` folder in your repository and works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`. Its own [README](house-rules/README.md) shows a working session, and its [skills](house-rules/skills/README.md) show how the agent answers at each step; this page gets you started.
+House Rules is a set of conventions for working with a coding agent, from "good morning" to a merged pull request: this page, and five skills that show how the agent answers at each step. The human decides and merges. The agent plans, builds and reviews. The repository remembers, because the agent doesn't: anything that matters is written into an issue, a commit or a pull request, never left in the conversation.
+
+Every piece of work gets a risk zone that decides how much the human approves. Each step of a session has a skill in [`skills/`](house-rules/skills/), holding its procedure and the format of the record it writes, and every skill follows the [guidelines](house-rules/skills/README.md). It works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`.
+
+## Getting started
+
+Clone the kit once:
+
+```sh
+git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
+```
+
+Then tell your agent to use it, at the start of a session, or once in your user-level instructions, such as `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex:
+
+> Use the house rules at ~/house-rules when working with me.
+
+The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
+
+## At the start of every session
+
+1. **Before any answer or write, whatever the request, read this page and the [guidelines](house-rules/skills/README.md).**
+2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it.
+3. **Before the first write, gather bearings** with [`gather-bearings`](house-rules/skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
+
+A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full.
+
+## A working session
+
+The session runs left to right, each box a skill:
+
+```mermaid
+flowchart LR
+    morning(["Good morning"]) --> bearings["gather-bearings"]
+    bearings --> plan["plan-work"]
+    plan -- "human says start" --> build["implement-issue"]
+    build --> review["review-code"]
+    review -- "findings" --> build
+    review -- "nothing blocking" --> pr["open-pr"]
+    pr --> merge(["The human merges"])
+```
+
+A finding sends the work back to the builder, and only a review with nothing blocking moves it on.
+
+Each step follows its skill: read the skill when its step begins, and write each record in the format it holds.
+
+1. **Good morning.** [`gather-bearings`](house-rules/skills/gather-bearings/SKILL.md) finds where things were left and what has changed, recaps in about five lines, and proposes one next step.
+2. **Decide what to work on.** [`plan-work`](house-rules/skills/plan-work/SKILL.md) shapes new work into a plan and issues, makes an unready issue ready, and triages issues without a zone. A ready issue goes straight to building once the human says start.
+3. **Build.** [`implement-issue`](house-rules/skills/implement-issue/SKILL.md) builds the issue one planned commit at a time, each with its test and the fast checks, as closely with the human as the issue's zone requires.
+4. **Review.** [`review-code`](house-rules/skills/review-code/SKILL.md), run by a different agent, reads the whole branch before its details and ranks each finding P1, P2 or P3. Red work gets a second review, ideally on another model, and the human may ask for one on any work; its findings are answered the same way. After P1 and P2 fixes, the whole branch is reviewed again.
+5. **Open the pull request.** [`open-pr`](house-rules/skills/open-pr/SKILL.md) brings the branch up to date, shows the text for the human's yes, opens it and watches its checks. The human merges.
+6. **End the session.** `gather-bearings` gives the same recap for whoever picks up next, and what they must find goes on the issue and in the commits.
+
+## Ways of working
+
+| Mode | Fits | The human approves |
+|---|---|---|
+| **Paired** | red work, and judgement calls the issue can't settle in advance | each step, each commit after seeing its diff, and the text of any issue or pull request before it's created |
+| **Delegated** | work the issue settles | the issue before work starts, the commit plan when its [zone](house-rules/skills/README.md#zones) asks for it, and the pull request's text before it's opened |
+
+- **Paired to delegated.** Once the hard parts are settled, the human can hand over the rest. The agent writes the decisions made and the work remaining into the issue, the human confirms it, and from then on the agent works from the issue, not the conversation.
+- **Delegated to paired.** When an agent reaches a reason to [ask the human](house-rules/skills/README.md#asking-the-human), work continues paired until the question is settled.
+
+Work with no human at either end isn't part of the kit.
+
+## A project's facts
+
+A project writes down the facts the skills need about it, in the instruction file its agents read, such as `AGENTS.md` or `CLAUDE.md`:
+
+- **Base branch:** the branch pull requests target, and the branch that deploys to production if it differs.
+- **Releases:** how a change reaches production, such as a merge or a tag.
+- **Checks:** the commands for the fast, full and extended tiers, each with a time budget.
+- **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
+- **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](house-rules/skills/README.md#zones) and why.
+
+The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. A rule specific to the project belongs in its instruction file, never in the kit.
 
 ## Five principles
 
@@ -19,83 +93,7 @@ Everything else in the kit follows from these.
 
 ## What it builds on
 
-House Rules adds a few choices to standards agents already follow. A repository's facts go in the instruction file its agents read, such as [`AGENTS.md`](https://agents.md), each skill is written in the [Agent Skills](https://agentskills.io) format, and a review labels its findings the way [Conventional Comments](https://conventionalcomments.org) does. What the kit adds is risk zones that decide how much the human approves, an independent review ranked P1 to P3, and the formats of the records an agent writes.
-
-## Getting started
-
-### What you need
-
-- git, and a POSIX shell: macOS, Linux, or WSL or Git Bash on Windows
-- a repository on GitHub, and the GitHub CLI, `gh`, signed in, for the agent's steps that read and write issues and pull requests; `hrules` itself needs only git and a shell
-- an agent that reads an instruction file at the top of your repository
-
-### Install
-
-Clone the kit once, and put its `bin/` folder on your `PATH`:
-
-```sh
-git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
-echo 'export PATH="$HOME/house-rules/bin:$PATH"' >> ~/.zshrc
-```
-
-Use your shell's own startup file if it isn't zsh, such as `~/.bashrc`, or `~/.bash_profile` for bash on macOS, use your own folder if you cloned the kit somewhere else, and open a new terminal. Put the folder on `PATH` rather than linking the script elsewhere, because `hrules` finds the kit next to itself and refuses to run through a link.
-
-Then, at the top of the repository you want the kit in, with nothing uncommitted:
-
-```sh
-hrules install
-```
-
-### What you'll see
-
-```
-Installed house-rules <version> into <your repository>/house-rules.
-Nothing outside house-rules/ changed, and nothing is committed. To undo the install, delete that folder.
-Next: start an agent session here and say: Read house-rules/README.md and gather your bearings.
-The agent will offer to set the kit up, which adds a pointer to it and your repository's facts to your instruction file.
-```
-
-`<version>` is the commit of the kit you installed from. `hrules` checks everything before it writes anything, and a refusal says why in one line. It refuses a subfolder of a repository, uncommitted changes, ignore rules that would hide the kit's files, a repository that already has a `house-rules/` folder, and a kit clone that isn't on `main`, so work that hasn't merged never reaches your repository.
-
-### Adopt
-
-1. **Start a session** with your agent in the repository and say:
-
-   > Read house-rules/README.md and gather your bearings.
-
-2. **Let it set the kit up.** The agent finds the kit isn't set up yet and offers to. It reads your repository without changing it, then drafts a pointer to the kit and your repository's facts for the top of your `AGENTS.md` or `CLAUDE.md`: the base branch, how it releases, its checks, its commit areas and its risky parts. It writes them on your yes. [A project's facts](house-rules/README.md#a-projects-facts) shows what goes in.
-3. **Commit the kit and the instruction file together,** as one change. From then on, every new session starts from the kit.
-
-The `zone: green`, `zone: yellow` and `zone: red` labels are created the first time an issue needs one, with your yes.
-
-### Update
-
-Bring the kit's clone up to date, then run `hrules update` at the top of your repository:
-
-```sh
-git -C ~/house-rules pull
-hrules update
-```
-
-It replaces the kit's files, leaves everything outside `house-rules/` alone, lists the kit's commits since your version, and commits nothing. Your repository's facts live in its instruction file, so an update never touches them. Review the diff with your agent, then commit it as one change.
-
-### Remove
-
-Delete the `house-rules/` folder, and the block between `<!-- house-rules:start -->` and `<!-- house-rules:end -->` in your instruction files. The zone labels can stay or go.
-
-## A day with House Rules
-
-One working day on an invoicing app, from the first message to a merged pull request.
-
-1. **You:** "Good morning." The agent reads the kit's README and its guidelines, then gathers its bearings: the work's issue, the branch, open pull requests and their checks. It recaps where things stand in about five lines, proposes the next step, and waits for your go.
-2. **You:** "Customers want to download their invoices as PDFs." The agent plans the work with `plan-work`. It reads the invoice code and shows a plan with two slices, both yellow because they change pages people rely on, together with the text of a parent issue and two slice issues, and one decision for you: can a cancelled invoice be downloaded? It recommends no. You agree, and on that one yes it creates them as #30, #31 and #32.
-3. **You:** "Start on #31." It's yellow, so the agent shows its commit plan first: three commits, each with its tests. On your yes it branches and builds one commit at a time, running the fast checks before each commit.
-4. **A second agent reviews it** with `review-code`, given only the issue and the branch, never the builder's reasoning. It finds a missing test for an invoice long enough to need a second page. The builder adds it, and the whole branch is reviewed again.
-5. **The agent drafts the pull request** with `open-pr`: it brings the branch up to date, runs the full checks, shows you the title and body, and stops. **You:** "Yes, open it." It pushes, opens the pull request and watches its checks.
-6. **You review the change and merge it.** The agent never merges.
-7. **You:** "That's it for today." The agent sums up where things stand in the conversation, and puts anything the next session must find on the issue's checklist, such as a question still open.
-
-Red work, such as a change to how a payment is recorded, runs the same way, paired: you approve each commit after seeing its diff. Green work, such as a wording fix, shows you its commit plan and carries on.
+House Rules adds a few choices to standards agents already follow. A project's facts go in the instruction file its agents read, such as [`AGENTS.md`](https://agents.md), each skill is written in the [Agent Skills](https://agentskills.io) format, and a review labels its findings the way [Conventional Comments](https://conventionalcomments.org) does. What the kit adds is risk zones that decide how much the human approves, an independent review ranked P1 to P3, and the formats of the records an agent writes.
 
 ## License
 

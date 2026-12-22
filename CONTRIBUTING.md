@@ -1,6 +1,6 @@
 # Contributing
 
-House Rules lives at [github.com/doulikecookiedough/house-rules](https://github.com/doulikecookiedough/house-rules). A repository that adopted the kit holds a copy of it, so a change to the kit itself is proposed here, not in that copy.
+House Rules lives at [github.com/doulikecookiedough/house-rules](https://github.com/doulikecookiedough/house-rules). Everyone uses the kit from a clone of this repository, so a change to the kit is proposed here.
 
 ## Proposing a change
 
