@@ -8,7 +8,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** On a red branch, about ten rounds of review each found another place where one rule failed. The rule was checked in several places, and one check was made apart from what it guarded, so each fix closed the place it was found and the next round found another. The guidelines said to stop when new findings keep surfacing in later rounds, but nothing said when that was. A second finding of the same shape, early on, was the moment to step back and look at the design.
 - **Why it mattered:** Every round cost a review and a fix, and every fix was right where it was made, so nothing looked wrong until the design was seen as a whole. "A rule lives in one place" had left the bar in the rebuild, because no scenario showed an agent needed telling.
-- **What changed:** A P1, or a finding shaped like an earlier one, starts with a root-cause note: the rule that broke, every place it's enforced or assumed, why the structure allowed it, and a local and a structural fix for the human to choose between. The chosen fix covers every place the note lists. Two rounds in a row with a P1 or P2 in the same area stop the loop for a fresh agent's design review, and a red commit plan lists each rule it reads and where it lives, bringing a rule kept in several places into one first. See [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) and [the bar](skills/implement-issue/SKILL.md#the-bar).
+- **What changed:** A P1, or a P2 shaped like an earlier finding, takes a root-cause note: the rule that broke, every place it's enforced or assumed, why the structure allowed it, and the local fix, the structural fix and rethinking the approach, for the human to choose between. The chosen fix covers every place the note lists. Two rounds in a row with a P1 or P2 about the same rule or flow stop the loop for a fresh agent's design review, which the builder asks for, since it holds the rounds' reports, and a red commit plan lists each rule it reads and where it lives, bringing a rule kept in several places into one first. See [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) and [the bar](skills/implement-issue/SKILL.md#the-bar).
 
 ## 2026-12-22 · The installer outlived what it installed
 
@@ -120,7 +120,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
 - **Why it mattered:** Each round cost a full review, and the cause stayed in place.
-- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Asking the human](skills/README.md#asking-the-human).
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Asking the human](skills/README.md#asking-the-human). Superseded in part: the circuit breaker is now two rounds about the same rule or flow, followed by a design review, as [Review rounds fixed symptoms of one design problem](#2026-12-22--review-rounds-fixed-symptoms-of-one-design-problem) records.
 
 ### The builder couldn't fully check its own work
 
