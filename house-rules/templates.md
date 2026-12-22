@@ -16,7 +16,7 @@ The title is an imperative, like a commit line, with no prefix: "Add credit note
 - [ ] <A piece of the work, concrete enough that someone can check it's done>
 ```
 
-The checklist holds only the work. A question still open becomes an item, such as "Check which date format the bank's import expects", or is settled before the issue is ready. A parent issue's checklist lists its slices by number, and the parent has no zone, because it is never built.
+The checklist holds only the work, with the reasons [Changing an issue](rules.md#changing-an-issue) adds once the issue is ready. A question still open becomes an item, such as "Check which date format the bank's import expects", or is settled before the issue is ready. A parent issue's checklist lists its slices by number, and the parent has no zone, because it is never built.
 
 ```markdown
 Title: Add the credit note record, switched off

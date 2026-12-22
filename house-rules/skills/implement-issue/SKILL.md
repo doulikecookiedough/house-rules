@@ -18,7 +18,7 @@ This skill builds and commits on a local branch. It never opens a pull request o
 4. **Build one commit at a time:** the code and its test, following [Standards](../../standards.md), with the reproducing test first for a bug; then the fast checks in `custom/checks.md`; then the commit, after a yes on the diff when the work is paired.
 5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](../../rules.md#done) apart from the review, running the full checks and ticking each item on the issue's checklist. Then hand over to `review-code`: delegated work goes straight on, without waiting for the human.
 
-Throughout, watch for the reasons to [stop and ask](../../rules.md#stop-and-ask), the patch smell first. The plan is a forecast: when building changes it, say so. A change to what the work does or why goes into the issue, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone, as [Changing a zone](../../rules.md#changing-a-zone) says.
+Throughout, watch for the reasons to [stop and ask](../../rules.md#stop-and-ask), the patch smell first. The plan is a forecast: when building changes it, say so. A change to what the work does goes into the issue's checklist with its reason, as [Changing an issue](../../rules.md#changing-an-issue) says, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone, as [Changing a zone](../../rules.md#changing-a-zone) says.
 
 ## Answering a review
 

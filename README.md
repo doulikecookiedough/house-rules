@@ -8,7 +8,7 @@ Everything else in the kit follows from these.
 
 1. **Risk decides how much the human approves.** Every issue has a zone, green, yellow or red, and the zone sets whether the human approves each commit, only the plan, or only the result, as [Zones](house-rules/rules.md#zones) sets out.
    *Known as: levels of driving automation. Paired work is like a car that helps while the driver supervises every moment; delegated work is like one that drives and hands back control when it meets something it can't handle.*
-2. **Write it down.** An agent remembers nothing between sessions, so the issue body holds the current truth, and the commits and the pull request tell how the work got there. A decision made in conversation is recorded before it is acted on.
+2. **Write it down.** An agent remembers nothing between sessions, so the issue's checklist holds the work as it stands now, and the commits and the pull request tell how the work got there. A decision made in conversation is recorded before it is acted on.
    *Known as: stateless processes with a shared store, the pattern that lets web servers scale behind one database.*
 3. **Small, checked steps.** Work moves one commit at a time, each with its tests, and a second agent reviews the whole change before it goes to the human.
    *Known as: maker-checker, or separation of duties.*
