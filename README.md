@@ -29,7 +29,7 @@ flowchart LR
 
 A finding sends the work back to the builder, and only a review with nothing blocking moves it on.
 
-Each step follows its skill: read the skill when its step begins, and write each record in the format it holds.
+Each step follows its skill: read the skill when its step begins, and write each record in the format it holds. Every zone follows the same steps, from the branch to the pull request: the zone sets what waits for the human, and red adds steps, but no zone skips one.
 
 1. **Good morning.** [`gather-bearings`](skills/gather-bearings/SKILL.md) finds where things were left and what has changed, recaps in about five lines, and proposes one next step.
 2. **Decide what to work on.** [`plan-work`](skills/plan-work/SKILL.md) shapes new work into a plan and issues, makes an unready issue ready, and triages issues without a zone. A ready issue goes straight to building once the human says start.
