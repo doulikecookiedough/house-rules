@@ -64,6 +64,15 @@ Work is ready to merge when:
 
 Findings are answered on the same branch, under the same rules, as [the priorities](../review-code/SKILL.md#priorities) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
+A P1, or a finding shaped like an earlier one, starts with a root-cause note before any code is written, because fixing the one place a rule broke leaves the others for the next round to find:
+
+- **The rule that broke,** stated as what must always hold, such as "a cancelled invoice is never downloaded".
+- **Every place that rule is enforced or assumed,** found by searching the code rather than recalled: its callers, its pages, and the paths beside the one that broke.
+- **Why the structure allowed it,** such as a rule kept in several places, or a check made apart from what it guards.
+- **Two fixes, each with its cost:** the local one, and the structural one.
+
+The note goes to the human with the finding, and the human chooses.
+
 ## More than one agent
 
 - **One issue, one branch, one agent,** each with its own working copy and its own test database, coordinating through the repository, never through each other's conversations.
