@@ -10,7 +10,7 @@ This skill builds a ready issue on a local branch, following the [guidelines](..
 ## Build
 
 1. **Check before starting:** the issue is [ready to build](../plan-work/SKILL.md#ready-to-build), though paired work can start sooner; everything it depends on has merged; and the working tree is clean.
-2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead.
+2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead. For red work, the plan also lists each rule the change reads and where it lives, and a rule kept in more than one place is brought into one first, in its own commit, or the plan says why not.
 3. **Branch** from the freshly fetched base, or production for a [hotfix](../open-pr/SKILL.md#releasing), named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
 4. **Build one commit at a time,** never wide and split afterwards: the code and its test, built to [the bar](#the-bar); then the fast checks; then the commit, after a yes on the diff when the work is paired.
 5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](#done) apart from the review, running the full checks and ticking each item on the issue's checklist.
@@ -38,6 +38,7 @@ Agents already write sound code, so the bar holds only what a capable agent stil
 ### Code
 
 - **Follow the existing pattern whole,** with its guards, failure handling and retries. A part left out is named in a comment there, with why.
+- **A rule lives in one place.** A fact about the domain, such as a limit or who may do what, is written once and used everywhere, so a change to it can't miss a copy.
 - **A record that can't be corrected later takes every value from one frozen copy,** so an amount printed beside a signature was read at the same moment as what was signed.
 - **A gate, such as a readiness check, passes only on what it confirmed.** A missing or unreadable value fails it unless the issue says otherwise, and a test covers that case.
 - **A scanner's finding is fixed by restructuring the code, never by silencing the scanner,** and work that touches security is red.
