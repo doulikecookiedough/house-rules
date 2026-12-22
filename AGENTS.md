@@ -1,4 +1,4 @@
-This repository is House Rules, and it follows its own conventions: at the start of every session, read `README.md` and follow it. Where this file and the README disagree, ask before acting.
+This repository is House Rules, and it follows its own conventions: at the start of every session, read `README.md` and follow it. Where this file and the README disagree, ask before acting. Here the working tree's `README.md` and `skills/` govern, even when your user-level instructions point at another clone of House Rules, since this is where the house rules change.
 
 - **Base branch:** `main`, the branch pull requests target.
 - **Releases:** every merge into `main` is a release, since people use House Rules from a clone of `main`, with no tags or notes.
@@ -7,7 +7,7 @@ This repository is House Rules, and it follows its own conventions: at the start
 
 | Tier | Budget | Checks |
 |---|---|---|
-| **Fast** | one minute | every relative link points at a file that exists, and every `#anchor` matches a heading in it; every Mermaid diagram parses; the scenario script parses, with `sh -n tests/scenarios.sh` |
+| **Fast** | one minute | every relative link points at a file that exists, and every `#anchor` matches a heading in it; every Mermaid diagram parses; the scenario script parses, with `sh -n tests/scenarios.sh`, and every scenario builds with a stand-in `claude` on the `PATH` that prints `{"type":"result","result":"stub"}`, which starts no session |
 | **Full** | five minutes | the fast checks, plus every external link responds |
 | **Extended** | about ten minutes and six agent sessions for each pass of the set | the scenarios in `tests/scenarios.md`, with `sh tests/scenarios.sh`, after a change to `README.md` or `skills/`, run only with the human's OK on the sessions; they need the `claude` CLI signed in, and pass when every behaviour that counts holds on each of four passes; a varying behaviour that holds less often than `tests/scenarios.md` records gets more passes, and fails if over them it still holds clearly less often, since that rate is the house rules' before the change |
 
