@@ -23,7 +23,7 @@ Throughout, watch for the reasons to [ask the human](../README.md#asking-the-hum
 - **Two to four files is the aim, and five the limit.** More needs a reason, such as a move or a rename, given to the human before committing when paired, and in the pull request when delegated.
 - **On the issue's branch, commit each step as soon as its checks pass,** and in paired work once the human has approved its diff. Don't wait to be asked, even where a tool's default is to commit only on request. New work never starts on top of uncommitted work: commit it first, or discard it or set it aside with the human's agreement.
 - **One line, `area: description (#issue)`,** with no body and no trailers. The description starts with a lowercase verb.
-- **The area comes from the list in the repository's `AGENTS.md` or `CLAUDE.md`,** spelled as it is there. When none fits, check whether the commit should be split, then use the closest area that genuinely fits. A new area is only for a genuinely new part of the codebase: add it to the list in the commit that first uses it, and flag it to the human. There is no catch-all area.
+- **The area comes from the list in the project's `AGENTS.md` or `CLAUDE.md`,** spelled as it is there. When none fits, check whether the commit should be split, then use the closest area that genuinely fits. A new area is only for a genuinely new part of the codebase: add it to the list in the commit that first uses it, and flag it to the human. There is no catch-all area.
 
 ```
 models: validate the invoice total (#42)
@@ -45,7 +45,7 @@ Agents already write sound code, so the bar holds only what a capable agent stil
 
 - **A bug fix starts with a test that reproduces it,** seen to fail before the fix.
 - **Tests cover the worst case,** not only the typical one: zero, one, the limit, the empty state, the failure path and the user who isn't allowed. Red work also covers a step failing halfway and two requests arriving at once.
-- **Checks run in three tiers,** with the commands in the repository's `AGENTS.md` or `CLAUDE.md`: fast checks before every commit, full checks before a pull request, and extended checks, the slow or costly ones, on demand.
+- **Checks run in three tiers,** with the commands in the project's `AGENTS.md` or `CLAUDE.md`: fast checks before every commit, full checks before a pull request, and extended checks, the slow or costly ones, on demand.
 
 ## Done
 
@@ -72,4 +72,4 @@ Findings are answered on the same branch, under the same rules, as [the prioriti
 
 ## On GitHub
 
-Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.
+Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch the project's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.

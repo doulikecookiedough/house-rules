@@ -60,4 +60,4 @@ Findings come in priority order, then questions and praise. Each starts with a l
 
 ## On GitHub
 
-`<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
+`<base>` is the base branch the project's `AGENTS.md` or `CLAUDE.md` names. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
