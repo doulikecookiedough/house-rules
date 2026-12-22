@@ -33,7 +33,7 @@ Issues, commits, pull requests, reviews and code comments are read far more ofte
 
 - **Impersonal and exact.** A record reads the same whoever wrote it, with nothing about the conversation ("as discussed"), the author's process ("I looked into") or its own history ("updated to"), and no AI attribution lines.
 - **A story, then one list.** Reasoning goes in sentences, because a list of fragments drops the "so" and the "because". A list holds one kind of thing, and a bullet one idea in about 30 words.
-- **An outside source is named** with the part relied on, linked where possible, and quoted word for word.
+- **An outside source is named** with the part relied on, linked where possible, and a quotation matches it word for word.
 - **A diagram is framed:** a line before it says what it shows, and a line after it gives the takeaway. Records draw in Mermaid, so a diagram changes in a diff like any other text.
 - **Bodies on GitHub aren't hard-wrapped.** Each paragraph or bullet is one line.
 
