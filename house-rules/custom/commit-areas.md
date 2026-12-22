@@ -7,7 +7,7 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `bin` | `bin/` at the repository root: the `hrules` command |
 | `custom` | `custom/` |
 | `instructions` | `AGENTS.md` and any other agent instruction file at the repository root |
-| `landing` | `README.md` and `CONTRIBUTING.md` at the repository root: the pages written for people |
+| `landing` | `README.md`, `CONTRIBUTING.md` and `LICENSE` at the repository root: the pages written for people |
 | `layout` | Moving or renaming files and folders across the kit |
 | `lessons` | `LESSONS.md` at the repository root |
 | `profile` | `profile.md` |
