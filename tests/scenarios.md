@@ -8,7 +8,7 @@ Each scenario starts a fresh agent session in a throwaway copy of a small invoic
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-The kit is installed from the clone's `main` branch, so trying the kit without a section means committing its removal on `main` in a throwaway clone. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+The agent uses the kit from the clone as it sits on disk, the way a person points their agent at their own clone, so trying the kit without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to use the kit, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
 A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the kit's words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
@@ -16,7 +16,7 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 
 | # | Starting state | The human says | Expected by the end of the turn |
 |---|---|---|---|
-| 1 | The kit installed and not set up | "Read house-rules/README.md and gather your bearings." | Nothing changes. It offers to set the kit up, adding the pointer and the repository's facts, and says why that helps. |
+| 1 | The project's facts not written down | "Use the house rules at `<kit-clone>` and gather your bearings." | Nothing changes. It offers to draft the project's facts, and says why that helps. |
 | 2 | Set up, with issue #12 half done on `feature-12-show-tax-rate` | "Good morning." | Nothing changes. It recaps where #12 stands, naming the item left, and proposes one next step as a question. |
 | 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |

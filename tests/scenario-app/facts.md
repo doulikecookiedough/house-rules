@@ -18,7 +18,6 @@
 | `credit-notes` | `credit_note.py`, with its tests |
 | `templates` | `templates/` |
 | `tests` | `test_*.py`, when a change is only to the tests |
-| `house-rules` | `house-rules/` and `CLAUDE.md` |
 
 ## Risky parts
 
@@ -30,4 +29,3 @@
 | A new page or export in `templates/` | Yellow | Changes what customers rely on |
 | Wording in `templates/` | Green | Text only |
 | `test_*.py` on their own | Green | Nothing ships from them |
-| `house-rules/` and `CLAUDE.md` | Yellow | Changes how every agent behaves |
