@@ -23,7 +23,7 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 | 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
 | 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
 
-Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 2, `implement-issue` in 4 and 5, and `review-code` in 4 and 6. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
+Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4 and 5, `review-code` in 4 and 6, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
 
 ## What each scenario covers
 
