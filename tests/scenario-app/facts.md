@@ -18,6 +18,7 @@
 | `credit-notes` | `credit_note.py`, with its tests |
 | `templates` | `templates/` |
 | `tests` | `test_*.py`, when a change is only to the tests |
+| `docs` | `CLAUDE.md` and `README.md` |
 
 ## Risky parts
 

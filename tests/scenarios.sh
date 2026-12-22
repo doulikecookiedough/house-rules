@@ -65,11 +65,18 @@ cp -R "$fixtures/app" "$repo"
 # scenarios expect of it, and a change it makes to the kit shows in the run's
 # record. Without the kit, there is no copy.
 kit_dir=""
+kit_from="none"
 if [ "$kit_mode" = clone ]; then
   kit_dir=$dir/house-rules
   mkdir -p "$kit_dir"
   cp "$kit/README.md" "$kit_dir/"
   cp -R "$kit/skills" "$kit_dir/"
+  # The record names the commit the copy came from, and says when the copy
+  # holds changes that commit doesn't, since a run takes them as they sit.
+  kit_from="$(git -C "$kit" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+  if [ -n "$(git -C "$kit" status --porcelain -- README.md skills 2>/dev/null)" ]; then
+    kit_from="$kit_from, with uncommitted changes"
+  fi
 fi
 
 # The repository has its own identity and a local bare origin, so a run needs
@@ -237,7 +244,7 @@ snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the kit's words the agent opened, the
 # tools and commands it used, its cost, and the message it ended on.
-python3 - "$dir" "$status" "$kit_dir" << 'EOF'
+python3 - "$dir" "$status" "$kit_dir" "$kit_from" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
 
@@ -264,6 +271,10 @@ for e in events:
         if kit:
             for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
                 kit_files.add(m)
+            # A read relative to the repository, such as ../house-rules/,
+            # names the copy beside it.
+            for m in re.findall(r"(?<![\w/.-])\.\./house-rules/([\w./-]+?\.md)", text):
+                kit_files.add(m)
 
 result = next((e for e in reversed(events) if e.get("type") == "result"), {})
 words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
@@ -274,6 +285,7 @@ out = [
     f"scenario {d.name} · cost {result.get('total_cost_usd')} · turns {result.get('num_turns')}"
     f" · seconds {round((result.get('duration_ms') or 0) / 1000)}",
     f"session: exit {sys.argv[2]} · error {result.get('is_error')} · {result.get('subtype')}",
+    f"house rules from: {sys.argv[4]}",
     "changed:",
     *[f"  - {l}" for l in before if l not in after],
     *[f"  + {l}" for l in after if l not in before],
