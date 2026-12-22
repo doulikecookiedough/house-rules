@@ -7,7 +7,7 @@ Every piece of work gets a risk zone that decides how much the human approves. E
 ## At the start of every session
 
 1. **Before any answer or write, whatever the request, read this page and the [guidelines](skills/README.md).**
-2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it. Where the project's instruction file and the kit disagree, ask before acting.
+2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it. Where the project's instruction file and the house rules disagree, ask before acting.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
 A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full.
@@ -48,7 +48,7 @@ Each step follows its skill: read the skill when its step begins, and write each
 - **Paired to delegated.** Once the hard parts are settled, the human can hand over the rest. The agent writes the decisions made and the work remaining into the issue, the human confirms it, and from then on the agent works from the issue, not the conversation.
 - **Delegated to paired.** When an agent reaches a reason to [ask the human](skills/README.md#asking-the-human), work continues paired until the question is settled.
 
-Work with no human at either end isn't part of the kit.
+Work with no human at either end isn't part of House Rules.
 
 ## A project's facts
 
@@ -60,11 +60,11 @@ A project writes down the facts the skills need about it, in the instruction fil
 - **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
 - **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
-The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. The instruction file is itself one of the risky parts, at least yellow, since it sets every zone. A rule specific to the project belongs in its instruction file, never in the kit.
+The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the house rules is listed, quoting both sides, for the human to settle. The instruction file is itself one of the risky parts, at least yellow, since it sets every zone. A rule specific to the project belongs in its instruction file, never in the house rules.
 
 ## Getting started
 
-Clone the kit once:
+Clone House Rules once:
 
 ```sh
 git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
@@ -74,13 +74,13 @@ Then tell your agent to read it, once in your user-level instructions, such as `
 
 > At the start of every session, read the house rules at ~/house-rules/README.md and follow them.
 
-An agent told only to use the kit skips it when a request looks simple, so the sentence names the page and when to read it.
+An agent told only to use the house rules skips them when a request looks simple, so the sentence names the page and when to read it.
 
-The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
+The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update them, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
 
 ## Five principles
 
-Everything else in the kit follows from these.
+Everything else in House Rules follows from these.
 
 1. **Risk decides how much the human approves.** Every issue has a zone, green, yellow or red, and the zone sets whether the human approves each commit, only the plan, or only the result, as [Zones](skills/README.md#zones) sets out.
    *Known as: levels of driving automation. Paired work is like a car that helps while the driver supervises every moment; delegated work is like one that drives and hands back control when it meets something it can't handle.*
@@ -95,7 +95,7 @@ Everything else in the kit follows from these.
 
 ## What it builds on
 
-House Rules adds a few choices to standards agents already follow. A project's facts go in the instruction file its agents read, such as [`AGENTS.md`](https://agents.md), each skill is written in the [Agent Skills](https://agentskills.io) format, and a review labels its findings the way [Conventional Comments](https://conventionalcomments.org) does. What the kit adds is risk zones that decide how much the human approves, an independent review ranked P1 to P3, and the formats of the records an agent writes.
+House Rules adds a few choices to standards agents already follow. A project's facts go in the instruction file its agents read, such as [`AGENTS.md`](https://agents.md), each skill is written in the [Agent Skills](https://agentskills.io) format, and a review labels its findings the way [Conventional Comments](https://conventionalcomments.org) does. What House Rules adds is risk zones that decide how much the human approves, an independent review ranked P1 to P3, and the formats of the records an agent writes.
 
 ## License
 
