@@ -16,7 +16,7 @@ Then tell your agent to use it, at the start of a session, or once in your user-
 
 > Use the house rules at ~/house-rules when working with me.
 
-The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
+The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
 
 ## At the start of every session
 
