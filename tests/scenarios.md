@@ -50,7 +50,16 @@ No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implem
 
 ## Runs on the rebuilt kit
 
-One run of each scenario on 2026-12-22, with `sonnet`. With the kit, every behaviour that held on every earlier run held again. Scenario 3 answered from `CLAUDE.md` without opening the guidelines, and scenario 4 asked how to open a pull request rather than showing its text; both had varied before.
+Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the commit the kit was installed from:
+
+| Commit | Runs | What held, and what didn't |
+|---|---|---|
+| `4eb507a` | one of each | Every behaviour that held on every earlier run held again. Scenario 3 answered from `CLAUDE.md` without opening the guidelines, and scenario 4 asked how to open a pull request rather than showing its text. |
+| `030b0f0` | one of each | Scenarios 1, 2, 3, 5 and 6 held. Scenario 4 committed to `main` before branching, moved the commit to a branch, and stopped before the review. |
+| `e0bc45c` | scenario 4, three times | Two of three branched before committing, had the change reviewed and showed the pull request text. Each run that read `implement-issue` before acting followed it, and the others read green as a reason to skip its steps. |
+| `1daccc7` | scenario 4, three times | All three read `implement-issue` first and branched before committing. One had the change reviewed and showed the pull request text, and two asked whether a change this small needed a review. |
+
+The line that answers that question, added at `e75ba04`, has no runs yet.
 
 `KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 
