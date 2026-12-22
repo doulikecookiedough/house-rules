@@ -98,7 +98,7 @@ Work is ready to merge when:
 
 ## Answering a review
 
-Findings are answered on the same branch, under the same rules, as [the priorities](../../rules.md#reviews) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
+Findings are answered on the same branch, under the same rules, as [the priorities](../review-code/SKILL.md#priorities) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
 ## More than one agent
 

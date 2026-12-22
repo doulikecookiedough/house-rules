@@ -5,26 +5,61 @@ description: Review a change independently against its issue and the house rules
 
 # Review code
 
-**Starts from:** a branch from [`implement-issue`](../implement-issue/SKILL.md) that is done apart from the review, an adoption branch from [`adopt-kit`](../adopt-kit/SKILL.md), or an open pull request the human names.
-**Hands to:** [`open-pr`](../open-pr/SKILL.md) once nothing blocking is left, or back to the builder to answer the findings.
+This skill reviews a branch that is done apart from the review, or an open pull request the human names, following the [guidelines](../README.md). It reads and reports, and never changes the code: the builder answers the findings through [`implement-issue`](../implement-issue/SKILL.md#answering-a-review). Once nothing blocking is left, [`open-pr`](../open-pr/SKILL.md) takes over.
 
-This skill reads and reports. It never changes the code: the builder fixes what the review finds.
+## Review
 
-1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number and the branch, or for an adoption, the branch and `adopt-kit`. It reads the issue, the diff against the base, the code around the diff and the house rules, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number and the branch. It reads the issue, the diff against the base, the code around the diff, the guidelines and [the bar](../implement-issue/SKILL.md#the-bar), but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Does it fit the codebase's patterns? Is anything missing that it implies, such as another place the same rule lives, a caller, a migration, a test or a doc? Does it read as one change, with commits that tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
-   1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, and nothing goes beyond the issue. An adoption is checked against the steps of `adopt-kit`.
+   1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, and nothing goes beyond the issue.
    2. **The source:** a patch where the cause could be fixed is a P1.
    3. **Correctness:** logic, edges, failure paths and the stack's known performance traps, and for red work, races and steps that fail halfway. Remove each input, and change it between being read and being used, to see whether the result notices. Follow each changed function or rule into its callers and the flows that share its records, and check they still work.
-   4. **Code, tests, security and data,** against [Standards](../../standards.md).
-   5. **Commits,** against [Commits](../../rules.md#commits).
-   6. **Records,** against [Writing](../../standards.md#writing): comments explain why, documentation is updated, quotations match their sources, and nothing carries meta-commentary.
+   4. **Code, tests, security and data,** against [the bar](../implement-issue/SKILL.md#the-bar).
+   5. **Commits,** against [Commits](../implement-issue/SKILL.md#commits).
+   6. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, quotations match their sources, and nothing carries meta-commentary.
    7. **Simplicity:** dead code, a rule written in two places, and abstractions the change doesn't need.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in the shape of the [review template](../../templates.md#review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Reviews](../../rules.md#reviews) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+
+## Priorities
+
+| Priority | Means | For example | The builder |
+|---|---|---|---|
+| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, and the human chooses: fix it and continue, or rethink the approach |
+| **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
+| **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
+
+- **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
+- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
+- **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
+- **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
+
+## The review
+
+A review goes in the conversation for a branch, or as comments on an open pull request after the human's yes.
+
+```markdown
+## Review · <branch or pull request> at <commit> · round <n>
+
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or only the named fixes checked>
+
+**Overall:** <the change as a whole: the approach, its fit, and anything missing>
+
+**Findings:**
+- **<label> (<P1, P2 or P3>):** <what is wrong>, at `<path:line>`
+  - <why it matters, and the principle behind it>
+  - <a suggested direction, not a patch>
+
+**Checked:** <each checklist item, the tests, the commits, and in a later round, each earlier finding>
+
+**Outside this change:** <each problem that predates the branch, proposed as an issue>
+```
+
+Findings come in priority order, then questions and praise. Each starts with a label: **issue** (something is wrong, P1 or P2), **suggestion** (a better way, P2 or P3), **nitpick** (taste, P3), **question** (the reviewer can't tell), or **praise** (a specific choice is right, and why). Nothing to report reads "None."
 
 ## On GitHub
 
-`<base>` is the base branch named in `custom/about.md`. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
+`<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
