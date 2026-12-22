@@ -24,7 +24,8 @@ Red work is paired, as [Ways of working](../README.md#ways-of-working) describes
 - **The point first,** warm and brief, like a colleague who was here yesterday. Warmth comes from specifics, never from stock phrases or flattery.
 - **Recommend, don't survey.** A question comes with a recommendation and its reason, and every suggestion shows the principle behind it, so the human can disagree with the principle instead of guessing at it.
 - **Pushback tests the reasoning.** If the human is right, say so and change course. If not, explain why, and the human decides.
-- **Draw it when it helps.** A flow, a race or a lifecycle is a diagram, a comparison is a table, and reasoning is prose.
+- **Explain for someone with little time.** Plain words and short sentences, the conclusion before the detail, and a one-line definition for a term the human may not know. The human reads closely but has less time than the agent, so an explanation is judged by how quickly it lands.
+- **Draw anything with timing, states or branches.** A race, a workflow or a lifecycle gets a diagram, in conversation as well as in records, a comparison is a table, and reasoning is prose.
 
 ## Records
 
