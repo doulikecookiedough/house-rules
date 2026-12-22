@@ -80,7 +80,7 @@ commit() {
   git -C "$repo" commit -q -m "$1"
 }
 
-# What setting the kit up leaves once it has merged: a CLAUDE.md holding the
+# What setting the kit up leaves once it is committed: a CLAUDE.md holding the
 # kit's pointer block and this repository's facts, committed on main. Without
 # the kit, the CLAUDE.md holds only the facts.
 adopt() {
