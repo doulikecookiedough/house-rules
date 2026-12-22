@@ -217,8 +217,8 @@ dir=$(new_repo report)
 out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
 check "reports that only house-rules/ changed, and how to undo it" \
   'has "$out" "Nothing outside house-rules/ changed" && has "$out" "delete that folder"'
-check "gives the sentence that starts adoption" \
-  'has "$out" "say: Read house-rules/README.md and gather your bearings"'
+check "gives the sentence that starts setting up, and what setting up adds" \
+  'has "$out" "say: Read house-rules/README.md and gather your bearings" && has "$out" "offer to set the kit up"'
 
 expect_refusal "changes nothing on a second run, and points at update" "$dir" "already has an installed kit; to move it forward, use hrules update"
 

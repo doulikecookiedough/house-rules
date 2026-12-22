@@ -48,7 +48,7 @@ hrules install
 Installed house-rules <version> into <your repository>/house-rules.
 Nothing outside house-rules/ changed, and nothing is committed. To undo the install, delete that folder.
 Next: start an agent session here and say: Read house-rules/README.md and gather your bearings.
-The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch.
+The agent will offer to set the kit up, which adds a pointer to it and your repository's facts to your instruction file.
 ```
 
 `<version>` is the commit of the kit you installed from. `hrules` checks everything before it writes anything, and a refusal says why in one line. It refuses a subfolder of a repository, uncommitted changes, ignore rules that would hide the kit's files, a repository that already has a `house-rules/` folder, and a kit clone that isn't on `main`, so work that hasn't merged never reaches your repository.

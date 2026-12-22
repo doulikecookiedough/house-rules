@@ -205,12 +205,12 @@ install_kit() {
   staging=""
 
   # Say what changed and what comes next. The install only added house-rules/,
-  # so deleting that folder undoes it. Nothing is committed: adopt-kit commits
-  # the kit, and adds the pointer that lets agents find it, on its own branch.
+  # so deleting that folder undoes it. Nothing is committed: setting the kit up
+  # adds the pointer that lets agents find it, and the two are committed together.
   printf '%s\n' "Installed house-rules $version into $target/house-rules."
   printf '%s\n' "Nothing outside house-rules/ changed, and nothing is committed. To undo the install, delete that folder."
   printf '%s\n' "Next: start an agent session here and say: Read house-rules/README.md and gather your bearings."
-  printf '%s\n' "The agent will offer to adopt the kit, which adds the pointer and commits it all on its own branch."
+  printf '%s\n' "The agent will offer to set the kit up, which adds a pointer to it and your repository's facts to your instruction file."
 }
 
 # The commit an installed VERSION names: the hash after its last -g, or the
@@ -321,7 +321,7 @@ update_kit() {
     printf '%s\n' "No commit since $old_version changed the kit's files, so only VERSION moves forward."
   fi
   printf '%s\n' "custom/ and everything outside house-rules/ are unchanged, and nothing is committed. The last commit still holds the old kit."
-  printf '%s\n' "Next: review the diff with your agent, following adopt-kit's Updating the kit, then commit it."
+  printf '%s\n' "Next: review the diff with your agent, then commit it as one change."
 }
 
 case "${1:-}" in
