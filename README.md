@@ -2,7 +2,7 @@
 
 House Rules is a set of conventions for working with a coding agent, from "good morning" to a merged pull request: this page, and five skills that show how the agent answers at each step. The human decides and merges. The agent plans, builds and reviews. The repository remembers, because the agent doesn't: anything that matters is written into an issue, a commit or a pull request, never left in the conversation.
 
-Every piece of work gets a risk zone that decides how much the human approves. Each step of a session has a skill in [`skills/`](house-rules/skills/), holding its procedure and the format of the record it writes, and every skill follows the [guidelines](house-rules/skills/README.md). It works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`.
+Every piece of work gets a risk zone that decides how much the human approves. Each step of a session has a skill in [`skills/`](skills/), holding its procedure and the format of the record it writes, and every skill follows the [guidelines](skills/README.md). It works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`.
 
 ## Getting started
 
@@ -20,9 +20,9 @@ The first time in a project, the agent offers to write down the project's facts,
 
 ## At the start of every session
 
-1. **Before any answer or write, whatever the request, read this page and the [guidelines](house-rules/skills/README.md).**
+1. **Before any answer or write, whatever the request, read this page and the [guidelines](skills/README.md).**
 2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it.
-3. **Before the first write, gather bearings** with [`gather-bearings`](house-rules/skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
+3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
 A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full.
 
@@ -45,11 +45,11 @@ A finding sends the work back to the builder, and only a review with nothing blo
 
 Each step follows its skill: read the skill when its step begins, and write each record in the format it holds.
 
-1. **Good morning.** [`gather-bearings`](house-rules/skills/gather-bearings/SKILL.md) finds where things were left and what has changed, recaps in about five lines, and proposes one next step.
-2. **Decide what to work on.** [`plan-work`](house-rules/skills/plan-work/SKILL.md) shapes new work into a plan and issues, makes an unready issue ready, and triages issues without a zone. A ready issue goes straight to building once the human says start.
-3. **Build.** [`implement-issue`](house-rules/skills/implement-issue/SKILL.md) builds the issue one planned commit at a time, each with its test and the fast checks, as closely with the human as the issue's zone requires.
-4. **Review.** [`review-code`](house-rules/skills/review-code/SKILL.md), run by a different agent, reads the whole branch before its details and ranks each finding P1, P2 or P3. Red work gets a second review, ideally on another model, and the human may ask for one on any work; its findings are answered the same way. After P1 and P2 fixes, the whole branch is reviewed again.
-5. **Open the pull request.** [`open-pr`](house-rules/skills/open-pr/SKILL.md) brings the branch up to date, shows the text for the human's yes, opens it and watches its checks. The human merges.
+1. **Good morning.** [`gather-bearings`](skills/gather-bearings/SKILL.md) finds where things were left and what has changed, recaps in about five lines, and proposes one next step.
+2. **Decide what to work on.** [`plan-work`](skills/plan-work/SKILL.md) shapes new work into a plan and issues, makes an unready issue ready, and triages issues without a zone. A ready issue goes straight to building once the human says start.
+3. **Build.** [`implement-issue`](skills/implement-issue/SKILL.md) builds the issue one planned commit at a time, each with its test and the fast checks, as closely with the human as the issue's zone requires.
+4. **Review.** [`review-code`](skills/review-code/SKILL.md), run by a different agent, reads the whole branch before its details and ranks each finding P1, P2 or P3. Red work gets a second review, ideally on another model, and the human may ask for one on any work; its findings are answered the same way. After P1 and P2 fixes, the whole branch is reviewed again.
+5. **Open the pull request.** [`open-pr`](skills/open-pr/SKILL.md) brings the branch up to date, shows the text for the human's yes, opens it and watches its checks. The human merges.
 6. **End the session.** `gather-bearings` gives the same recap for whoever picks up next, and what they must find goes on the issue and in the commits.
 
 ## Ways of working
@@ -57,10 +57,10 @@ Each step follows its skill: read the skill when its step begins, and write each
 | Mode | Fits | The human approves |
 |---|---|---|
 | **Paired** | red work, and judgement calls the issue can't settle in advance | each step, each commit after seeing its diff, and the text of any issue or pull request before it's created |
-| **Delegated** | work the issue settles | the issue before work starts, the commit plan when its [zone](house-rules/skills/README.md#zones) asks for it, and the pull request's text before it's opened |
+| **Delegated** | work the issue settles | the issue before work starts, the commit plan when its [zone](skills/README.md#zones) asks for it, and the pull request's text before it's opened |
 
 - **Paired to delegated.** Once the hard parts are settled, the human can hand over the rest. The agent writes the decisions made and the work remaining into the issue, the human confirms it, and from then on the agent works from the issue, not the conversation.
-- **Delegated to paired.** When an agent reaches a reason to [ask the human](house-rules/skills/README.md#asking-the-human), work continues paired until the question is settled.
+- **Delegated to paired.** When an agent reaches a reason to [ask the human](skills/README.md#asking-the-human), work continues paired until the question is settled.
 
 Work with no human at either end isn't part of the kit.
 
@@ -72,7 +72,7 @@ A project writes down the facts the skills need about it, in the instruction fil
 - **Releases:** how a change reaches production, such as a merge or a tag.
 - **Checks:** the commands for the fast, full and extended tiers, each with a time budget.
 - **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
-- **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](house-rules/skills/README.md#zones) and why.
+- **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
 The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. A rule specific to the project belongs in its instruction file, never in the kit.
 
@@ -80,13 +80,13 @@ The agent drafts them from the project itself, its remote, history, folders and 
 
 Everything else in the kit follows from these.
 
-1. **Risk decides how much the human approves.** Every issue has a zone, green, yellow or red, and the zone sets whether the human approves each commit, only the plan, or only the result, as [Zones](house-rules/skills/README.md#zones) sets out.
+1. **Risk decides how much the human approves.** Every issue has a zone, green, yellow or red, and the zone sets whether the human approves each commit, only the plan, or only the result, as [Zones](skills/README.md#zones) sets out.
    *Known as: levels of driving automation. Paired work is like a car that helps while the driver supervises every moment; delegated work is like one that drives and hands back control when it meets something it can't handle.*
 2. **Write it down.** An agent remembers nothing between sessions, so the issue's checklist holds the work as it stands now, and the commits and the pull request tell how the work got there. A decision made in conversation is recorded before it is acted on.
    *Known as: stateless processes with a shared store, the pattern that lets web servers scale behind one database.*
 3. **Small, checked steps.** Work moves one commit at a time, each with its tests, and a second agent reviews the whole change before it goes to the human.
    *Known as: maker-checker, or separation of duties.*
-4. **The human owns what can't be undone.** Agents never merge, [release](house-rules/skills/open-pr/SKILL.md#releasing) or approve their own work, and anything that reaches other people waits for a yes.
+4. **The human owns what can't be undone.** Agents never merge, [release](skills/open-pr/SKILL.md#releasing) or approve their own work, and anything that reaches other people waits for a yes.
    *Known as: one-way and two-way doors. A decision that can be walked back is cheap to delegate; one that can't gets a human.*
 5. **Read freely, and orient before writing.** Reading costs nothing, so a request that only reads starts at once. A session gathers its bearings before its first write.
    *Known as: lazy initialization. The costly setup runs on first use, so a request that never writes never pays for it.*
