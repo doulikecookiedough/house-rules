@@ -1,6 +1,6 @@
-# House rules
+# House Rules
 
-House-rules is a small kit of Markdown rules, skills and templates that sets out how coding agents work in your repository. Every piece of work gets a risk zone that decides how much you approve, work moves from a plan to an issue, a build, a second agent's review and a pull request, and you always merge. The kit lives in a `house-rules/` folder in your repository and works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`. Its own [README](house-rules/README.md) is written for agents; this page is for you.
+House Rules is a small kit of Markdown files, a page and five skills, that sets out how coding agents work with you in your repository. Every piece of work gets a risk zone that decides how much you approve, work moves from a plan to an issue, a build, a second agent's review and a pull request, and you always merge. The kit lives in a `house-rules/` folder in your repository and works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`. Its own [README](house-rules/README.md) shows a working session, and its [skills](house-rules/skills/README.md) show how the agent answers at each step; this page gets you started.
 
 ## Five principles
 
@@ -55,11 +55,14 @@ The agent will offer to adopt the kit, which adds the pointer and commits it all
 
 ### Adopt
 
-Start a session with your agent in the repository and say:
+1. **Start a session** with your agent in the repository and say:
 
-> Read house-rules/README.md and gather your bearings.
+   > Read house-rules/README.md and gather your bearings.
 
-The agent finds the kit isn't adopted yet and offers to adopt it. Adopting is always done together with you, on a branch of its own. The agent surveys your repository without changing it, then drafts its own commit areas, risk zones and checks one file at a time for your yes, adds a pointer to the kit at the top of your instruction files, and creates the `zone: green`, `zone: yellow` and `zone: red` labels. The branch goes through review and a pull request like any other change, and once you merge it, every new session starts from the kit.
+2. **Let it set the kit up.** The agent finds the kit isn't set up yet and offers to. It reads your repository without changing it, then drafts a pointer to the kit and your repository's facts for the top of your `AGENTS.md` or `CLAUDE.md`: the base branch, how it releases, its checks, its commit areas and its risky parts. It writes them on your yes. [Setting up](house-rules/README.md#setting-up) shows what goes in.
+3. **Commit the kit and the instruction file together,** as one change. From then on, every new session starts from the kit.
+
+The `zone: green`, `zone: yellow` and `zone: red` labels are created the first time an issue needs one, with your yes.
 
 ### Update
 
@@ -70,17 +73,17 @@ git -C ~/house-rules pull
 hrules update
 ```
 
-It replaces the kit's files, leaves your `custom/` folder alone, lists the kit's commits since your version, and commits nothing. Review the diff with your agent, then commit it.
+It replaces the kit's files, leaves everything outside `house-rules/` alone, lists the kit's commits since your version, and commits nothing. Your repository's facts live in its instruction file, so an update never touches them. Review the diff with your agent, then commit it as one change.
 
 ### Remove
 
 Delete the `house-rules/` folder, and the block between `<!-- house-rules:start -->` and `<!-- house-rules:end -->` in your instruction files. The zone labels can stay or go.
 
-## A day with house-rules
+## A day with House Rules
 
 One working day on an invoicing app, from the first message to a merged pull request.
 
-1. **You:** "Good morning." The agent reads the kit's README and your profile, then gathers its bearings: the work's issue, the branch, open pull requests and their checks. It recaps where things stand in about five lines, proposes the next step, and waits for your go.
+1. **You:** "Good morning." The agent reads the kit's README and its guidelines, then gathers its bearings: the work's issue, the branch, open pull requests and their checks. It recaps where things stand in about five lines, proposes the next step, and waits for your go.
 2. **You:** "Customers want to download their invoices as PDFs." The agent plans the work with `plan-work`. It reads the invoice code and shows a plan with two slices, both yellow because they change pages people rely on, together with the text of a parent issue and two slice issues, and one decision for you: can a cancelled invoice be downloaded? It recommends no. You agree, and on that one yes it creates them as #30, #31 and #32.
 3. **You:** "Start on #31." It's yellow, so the agent shows its commit plan first: three commits, each with its tests. On your yes it branches and builds one commit at a time, running the fast checks before each commit.
 4. **A second agent reviews it** with `review-code`, given only the issue and the branch, never the builder's reasoning. It finds a missing test for an invoice long enough to need a second page. The builder adds it, and the whole branch is reviewed again.
@@ -92,4 +95,4 @@ Red work, such as a change to how a payment is recorded, runs the same way, pair
 
 ## License
 
-House-rules is licensed under [MIT No Attribution](LICENSE): anyone may use, change and share it, and a copy installed in a repository carries no notice.
+House Rules is licensed under [MIT No Attribution](LICENSE): anyone may use, change and share it, and a copy installed in a repository carries no notice.
