@@ -164,10 +164,9 @@ dir=$(new_repo clean)
 head_before=$(git -C "$dir" rev-parse HEAD)
 check "installs into a clean repository" '"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1'
 
-expected=$(git -C "$kit" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/' | sort)
+expected=$(git -C "$kit" ls-tree -r --name-only HEAD house-rules | sort)
 copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
 check "copies every committed kit file, and nothing else" '[ "$copied" = "$expected" ]'
-check "leaves custom/ behind" '[ ! -e "$dir/house-rules/custom" ]'
 check "writes VERSION from git describe" \
   '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always --long --abbrev=40)" ]'
 check "leaves no temporary folder behind" \

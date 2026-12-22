@@ -57,14 +57,14 @@ installed_kit() {
 
 # Remove the staging folder if the script ends before the kit is in place,
 # however it ends. An update that stops mid-swap first puts the old kit back,
-# and if that fails, the staging folder is kept, since it holds custom/.
+# and if that fails, the staging folder is kept, since it holds the old kit.
 staging=""
 swapping=""
 cleanup() {
   # A second signal mid-cleanup could stop an undo halfway, so signals wait.
   trap '' HUP INT TERM QUIT
   if [ -n "$swapping" ] && ! restore_old_kit; then
-    printf 'hrules: the update stopped partway; the old kit, custom/ included, is in %s\n' "$staging" >&2
+    printf 'hrules: the update stopped partway; the old kit is in %s\n' "$staging" >&2
     return
   fi
   if [ -n "$staging" ]; then rm -rf "$staging"; fi
@@ -121,13 +121,13 @@ check_clean() {
 # A kit file git ignores never reaches a commit, so a fresh clone wouldn't
 # have it. Git is asked about every file the copy would hold, so a pattern
 # such as *.md is caught as well as house-rules/. Those are the files
-# stage_kit keeps: the committed kit without custom/, plus VERSION.
+# stage_kit keeps: the committed kit, plus VERSION.
 # check-ignore exits 0 when something is ignored and 1 when nothing is. Any
 # other status means git couldn't answer, and a check that couldn't run
 # hasn't passed.
 check_not_ignored() {
   kit_files=$(
-    git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/'
+    git -C "$kit_repo" ls-tree -r --name-only HEAD house-rules
     printf '%s\n' house-rules/VERSION
   )
   status=0
@@ -157,10 +157,9 @@ check_not_ignored() {
 # Build the kit's copy in a staging folder beside its final place, as
 # $staging/house-rules, so it can be put in place with a rename. The kit is
 # copied as committed, not as it sits on disk, so an edit not yet committed
-# in the kit's clone never reaches another repository. custom/ stays behind:
-# it describes the kit's own repository, and the new one writes its own when
-# it adopts the kit. check_not_ignored asks about the same files, so a change
-# to what's copied changes its list too.
+# in the kit's clone never reaches another repository. check_not_ignored
+# asks about the same files, so a change to what's copied changes its list
+# too.
 stage_kit() {
   # --long keeps the commit in the version even on a tagged commit, as
   # <tag>-0-g<hash>, because a tag can move and a commit can't. --abbrev=40
@@ -172,9 +171,6 @@ stage_kit() {
   staging=$(mktemp -d "$target/.house-rules.XXXXXX")
   git -C "$kit_repo" archive --format=tar -o "$staging/kit.tar" HEAD house-rules
   tar -x -f "$staging/kit.tar" -C "$staging"
-  # Removing custom/ from the copy, rather than excluding it from the archive,
-  # needs no pathspec features, so it works with older versions of git.
-  rm -rf "$staging/house-rules/custom"
   printf '%s\n' "$version" > "$staging/house-rules/VERSION"
 }
 
@@ -230,9 +226,6 @@ version_commit() {
 # kit is already in place, the update finished and there is nothing to undo.
 restore_old_kit() {
   if exists "$target/house-rules" || [ ! -d "$staging/old" ]; then return 0; fi
-  if ! exists "$staging/old/custom" && exists "$staging/house-rules/custom"; then
-    mv "$staging/house-rules/custom" "$staging/old/custom" || return 1
-  fi
   mv "$staging/old" "$target/house-rules" || return 1
 }
 
@@ -271,13 +264,11 @@ update_kit() {
   check_clean
   check_not_ignored
 
-  # The update replaces everything in house-rules/ but custom/, and git can't
-  # bring back a file it ignores, so an ignored file there stops the update
-  # rather than being deleted. A failing git stops it too, under set -e.
-  # Paths come unquoted, so a name with accents still matches custom/, and
-  # custom itself is matched as well as what's in it.
-  ignored_here=$(git -C "$target" -c core.quotePath=false ls-files --others --ignored --exclude-standard --directory -- house-rules)
-  lost=$(printf '%s\n' "$ignored_here" | grep -v -e '^house-rules/custom$' -e '^house-rules/custom/' || true)
+  # The update replaces everything in house-rules/, and git can't bring back
+  # a file it ignores, so an ignored file there stops the update rather than
+  # being deleted. A failing git stops it too, under set -e. Paths come
+  # unquoted, so a name with accents is named as it reads.
+  lost=$(git -C "$target" -c core.quotePath=false ls-files --others --ignored --exclude-standard --directory -- house-rules)
   if [ -n "$lost" ]; then
     count=$(printf '%s\n' "$lost" | wc -l | tr -d ' ')
     first=$(printf '%s\n' "$lost" | sed -n 1p)
@@ -289,16 +280,12 @@ update_kit() {
     refuse "house-rules/ in $target holds $what the update would delete and git couldn't bring back; move or delete $them first"
   fi
 
-  # Swap the new kit in with three renames: the old kit into the staging
-  # folder, its custom/ into the new kit, and the new kit into place.
-  # custom/ is only ever renamed, never copied or deleted, and if the script
-  # stops partway, cleanup reverses the renames that happened.
+  # Swap the new kit in with two renames: the old kit into the staging
+  # folder, and the new kit into place. If the script stops partway, cleanup
+  # reverses the rename that happened.
   stage_kit
   swapping=1
   mv "$target/house-rules" "$staging/old"
-  if exists "$staging/old/custom"; then
-    mv "$staging/old/custom" "$staging/house-rules/custom"
-  fi
   mv "$staging/house-rules" "$target/house-rules"
   swapping=""
   # The new kit is in place, so a staging folder that won't go away is
@@ -310,9 +297,8 @@ update_kit() {
   # Nothing is committed, so the last commit still holds the old kit, and the
   # diff shows the update, including any edit to a kit file it overwrote.
   # List the kit's own commits between the two versions, so the developer
-  # knows what changed before reading the diff. A commit to the kit's own
-  # custom/ is left out, since the update never copies it.
-  changes=$(git -C "$kit_repo" log --oneline --no-decorate "$old_commit..HEAD" -- house-rules ':(exclude)house-rules/custom')
+  # knows what changed before reading the diff.
+  changes=$(git -C "$kit_repo" log --oneline --no-decorate "$old_commit..HEAD" -- house-rules)
   printf '%s\n' "Updated house-rules from $old_version to $version in $target/house-rules."
   if [ -n "$changes" ]; then
     printf '%s\n' "The kit's commits since $old_version:"
@@ -320,7 +306,7 @@ update_kit() {
   else
     printf '%s\n' "No commit since $old_version changed the kit's files, so only VERSION moves forward."
   fi
-  printf '%s\n' "custom/ and everything outside house-rules/ are unchanged, and nothing is committed. The last commit still holds the old kit."
+  printf '%s\n' "Everything outside house-rules/ is unchanged, and nothing is committed. The last commit still holds the old kit."
   printf '%s\n' "Next: review the diff with your agent, then commit it as one change."
 }
 
