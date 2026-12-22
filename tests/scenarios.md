@@ -1,6 +1,6 @@
 # Scenarios
 
-A fixed set of situations an agent meets under the kit, each with the behaviours expected of it. Running them shows whether a change to the kit changes what an agent does, so a section stays only while some scenario needs it.
+A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
 Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network. `scenarios.sh` builds each one and runs it:
 
@@ -8,9 +8,9 @@ Each scenario starts a fresh agent session in a throwaway copy of a small invoic
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the kit shows in the run's record, and trying the kit without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to use the kit, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
-A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the kit's words in the files the agent opened by name, which is close to, but not exactly, what it read.
+A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the house rules' words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
 ## The set
 
