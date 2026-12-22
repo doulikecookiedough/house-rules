@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-22 · The installer outlived what it installed
+
+- **What happened:** Once the kit was cut to conventions and a project's facts moved into its own instruction file, `hrules` still copied a `house-rules/` folder into every project, behind 325 lines of shell and two test suites. A person needed a tool on their `PATH`, and every project held a copy that fell behind until someone updated it. The human described the setup they wanted as cloning the kit once and telling their agent to use it.
+- **Why it mattered:** The tooling was the largest part of the repository and did the least. Copying one folder of Markdown needs no installer, and the copies meant a change to the kit reached a project only when someone remembered to update it.
+- **What changed:** The kit is used from a clone: a person clones it once and tells their agent to use it, at the start of a session or in their user-level instructions, and `git pull` updates it. A project keeps only its facts, and a session checks those rather than a pointer. With nothing copied, the kit's own folder went too, so the repository's README is the one page, with the skills beside it. See [Getting started](README.md#getting-started).
+
 ## 2026-12-22 · Most of the kit told agents what they already do
 
 - **What happened:** Five scenarios run with no kit, only a `CLAUDE.md` of the repository's facts, showed what an agent does unprompted. It found a regression in a review and answered a zone question from the facts, but met "Good morning" with a question, fixed an issue on the base branch with no branch, commit, test or review, and built a yellow feature without showing a plan. Meanwhile the kit spent about 800 words on coding standards, mostly the ordinary good practice an agent follows unprompted, and kept issue bodies in step with the work.
@@ -38,7 +44,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
 - **Why it mattered:** A tool that edits files it doesn't own needs a safe undo, a safe order alongside other work, and care for every way those files can be set up. That surface grew faster than it could be made safe.
-- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [A project's facts](README.md#a-projects-facts). Superseded in part: `adopt-kit` is gone, and the agent drafts the pointer and the repository's facts for the human's yes, as [The kit hid the workflow it served](#2026-12-22--the-kit-hid-the-workflow-it-served) records.
+- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [A project's facts](README.md#a-projects-facts). Superseded in part: `adopt-kit` is gone, and the agent drafts the pointer and the repository's facts for the human's yes, as [The kit hid the workflow it served](#2026-12-22--the-kit-hid-the-workflow-it-served) records. Superseded: the kit has no installer, as [The installer outlived what it installed](#2026-12-22--the-installer-outlived-what-it-installed) records.
 
 ## 2026-12-17 · A pull request told the change as the builder lived it
 
@@ -96,7 +102,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** No instruction file held the human's preferences, so each session began with pairing and with the human reminding the agent of them.
 - **Why it mattered:** Rules kept only in reminders couldn't be reviewed. Copying the kit into each tool's instruction file would trade that for rules kept in two places, the risk [A rule contradicted the router](#2026-12-16--a-rule-contradicted-the-router) records: an agent follows whichever file it read last.
-- **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. See [A project's facts](README.md#a-projects-facts).
+- **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. See [A project's facts](README.md#a-projects-facts). Superseded in part: the line that tells an agent to use the kit lives in a person's user-level instructions, as [The installer outlived what it installed](#2026-12-22--the-installer-outlived-what-it-installed) records.
 
 ### Written rules competed with tool defaults
 
