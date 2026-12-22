@@ -72,7 +72,7 @@ adopt() {
   mkdir -p "$repo/house-rules/custom"
   cp "$fixtures/custom/"*.md "$repo/house-rules/custom/"
   sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
-    "$repo/house-rules/skills/adopt-kit/SKILL.md" > "$repo/CLAUDE.md"
+    "$repo/house-rules/README.md" > "$repo/CLAUDE.md"
   [ -s "$repo/CLAUDE.md" ]
   commit "house-rules: adopt house-rules"
   git -C "$repo" push -q origin main

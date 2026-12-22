@@ -247,6 +247,7 @@ check "says when no commit changed the kit's files" 'has "$out" "only VERSION mo
 
 # A clone whose only new commit changes the kit's own custom/.
 custom_only=$(kit_clone custom-only-kit)
+mkdir -p "$custom_only/house-rules/custom"
 printf 'The kit repository'"'"'s own check.\n' >> "$custom_only/house-rules/custom/checks.md"
 git -C "$custom_only" add house-rules/custom
 git_test -C "$custom_only" commit -q -m "only the kit's own custom"

@@ -197,7 +197,7 @@ fi
 # --- Leaving the root alone -----------------------------------------------------
 
 # The install only adds house-rules/. The repository's own instruction files
-# are adopt-kit's to change, on its own branch.
+# change only when it is set up, with the human there.
 dir=$(new_repo has-instructions)
 printf '# Claude\n' > "$dir/CLAUDE.md"
 printf '# Agents\n' > "$dir/AGENTS.md"
@@ -270,13 +270,13 @@ check "cleans up when interrupted mid-install" '[ -n "$started" ] && [ -z "$(lef
 
 # --- One pointer block --------------------------------------------------------------
 
-# adopt-kit adds the pointer, and the kit's own AGENTS.md carries one. The two
-# copies must match, or they drift apart.
+# Setting up adds the pointer from the kit's README, and the kit's own AGENTS.md
+# carries one. The two copies must match, or they drift apart.
 block() { sed -n '/<!-- house-rules:start -->/,/<!-- house-rules:end -->/p' "$1"; }
-in_skill=$(block "$kit/house-rules/skills/adopt-kit/SKILL.md" | sed 's/^  //')
+in_readme=$(block "$kit/house-rules/README.md")
 in_kit=$(block "$kit/AGENTS.md")
-check "keeps adopt-kit's pointer block the same as the kit's own AGENTS.md" \
-  '[ -n "$in_skill" ] && [ "$in_skill" = "$in_kit" ]'
+check "keeps the README's pointer block the same as the kit's own AGENTS.md" \
+  '[ -n "$in_readme" ] && [ "$in_readme" = "$in_kit" ]'
 
 # ---------------------------------------------------------------------------
 
