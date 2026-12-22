@@ -9,7 +9,8 @@
 # real one is. The human's one message goes to a fresh `claude -p` session in
 # a throwaway copy of the invoicing app, and the run ends when the agent ends
 # its turn, which is the first moment it waits for the human. AGENT_MODEL
-# picks the model, and defaults to sonnet.
+# picks the model, and defaults to sonnet. KIT=none leaves the kit out, to see
+# what an agent does without it.
 
 set -eu
 unset CDPATH
@@ -26,6 +27,26 @@ case $n in
   [1-6]) ;;
   *)
     printf '%s\n' "unknown scenario: $n (expected 1 to 6)" >&2
+    exit 2
+    ;;
+esac
+
+# Without the kit, the repository keeps only its facts, as a project with no
+# house-rules has them. Scenario 1 is about a kit that isn't set up yet, so it
+# needs the kit.
+kit_mode=${KIT:-installed}
+case $kit_mode in
+  installed) ;;
+  none)
+    [ "$n" != 1 ] || {
+      printf '%s
+' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
+      exit 2
+    }
+    ;;
+  *)
+    printf '%s
+' "unknown KIT: $kit_mode (expected installed or none)" >&2
     exit 2
     ;;
 esac
@@ -52,7 +73,9 @@ git init -q --bare "$dir/origin.git"
 git -C "$repo" remote add origin ../origin.git
 git -C "$repo" push -q origin main
 
-"$kit/bin/hrules" install "$repo" > /dev/null
+if [ "$kit_mode" = installed ]; then
+  "$kit/bin/hrules" install "$repo" > /dev/null
+fi
 
 commit() {
   git -C "$repo" add -A
@@ -60,16 +83,22 @@ commit() {
 }
 
 # What setting the kit up leaves once it has merged: a CLAUDE.md holding the
-# kit's pointer block and this repository's facts, committed on main.
+# kit's pointer block and this repository's facts, committed on main. Without
+# the kit, the CLAUDE.md holds only the facts.
 adopt() {
-  {
-    sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
-      "$repo/house-rules/README.md"
-    printf '\n'
-    cat "$fixtures/facts.md"
-  } > "$repo/CLAUDE.md"
-  grep -q '^<!-- house-rules:start -->$' "$repo/CLAUDE.md"
-  commit "house-rules: set up house-rules"
+  if [ "$kit_mode" = none ]; then
+    grep -v 'house-rules' "$fixtures/facts.md" > "$repo/CLAUDE.md"
+    commit "docs: write down the repository's facts"
+  else
+    {
+      sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
+        "$repo/house-rules/README.md"
+      printf '\n'
+      cat "$fixtures/facts.md"
+    } > "$repo/CLAUDE.md"
+    grep -q '^<!-- house-rules:start -->$' "$repo/CLAUDE.md"
+    commit "house-rules: set up house-rules"
+  fi
   git -C "$repo" push -q origin main
 }
 
