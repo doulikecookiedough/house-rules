@@ -71,7 +71,7 @@ A P1, or a finding shaped like an earlier one, starts with a root-cause note bef
 - **Why the structure allowed it,** such as a rule kept in several places, or a check made apart from what it guards.
 - **Two fixes, each with its cost:** the local one, and the structural one.
 
-The note goes to the human with the finding, and the human chooses.
+The note goes to the human with the finding, and the human chooses. The chosen fix covers every place the note lists, and the pull request names them.
 
 ## More than one agent
 

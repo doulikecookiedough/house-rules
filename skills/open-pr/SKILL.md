@@ -35,7 +35,7 @@ The test: someone a year from now, with only the pull request and its issue, can
 Closes #<issue>.
 ```
 
-What surfaced while building and changed the work, a P1 found in review, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
+What surfaced while building and changed the work, a P1 found in review, with the places its fix covers, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
 
 ```markdown
 Feature-31: Add Invoice PDF Downloads
