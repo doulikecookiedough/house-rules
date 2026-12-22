@@ -14,3 +14,4 @@ Nothing in this repository is red: it holds no records, money or access.
 | `custom/` | Yellow | Changes this repository's own rules |
 | `README.md` and `CONTRIBUTING.md` at the repository root | Green | Written for people; no agent acts on them |
 | `LESSONS.md` | Green | Records history; no agent acts on it |
+| `LICENSE` | Yellow | Sets what everyone who copies the kit may do |
