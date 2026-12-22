@@ -15,3 +15,5 @@ This repository follows its own kit, so a change is built the way the kit descri
 Before every commit, the fast checks in [`custom/checks.md`](house-rules/custom/checks.md) pass.
 
 The maintainer reviews every pull request and merges it.
+
+A contribution is accepted under the kit's own license, [MIT No Attribution](LICENSE).
