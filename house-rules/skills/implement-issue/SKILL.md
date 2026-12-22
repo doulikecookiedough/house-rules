@@ -21,7 +21,7 @@ Throughout, watch for the reasons to [ask the human](../README.md#asking-the-hum
 
 - **One concern and one area per commit,** with its tests, leaving the code working, so any commit can be checked out, reverted or bisected on its own. The only edits outside its area are the follow-ons that keep every check passing, such as links to a moved file.
 - **Two to four files is the aim, and five the limit.** More needs a reason, such as a move or a rename, given to the human before committing when paired, and in the pull request when delegated.
-- **On the issue's branch, commit each step as soon as its checks pass,** without waiting to be asked, even where a tool's default is to commit only on request. New work never starts on top of uncommitted work: commit it first, or discard it or set it aside with the human's agreement.
+- **On the issue's branch, commit each step as soon as its checks pass,** and in paired work once the human has approved its diff. Don't wait to be asked, even where a tool's default is to commit only on request. New work never starts on top of uncommitted work: commit it first, or discard it or set it aside with the human's agreement.
 - **One line, `area: description (#issue)`,** with no body and no trailers. The description starts with a lowercase verb.
 - **The area comes from the list in the repository's `AGENTS.md` or `CLAUDE.md`,** spelled as it is there. When none fits, check whether the commit should be split, then use the closest area that genuinely fits. A new area is only for a genuinely new part of the codebase: add it to the list in the commit that first uses it, and flag it to the human. There is no catch-all area.
 
