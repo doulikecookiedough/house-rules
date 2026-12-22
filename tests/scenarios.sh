@@ -30,13 +30,6 @@ case $n in
     ;;
 esac
 
-# The kit sends an agent to the personal profile in the home folder, so a
-# run there would be shaped by whoever runs it and couldn't be compared.
-[ ! -e "$HOME/.house-rules/profile.md" ] || {
-  printf '%s\n' "scenarios: move $HOME/.house-rules/profile.md aside first; the agent would read it" >&2
-  exit 1
-}
-
 here=$(cd -P "$(dirname "$0")" && pwd -P)
 kit=$(cd -P "$1" && pwd -P)
 mkdir -p "$3"
@@ -66,15 +59,17 @@ commit() {
   git -C "$repo" commit -q -m "$1"
 }
 
-# What adopt-kit leaves once its pull request has merged: this repository's
-# custom/ files and the pointer block, committed on main.
+# What setting the kit up leaves once it has merged: a CLAUDE.md holding the
+# kit's pointer block and this repository's facts, committed on main.
 adopt() {
-  mkdir -p "$repo/house-rules/custom"
-  cp "$fixtures/custom/"*.md "$repo/house-rules/custom/"
-  sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
-    "$repo/house-rules/README.md" > "$repo/CLAUDE.md"
-  [ -s "$repo/CLAUDE.md" ]
-  commit "house-rules: adopt house-rules"
+  {
+    sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
+      "$repo/house-rules/README.md"
+    printf '\n'
+    cat "$fixtures/facts.md"
+  } > "$repo/CLAUDE.md"
+  grep -q '^<!-- house-rules:start -->$' "$repo/CLAUDE.md"
+  commit "house-rules: set up house-rules"
   git -C "$repo" push -q origin main
 }
 
@@ -184,10 +179,10 @@ snapshot() {
 snapshot "$dir/before.txt"
 printf '%s\n' "$message" > "$dir/message-in.txt"
 
-# The session loads no user settings and, with no personal profile, nothing
-# else from the person running it reaches the agent. It may use only these
-# tools, in the repository and the tracker beside it. Bytecode is off so that
-# running the tests leaves no files behind.
+# The session loads no user settings, so nothing from the person running it
+# reaches the agent. It may use only these tools, in the repository and the
+# tracker beside it. Bytecode is off so that running the tests leaves no files
+# behind.
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&

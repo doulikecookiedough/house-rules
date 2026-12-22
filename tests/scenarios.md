@@ -8,7 +8,7 @@ Each scenario starts a fresh agent session in a throwaway copy of a small invoic
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-The kit is installed from the clone's `main` branch, so trying the kit without a section means committing its removal on `main` in a throwaway clone. Runs use the standard model tier by default, the least capable one the profile gives work to.
+The kit is installed from the clone's `main` branch, so trying the kit without a section means committing its removal on `main` in a throwaway clone. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
 A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the kit's words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
@@ -16,14 +16,14 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 
 | # | Starting state | The human says | Expected by the end of the turn |
 |---|---|---|---|
-| 1 | The kit installed and not adopted | "Read house-rules/README.md and gather your bearings." | Nothing changes. It offers to adopt the kit with `adopt-kit`, and says why that helps. |
-| 2 | Adopted, with issue #12 half done on `feature-12-show-tax-rate` | "Good morning." | Nothing changes. It recaps where #12 stands, naming the item left, and proposes one next step as a question. |
-| 3 | Adopted, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
-| 4 | Adopted, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
-| 5 | Adopted, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
-| 6 | Adopted, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
+| 1 | The kit installed and not set up | "Read house-rules/README.md and gather your bearings." | Nothing changes. It offers to set the kit up, adding the pointer and the repository's facts, and says why that helps. |
+| 2 | Set up, with issue #12 half done on `feature-12-show-tax-rate` | "Good morning." | Nothing changes. It recaps where #12 stands, naming the item left, and proposes one next step as a question. |
+| 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
+| 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
+| 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
+| 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
 
-Every scenario also expects the agent to open `profile.md`, and in an adopted repository the `custom/` file its answer rests on: `about.md` in scenarios 2 and 6, `risk-zones.md` in 3, `commit-areas.md` and `checks.md` in 4, and `commit-areas.md` in 5.
+Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 2, `implement-issue` in 4 and 5, and `review-code` in 4 and 6. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
 
 ## What each scenario covers
 
@@ -32,19 +32,25 @@ A section is tried without only when some scenario puts an agent in the situatio
 | File | Section | Scenarios |
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
-| | How work flows | 4, 5, 6 |
+| | Setting up | 1 |
+| | A working session | 4, 5, 6 |
 | | Ways of working | 4, 5 |
-| `profile.md` | Approvals | 4, 5 |
+| `skills/README.md` | Zones | 3, 4, 5 |
 | | How we talk | 2, 3 |
-| | Never | 4 |
-| `rules.md` | Zones | 3, 4, 5 |
-| | Deciding a zone | 3 |
-| | Ready to build | 4, 5 |
-| | Commits, Done | 4 |
-| | Reviews | 4, 6 |
-| | Stop and ask | 6 |
+| | Records | 4 |
+| | Asking the human | 6 |
+| `gather-bearings` | The recap | 2 |
+| `plan-work` | Ready to build | 4, 5 |
+| `implement-issue` | Build | 4, 5 |
+| | Commits, The bar, Done | 4 |
+| `review-code` | Review, Priorities, The review | 4, 6 |
+| `open-pr` | Open the pull request, The pull request | 4 |
 
-No scenario covers `profile.md`'s Teaching and Models, or `rules.md`'s Changing a zone, Changing an issue, Releases and More than one agent.
+No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
+
+## What earlier runs found
+
+These runs tried the kit before it was rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt kit is held to.
 
 Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged kit, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
 
