@@ -42,8 +42,8 @@ Delegated work starts only from an issue that is ready. Paired work can start so
 
 ### Changing an issue
 
-- **The body is the current truth.** When the work, a decision or the zone changes, the body is edited to match, so it can always be read on its own.
-- **No comment records the change.** The commits and the pull request tell how the work got there, and the tracker keeps the body's earlier versions.
+- **Once an issue is ready, its story stays as first written,** and the checklist is what changes: a piece of work added or changed is edited into it, worded as decided and with its reason, and a dropped one comes out as "Nothing is dropped unnoticed" says. Where the two differ, the checklist is the work. The Zone line follows [Changing a zone](#changing-a-zone).
+- **How the work changed goes in the pull request,** with the decisions along the way and their outcomes, and the commits hold the detail. No comment records a change, and the tracker keeps the body's earlier versions.
 - **Nothing is dropped unnoticed.** Before a body is replaced, compare it with the old one and name anything left out, with its reason, for the human to confirm.
 
 ## Commits
