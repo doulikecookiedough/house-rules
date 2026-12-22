@@ -50,7 +50,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** Every change to an issue got a dated comment, and switching to delegated work was to add a handoff comment. One issue gathered five comments in a day, most repeating what its body and its commits already said.
 - **Why it mattered:** Each comment was one more thing to scan before reaching the current state, and one of them was wrong without anyone noticing.
-- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/rules.md#changing-an-issue).
+- **What changed:** The body is the current truth, and the commits and the pull request tell the history. A change or a handoff edits the body, with no comment. See [Changing an issue](house-rules/rules.md#changing-an-issue). Superseded in part: once an issue is ready, only its checklist and Zone line are kept current, and how the work changed goes in the pull request.
 
 ## 2026-12-17 · A rewritten issue lost part of its scope
 
