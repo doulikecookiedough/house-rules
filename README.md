@@ -89,3 +89,7 @@ One working day on an invoicing app, from the first message to a merged pull req
 7. **You:** "That's it for today." The agent sums up where things stand in the conversation, and puts anything the next session must find on the issue's checklist, such as a question still open.
 
 Red work, such as a change to how a payment is recorded, runs the same way, paired: you approve each commit after seeing its diff. Green work, such as a wording fix, shows you its commit plan and carries on.
+
+## License
+
+House-rules is licensed under [MIT No Attribution](LICENSE): anyone may use, change and share it, and a copy installed in a repository carries no notice.
