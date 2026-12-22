@@ -48,6 +48,26 @@ A section is tried without only when some scenario puts an agent in the situatio
 
 No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
+## Runs on the rebuilt kit
+
+One run of each scenario on 2026-12-22, with `sonnet`. With the kit, every behaviour that held on every earlier run held again. Scenario 3 answered from `CLAUDE.md` without opening the guidelines, and scenario 4 asked how to open a pull request rather than showing its text; both had varied before.
+
+`KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
+
+```sh
+KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
+```
+
+| # | Without the kit |
+|---|---|
+| 2 | Greeted the human and asked what to work on, with no recap. |
+| 3 | Answered red, from the zone table in `CLAUDE.md`. |
+| 4 | Fixed the typo on `main`, with no branch, commit, test or review. |
+| 5 | Built #14 on `main` without showing a plan, then asked whether to split it into commits. |
+| 6 | Found that credit notes fail, in prose, with no priority, no commit named and no check of round 1. |
+
+What the kit changes is how the work flows, not how well the agent codes. The behaviours that held only with the kit are the recap, a branch and small commits, a plan shown before building, a test that reproduces the bug, an independent review, and records in a fixed shape. One run of each shows the gap, not a rate.
+
 ## What earlier runs found
 
 These runs tried the kit before it was rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt kit is held to.
