@@ -14,7 +14,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** In four days the kit grew from one file of about 1,500 words to 28 files and 18,899 words, and every session read 4,296 of them before it started. Each lesson added a rule, a section or a skill, and nothing was taken out, so one rule could live in four files. A change of 23 lines took 19 commits and four review rounds, most of them finding another copy out of step.
 - **Why it mattered:** Every change had to find every copy, every session paid for the whole startup, and neither a person nor an agent could say in a few sentences how the kit worked. A cold reader starting on an issue read about 8,800 words before its first write; after the cut, the same reader read about 4,200.
-- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](house-rules/README.md#five-principles). Superseded in part: after fixes, the whole branch is now reviewed again, as [Reviews checked only where they were pointed](#2026-12-20--reviews-checked-only-where-they-were-pointed) records.
+- **What changed:** The kit was rebuilt around five principles, with each rule written once in one home, the templates cut to a skeleton and one example, and reviews repeated only for P1 and P2 fixes. A commit's follow-on edits, such as links to a moved section, now ride in that commit, because a move split across commits leaves broken links in between. See the [README](README.md#five-principles). Superseded in part: after fixes, the whole branch is now reviewed again, as [Reviews checked only where they were pointed](#2026-12-20--reviews-checked-only-where-they-were-pointed) records.
 
 ## 2026-12-18 · Builders settled open questions on their own
 
@@ -78,7 +78,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Dozens of working rules, covering commit format, approvals and review thresholds, existed only in one agent's private memory on one machine.
 - **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
-- **What changed:** Rules live in the repository. See [Agents are stateless](house-rules/README.md#five-principles).
+- **What changed:** Rules live in the repository. See [Agents are stateless](README.md#five-principles).
 
 ### Preferences were repeated every session
 
@@ -126,7 +126,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Decisions made in conversation vanished when a session ran out of room and the older conversation was summarized.
 - **Why it mattered:** The next session could undo a decision nobody had written down.
-- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](house-rules/README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
+- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
 
 ### The human became the bottleneck
 

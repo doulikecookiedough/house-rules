@@ -16,6 +16,6 @@ These are the commit areas for the house-rules repository. A repository that cop
 | `skills` | `skills/` |
 | `standards` | `standards.md` |
 | `templates` | `templates.md` |
-| `tests` | `tests/` at the repository root: the tests for `bin/` |
+| `tests` | `tests/` at the repository root: the tests for `bin/` and the kit's scenarios |
 
 Older history also uses spellings this list retires: `project`, now `custom`; `profiles`, now `profile`; and `docs` and `collaboration`, for a file since folded into `router`, `rules` and `profile`.
