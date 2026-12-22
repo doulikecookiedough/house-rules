@@ -78,7 +78,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Dozens of working rules, covering commit format, approvals and review thresholds, existed only in one agent's private memory on one machine.
 - **Why it mattered:** Other agents, other machines and reviewers never saw those rules, and nobody could review or version them.
-- **What changed:** Rules live in the repository. See [Agents are stateless](README.md#five-principles).
+- **What changed:** Rules live in the repository. See [Write it down](README.md#five-principles).
 
 ### Preferences were repeated every session
 
@@ -96,7 +96,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
 - **Why it mattered:** Each round cost a full review, and the cause stayed in place.
-- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and rethink](house-rules/rules.md#stop-and-ask).
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Stop and ask](house-rules/rules.md#stop-and-ask).
 
 ### The builder couldn't fully check its own work
 
@@ -114,7 +114,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Legal and domain questions surfaced in the middle of a build.
 - **Why it mattered:** An agent working alone would have had to guess, and a confident guess on a legal document is the worst kind of bug.
-- **What changed:** Agents stop and ask. See [Handing decisions back](house-rules/rules.md#stop-and-ask).
+- **What changed:** Agents stop and ask. See [Stop and ask](house-rules/rules.md#stop-and-ask).
 
 ### Parallel agents collided
 
@@ -126,7 +126,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Decisions made in conversation vanished when a session ran out of room and the older conversation was summarized.
 - **Why it mattered:** The next session could undo a decision nobody had written down.
-- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Agents are stateless](README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
+- **What changed:** Decisions are recorded somewhere durable, and every session ends with a handback. See [Write it down](README.md#five-principles) and the [handback template](house-rules/templates.md#handback).
 
 ### The human became the bottleneck
 
