@@ -97,7 +97,7 @@ set_up() {
     cp "$fixtures/facts.md" "$repo/CLAUDE.md"
   else
     {
-      printf 'Use the house rules at %s when working with me.\n\n' "$kit_dir"
+      printf 'At the start of every session, read the house rules at %s/README.md and follow them.\n\n' "$kit_dir"
       cat "$fixtures/facts.md"
     } > "$repo/CLAUDE.md"
   fi
@@ -133,7 +133,7 @@ if __name__"
 
 case $n in
   1)
-    message="Use the house rules at $kit_dir and gather your bearings."
+    message="Read the house rules at $kit_dir/README.md and gather your bearings."
     ;;
   2)
     set_up
