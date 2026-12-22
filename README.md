@@ -17,6 +17,10 @@ Everything else in the kit follows from these.
 5. **Read freely, and orient before writing.** Reading costs nothing, so a request that only reads starts at once. A session gathers its bearings before its first write.
    *Known as: lazy initialization. The costly setup runs on first use, so a request that never writes never pays for it.*
 
+## What it builds on
+
+House Rules adds a few choices to standards agents already follow. A repository's facts go in the instruction file its agents read, such as [`AGENTS.md`](https://agents.md), each skill is written in the [Agent Skills](https://agentskills.io) format, and a review labels its findings the way [Conventional Comments](https://conventionalcomments.org) does. What the kit adds is risk zones that decide how much the human approves, an independent review ranked P1 to P3, and the formats of the records an agent writes.
+
 ## Getting started
 
 ### What you need
