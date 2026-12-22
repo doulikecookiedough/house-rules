@@ -54,7 +54,7 @@ Closes #31.
 
 ## Releasing
 
-The repository's `AGENTS.md` or `CLAUDE.md` says how it releases. The step that ships to production, a merge or a tag, is the human's, and it is the release. Before it, the agent drafts the release pull request and the notes for one yes, which covers opening the pull request, tagging and publishing the notes once the human has shipped, bringing the base level with production, and listing the After deploy steps.
+The project's `AGENTS.md` or `CLAUDE.md` says how it releases. The step that ships to production, a merge or a tag, is the human's, and it is the release. Before it, the agent drafts the release pull request and the notes for one yes, which covers opening the pull request, tagging and publishing the notes once the human has shipped, bringing the base level with production, and listing the After deploy steps.
 
 A problem on production is fixed on the base and shipped with the next release, or, when it can't wait, as a hotfix from production, so unreleased work stays out of it. The agent recommends which by severity, and the human decides. A hotfix's pull request is its release pull request, titled `Hotfix: <what it fixes>`.
 
@@ -88,4 +88,4 @@ v<X.Y> — <the same few words>
 
 ## On GitHub
 
-`<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. Open the pull request with `gh pr create --base <base> --title "<title>" --body-file <file>`, so the body reaches GitHub unchanged, and read a failed check with `gh run view <run-id> --log-failed`.
+`<base>` is the base branch the project's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. Open the pull request with `gh pr create --base <base> --title "<title>" --body-file <file>`, so the body reaches GitHub unchanged, and read a failed check with `gh run view <run-id> --log-failed`.

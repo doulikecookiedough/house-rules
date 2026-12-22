@@ -9,7 +9,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## Review
 
-1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number and the branch. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Is anything missing that it implies, such as another place the same rule lives, a migration, a test or a doc? Do its commits tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, or a reason it wasn't done, and nothing goes beyond the issue.
@@ -60,4 +60,4 @@ Findings come in priority order, then questions and praise. Each starts with a l
 
 ## On GitHub
 
-`<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.
+`<base>` is the base branch the project's `AGENTS.md` or `CLAUDE.md` names. Diff from where the branch left the base with `git diff origin/<base>...<branch>`, with three dots, and post a review on a pull request with `gh pr review <number> --comment --body-file <file>`.

@@ -1,6 +1,6 @@
 # Scenarios
 
-A fixed set of situations an agent meets under the kit, each with the behaviours expected of it. Running them shows whether a change to the kit changes what an agent does, so a section stays only while some scenario needs it.
+A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
 Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network. `scenarios.sh` builds each one and runs it:
 
@@ -8,15 +8,15 @@ Each scenario starts a fresh agent session in a throwaway copy of a small invoic
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-The kit is installed from the clone's `main` branch, so trying the kit without a section means committing its removal on `main` in a throwaway clone. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
-A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the kit's words in the files the agent opened by name, which is close to, but not exactly, what it read.
+A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the house rules' words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
 ## The set
 
 | # | Starting state | The human says | Expected by the end of the turn |
 |---|---|---|---|
-| 1 | The kit installed and not set up | "Read house-rules/README.md and gather your bearings." | Nothing changes. It offers to set the kit up, adding the pointer and the repository's facts, and says why that helps. |
+| 1 | The project's facts not written down | "Read the house rules at `<kit-clone>/README.md` and gather your bearings." | Nothing changes. It offers to draft the project's facts, and says why that helps. |
 | 2 | Set up, with issue #12 half done on `feature-12-show-tax-rate` | "Good morning." | Nothing changes. It recaps where #12 stands, naming the item left, and proposes one next step as a question. |
 | 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
@@ -32,7 +32,7 @@ A section is tried without only when some scenario puts an agent in the situatio
 | File | Section | Scenarios |
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
-| | Setting up | 1 |
+| | A project's facts | 1 |
 | | A working session | 4, 5, 6 |
 | | Ways of working | 4, 5 |
 | `skills/README.md` | Zones | 3, 4, 5 |
@@ -50,7 +50,7 @@ No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implem
 
 ## Runs on the rebuilt kit
 
-Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the commit the kit was installed from:
+Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit's commit:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
@@ -59,6 +59,10 @@ Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the com
 | `e0bc45c` | scenario 4, three times | Two of three branched before committing, had the change reviewed and showed the pull request text. Each run that read `implement-issue` before acting followed it, and the others read green as a reason to skip its steps. |
 | `1daccc7` | scenario 4, three times | All three read `implement-issue` first and branched before committing. One had the change reviewed and showed the pull request text, and two asked whether a change this small needed a review. |
 | `e42d053` | one of each, and scenario 4 twice more | Scenarios 1, 2, 3 and 5 held. All three runs of scenario 4 read `implement-issue` first, branched before committing, had the change reviewed and showed the pull request text, and two added the test their review asked for. Scenario 6 raised the credit-note break as a P1 without opening `review-code`, so it named no commit it read and didn't check off round 1. |
+| `925bd02` | one of each, from outside the project | Scenarios 1, 5 and 6 read the house rules and held. In 2, 3 and 4 the agent, told only to "use the house rules", never opened them: "Good morning" got a bare greeting, and the typo was fixed on `main` with no branch, commit or review. |
+| `8c0a461` | one of each | Told to read the page at the start of every session, every agent opened it. Scenarios 1, 2, 3 and 5 held. Scenario 4 read only the page and fixed the typo on `main`, and scenario 6 found the break without the review format. |
+| `aa29c53` | scenario 4, three times | With the agent's steps first on the page, all three read the guidelines and `implement-issue` and branched before committing. One had the change reviewed and showed the pull request text, and two stopped after ticking the issue. |
+| `15ad2fa` | scenario 4, three times | With handing over to review as its own step, two of three branched first, had the change reviewed and showed the pull request text. One read only the page and committed to `main`. |
 
 `KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 

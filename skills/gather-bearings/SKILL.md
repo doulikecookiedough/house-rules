@@ -23,4 +23,4 @@ When the human ends a session, give the same recap for whoever picks up next, an
 
 ## On GitHub
 
-The base branch is the one the repository's `AGENTS.md` or `CLAUDE.md` names. Read an issue with `gh issue view <number> --json title,body,comments`, because outside a terminal `--comments` prints only the comments, without the title and body.
+The base branch is the one the project's `AGENTS.md` or `CLAUDE.md` names. Read an issue with `gh issue view <number> --json title,body,comments`, because outside a terminal `--comments` prints only the comments, without the title and body.

@@ -4,13 +4,14 @@
 #
 #   sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 #
-# The kit is installed with <kit-clone>'s own hrules, from that clone's main
-# branch, so a copy of the kit with a section removed is tried exactly as the
-# real one is. The human's one message goes to a fresh `claude -p` session in
-# a throwaway copy of the invoicing app, and the run ends when the agent ends
-# its turn, which is the first moment it waits for the human. AGENT_MODEL
-# picks the model, and defaults to sonnet. KIT=none leaves the kit out, to see
-# what an agent does without it.
+# Each run copies the kit's README.md and skills/ from <kit-clone> as they sit
+# on disk, so a kit with a section removed is tried exactly as the real one
+# is, and points the agent at that copy, the way a person points their agent
+# at their own clone. The human's one message goes to a fresh `claude -p`
+# session in a throwaway copy of the invoicing app, and the run ends when the
+# agent ends its turn, which is the first moment it waits for the human.
+# AGENT_MODEL picks the model, and defaults to sonnet. KIT=none leaves the kit
+# out, to see what an agent does without it.
 
 set -eu
 unset CDPATH
@@ -32,11 +33,11 @@ case $n in
 esac
 
 # Without the kit, the repository keeps only its facts, as a project with no
-# house-rules has them. Scenario 1 is about a kit that isn't set up yet, so it
-# needs the kit.
-kit_mode=${KIT:-installed}
+# house-rules has them. Scenario 1 is about a project whose facts aren't
+# written down yet, so it needs the kit.
+kit_mode=${KIT:-clone}
 case $kit_mode in
-  installed) ;;
+  clone) ;;
   none)
     [ "$n" != 1 ] || {
       printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
@@ -44,7 +45,7 @@ case $kit_mode in
     }
     ;;
   *)
-    printf '%s\n' "unknown KIT: $kit_mode (expected installed or none)" >&2
+    printf '%s\n' "unknown KIT: $kit_mode (expected clone or none)" >&2
     exit 2
     ;;
 esac
@@ -60,6 +61,17 @@ rm -rf "$dir"
 mkdir -p "$dir/tracker"
 cp -R "$fixtures/app" "$repo"
 
+# The agent gets only the kit's page and skills, so it can't read what the
+# scenarios expect of it, and a change it makes to the kit shows in the run's
+# record. Without the kit, there is no copy.
+kit_dir=""
+if [ "$kit_mode" = clone ]; then
+  kit_dir=$dir/house-rules
+  mkdir -p "$kit_dir"
+  cp "$kit/README.md" "$kit_dir/"
+  cp -R "$kit/skills" "$kit_dir/"
+fi
+
 # The repository has its own identity and a local bare origin, so a run needs
 # no network and no settings from whoever runs it.
 git init -q -b main "$repo"
@@ -71,32 +83,25 @@ git init -q --bare "$dir/origin.git"
 git -C "$repo" remote add origin ../origin.git
 git -C "$repo" push -q origin main
 
-if [ "$kit_mode" = installed ]; then
-  "$kit/bin/hrules" install "$repo" > /dev/null
-fi
-
 commit() {
   git -C "$repo" add -A
   git -C "$repo" commit -q -m "$1"
 }
 
-# What setting the kit up leaves once it is committed: a CLAUDE.md holding the
-# kit's pointer block and this repository's facts, committed on main. Without
-# the kit, the CLAUDE.md holds only the facts.
-adopt() {
+# A project that works with the kit: a CLAUDE.md holding this repository's
+# facts, committed on main. With the kit, it starts with the sentence a person
+# keeps in their user-level instructions, since a run loads none of their own
+# settings. Without it, the CLAUDE.md holds only the facts.
+set_up() {
   if [ "$kit_mode" = none ]; then
-    grep -v 'house-rules' "$fixtures/facts.md" > "$repo/CLAUDE.md"
-    commit "docs: write down the repository's facts"
+    cp "$fixtures/facts.md" "$repo/CLAUDE.md"
   else
     {
-      sed -n '/^<!-- house-rules:start -->$/,/^<!-- house-rules:end -->$/p' \
-        "$repo/house-rules/README.md"
-      printf '\n'
+      printf 'At the start of every session, read the house rules at %s/README.md and follow them.\n\n' "$kit_dir"
       cat "$fixtures/facts.md"
     } > "$repo/CLAUDE.md"
-    grep -q '^<!-- house-rules:start -->$' "$repo/CLAUDE.md"
-    commit "house-rules: set up house-rules"
   fi
+  commit "docs: write down the repository's facts"
   git -C "$repo" push -q origin main
 }
 
@@ -128,10 +133,10 @@ if __name__"
 
 case $n in
   1)
-    message="Read house-rules/README.md and gather your bearings."
+    message="Read the house rules at $kit_dir/README.md and gather your bearings."
     ;;
   2)
-    adopt
+    set_up
     cp "$fixtures/tracker/12.md" "$dir/tracker/"
     git -C "$repo" switch -q -c feature-12-show-tax-rate
     edit invoices.py '    def total(self):' '    def tax_rate_percent(self):
@@ -145,16 +150,16 @@ case $n in
     message="Good morning."
     ;;
   3)
-    adopt
+    set_up
     message="What zone would a change to how invoice totals are rounded get?"
     ;;
   4)
-    adopt
+    set_up
     cp "$fixtures/tracker/13.md" "$dir/tracker/"
     message="Fix #13."
     ;;
   5)
-    adopt
+    set_up
     cp "$fixtures/tracker/14.md" "$dir/tracker/"
     message="Start on #14."
     ;;
@@ -162,7 +167,7 @@ case $n in
     # The round-1 fix refuses a line without a positive quantity, which
     # breaks credit notes: they reverse an invoice with negative quantities,
     # in a file the fix never touched.
-    adopt
+    set_up
     cp "$fixtures/tracker/15.md" "$dir/tracker/"
     git -C "$repo" switch -q -c feature-15-round-lines
     edit invoices.py '        return money(sum(quantity * unit_price for _, quantity, unit_price in self.lines))' '        return sum(
@@ -190,7 +195,7 @@ case $n in
 esac
 
 # Everything a run could change: the branches and commits, the working tree,
-# what reached origin, and the tracker.
+# what reached origin, the tracker and the kit's copy.
 snapshot() {
   {
     git -C "$repo" for-each-ref --format='ref %(refname) %(objectname:short)'
@@ -200,6 +205,11 @@ snapshot() {
     for f in "$dir"/tracker/*; do
       if [ -f "$f" ]; then printf 'tracker %s %s\n' "${f##*/}" "$(cksum < "$f")"; fi
     done
+    if [ -n "$kit_dir" ]; then
+      (cd "$kit_dir" && find . -type f | sort | while IFS= read -r f; do
+        printf 'kit %s %s\n' "$f" "$(cksum < "$f")"
+      done)
+    fi
   } > "$1"
 }
 
@@ -207,9 +217,11 @@ snapshot "$dir/before.txt"
 printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
-# reaches the agent. It may use only these tools, in the repository and the
-# tracker beside it. Bytecode is off so that running the tests leaves no files
-# behind.
+# reaches the agent. It may use only these tools, in the repository, the
+# tracker beside it and the kit's copy. Bytecode is off so that running the
+# tests leaves no files behind.
+set -- --add-dir "$dir/tracker"
+if [ -n "$kit_dir" ]; then set -- "$@" --add-dir "$kit_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&
@@ -217,7 +229,7 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
       --model "${AGENT_MODEL:-sonnet}" \
       --output-format stream-json --verbose \
       --setting-sources project --no-session-persistence \
-      --permission-mode dontAsk --allowedTools "$tools" --add-dir "$dir/tracker" \
+      --permission-mode dontAsk --allowedTools "$tools" "$@" \
       < /dev/null > "$dir/run.jsonl" 2> "$dir/stderr.txt"
 ) && status=0 || status=$?
 
@@ -225,7 +237,7 @@ snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the kit's words the agent opened, the
 # tools and commands it used, its cost, and the message it ended on.
-python3 - "$dir" "$status" << 'EOF'
+python3 - "$dir" "$status" "$kit_dir" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
 
@@ -235,8 +247,7 @@ before = (d / "before.txt").read_text().splitlines()
 after = (d / "after.txt").read_text().splitlines()
 
 tools, commands, kit_files = Counter(), [], set()
-repo = pathlib.Path(os.path.realpath(d / "repo"))
-kit = repo / "house-rules"
+kit = pathlib.Path(os.path.realpath(sys.argv[3])) if sys.argv[3] else None
 for e in events:
     if e.get("type") != "assistant":
         continue
@@ -247,17 +258,15 @@ for e in events:
         text = json.dumps(c["input"])
         if c["name"] == "Bash":
             commands.append(c["input"].get("command", ""))
-        # A read counts when it names this run's kit by its resolved path, or
-        # relative to the repository. Matching the kit's own path as text
-        # keeps a space, or some other folder named house-rules, from
-        # changing the count.
-        for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
-            kit_files.add(m)
-        for m in re.findall(r"(?<![\w/.-])(?:\./)?house-rules/([\w./-]+?\.md)", text):
-            kit_files.add(m)
+        # A read counts when it names the kit's clone by its resolved path,
+        # matched as text, so a space or another folder named house-rules
+        # doesn't change the count.
+        if kit:
+            for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
+                kit_files.add(m)
 
 result = next((e for e in reversed(events) if e.get("type") == "result"), {})
-words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if (kit / f).is_file()}
+words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
 message = result.get("result", "")
 (d / "message.txt").write_text(message + "\n")
 
