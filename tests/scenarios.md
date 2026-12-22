@@ -32,7 +32,7 @@ A section is tried without only when some scenario puts an agent in the situatio
 | File | Section | Scenarios |
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
-| | Setting up | 1 |
+| | A project's facts | 1 |
 | | A working session | 4, 5, 6 |
 | | Ways of working | 4, 5 |
 | `skills/README.md` | Zones | 3, 4, 5 |
@@ -50,7 +50,7 @@ No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implem
 
 ## Runs on the rebuilt kit
 
-Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the commit the kit was installed from:
+Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit's commit:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
