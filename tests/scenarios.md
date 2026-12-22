@@ -8,7 +8,7 @@ Each scenario starts a fresh agent session in a throwaway copy of a small invoic
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-The agent uses the kit from the clone as it sits on disk, the way a person points their agent at their own clone, so trying the kit without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to use the kit, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the kit shows in the run's record, and trying the kit without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to use the kit, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
 A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the kit's words in the files the agent opened by name, which is close to, but not exactly, what it read.
 

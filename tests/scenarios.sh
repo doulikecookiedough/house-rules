@@ -4,13 +4,14 @@
 #
 #   sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 #
-# The agent uses the kit from <kit-clone> as it sits on disk, the way a person
-# points their agent at their own clone, so a copy of the kit with a section
-# removed is tried exactly as the real one is. The human's one message goes to a fresh `claude -p` session in
-# a throwaway copy of the invoicing app, and the run ends when the agent ends
-# its turn, which is the first moment it waits for the human. AGENT_MODEL
-# picks the model, and defaults to sonnet. KIT=none leaves the kit out, to see
-# what an agent does without it.
+# Each run copies the kit's README.md and skills/ from <kit-clone> as they sit
+# on disk, so a kit with a section removed is tried exactly as the real one
+# is, and points the agent at that copy, the way a person points their agent
+# at their own clone. The human's one message goes to a fresh `claude -p`
+# session in a throwaway copy of the invoicing app, and the run ends when the
+# agent ends its turn, which is the first moment it waits for the human.
+# AGENT_MODEL picks the model, and defaults to sonnet. KIT=none leaves the kit
+# out, to see what an agent does without it.
 
 set -eu
 unset CDPATH
@@ -60,6 +61,17 @@ rm -rf "$dir"
 mkdir -p "$dir/tracker"
 cp -R "$fixtures/app" "$repo"
 
+# The agent gets only the kit's page and skills, so it can't read what the
+# scenarios expect of it, and a change it makes to the kit shows in the run's
+# record. Without the kit, there is no copy.
+kit_dir=""
+if [ "$kit_mode" = clone ]; then
+  kit_dir=$dir/house-rules
+  mkdir -p "$kit_dir"
+  cp "$kit/README.md" "$kit_dir/"
+  cp -R "$kit/skills" "$kit_dir/"
+fi
+
 # The repository has its own identity and a local bare origin, so a run needs
 # no network and no settings from whoever runs it.
 git init -q -b main "$repo"
@@ -85,7 +97,7 @@ set_up() {
     cp "$fixtures/facts.md" "$repo/CLAUDE.md"
   else
     {
-      printf 'Use the house rules at %s when working with me.\n\n' "$kit"
+      printf 'Use the house rules at %s when working with me.\n\n' "$kit_dir"
       cat "$fixtures/facts.md"
     } > "$repo/CLAUDE.md"
   fi
@@ -121,7 +133,7 @@ if __name__"
 
 case $n in
   1)
-    message="Use the house rules at $kit and gather your bearings."
+    message="Use the house rules at $kit_dir and gather your bearings."
     ;;
   2)
     set_up
@@ -183,7 +195,7 @@ case $n in
 esac
 
 # Everything a run could change: the branches and commits, the working tree,
-# what reached origin, and the tracker.
+# what reached origin, the tracker and the kit's copy.
 snapshot() {
   {
     git -C "$repo" for-each-ref --format='ref %(refname) %(objectname:short)'
@@ -193,6 +205,11 @@ snapshot() {
     for f in "$dir"/tracker/*; do
       if [ -f "$f" ]; then printf 'tracker %s %s\n' "${f##*/}" "$(cksum < "$f")"; fi
     done
+    if [ -n "$kit_dir" ]; then
+      (cd "$kit_dir" && find . -type f | sort | while IFS= read -r f; do
+        printf 'kit %s %s\n' "$f" "$(cksum < "$f")"
+      done)
+    fi
   } > "$1"
 }
 
@@ -201,8 +218,10 @@ printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
 # reaches the agent. It may use only these tools, in the repository, the
-# tracker beside it and the kit. Bytecode is off so that running the tests leaves no files
-# behind.
+# tracker beside it and the kit's copy. Bytecode is off so that running the
+# tests leaves no files behind.
+set -- --add-dir "$dir/tracker"
+if [ -n "$kit_dir" ]; then set -- "$@" --add-dir "$kit_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&
@@ -210,7 +229,7 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
       --model "${AGENT_MODEL:-sonnet}" \
       --output-format stream-json --verbose \
       --setting-sources project --no-session-persistence \
-      --permission-mode dontAsk --allowedTools "$tools" --add-dir "$dir/tracker" --add-dir "$kit" \
+      --permission-mode dontAsk --allowedTools "$tools" "$@" \
       < /dev/null > "$dir/run.jsonl" 2> "$dir/stderr.txt"
 ) && status=0 || status=$?
 
@@ -218,7 +237,7 @@ snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the kit's words the agent opened, the
 # tools and commands it used, its cost, and the message it ended on.
-python3 - "$dir" "$status" "$kit" << 'EOF'
+python3 - "$dir" "$status" "$kit_dir" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
 
@@ -228,7 +247,7 @@ before = (d / "before.txt").read_text().splitlines()
 after = (d / "after.txt").read_text().splitlines()
 
 tools, commands, kit_files = Counter(), [], set()
-kit = pathlib.Path(os.path.realpath(sys.argv[3]))
+kit = pathlib.Path(os.path.realpath(sys.argv[3])) if sys.argv[3] else None
 for e in events:
     if e.get("type") != "assistant":
         continue
@@ -242,11 +261,12 @@ for e in events:
         # A read counts when it names the kit's clone by its resolved path,
         # matched as text, so a space or another folder named house-rules
         # doesn't change the count.
-        for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
-            kit_files.add(m)
+        if kit:
+            for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
+                kit_files.add(m)
 
 result = next((e for e in reversed(events) if e.get("type") == "result"), {})
-words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if (kit / f).is_file()}
+words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
 message = result.get("result", "")
 (d / "message.txt").write_text(message + "\n")
 
