@@ -28,7 +28,7 @@ The checks are run by hand until they are scripted.
 | `skills` | `skills/`, its guidelines included |
 | `tests` | `tests/` at the repository root: the tests for `bin/` and the kit's scenarios |
 
-Older history also uses areas this list retires, for files since folded into the kit's README and `skills/`: `custom`, `profile`, `rules`, `standards` and `templates`, and before them `project`, `profiles`, `docs` and `collaboration`.
+Older history also uses areas this list retires, for files since folded into the kit's README, `skills/` and this file: `custom`, `profile`, `rules`, `standards` and `templates`, and before them `project`, `profiles`, `docs` and `collaboration`.
 
 ## Risky parts
 
