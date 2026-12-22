@@ -2,23 +2,7 @@
 
 House Rules is a set of conventions for working with a coding agent, from "good morning" to a merged pull request: this page, and five skills that show how the agent answers at each step. The human decides and merges. The agent plans, builds and reviews. The repository remembers, because the agent doesn't: anything that matters is written into an issue, a commit or a pull request, never left in the conversation.
 
-Every piece of work gets a risk zone that decides how much the human approves. Each step of a session has a skill in [`skills/`](skills/), holding its procedure and the format of the record it writes, and every skill follows the [guidelines](skills/README.md). It works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`.
-
-## Getting started
-
-Clone the kit once:
-
-```sh
-git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
-```
-
-Then tell your agent to read it, once in your user-level instructions, such as `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex, or at the start of a session:
-
-> At the start of every session, read the house rules at ~/house-rules/README.md and follow them.
-
-An agent told only to use the kit skips it when a request looks simple, so the sentence names the page and when to read it.
-
-The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
+Every piece of work gets a risk zone that decides how much the human approves. Each step of a session has a skill in [`skills/`](skills/), holding its procedure and the format of the record it writes, and every skill follows the [guidelines](skills/README.md). It works with any agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`. To start using it, see [Getting started](#getting-started).
 
 ## At the start of every session
 
@@ -77,6 +61,22 @@ A project writes down the facts the skills need about it, in the instruction fil
 - **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
 The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. The instruction file is itself one of the risky parts, at least yellow, since it sets every zone. A rule specific to the project belongs in its instruction file, never in the kit.
+
+## Getting started
+
+Clone the kit once:
+
+```sh
+git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
+```
+
+Then tell your agent to read it, once in your user-level instructions, such as `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex, or at the start of a session:
+
+> At the start of every session, read the house rules at ~/house-rules/README.md and follow them.
+
+An agent told only to use the kit skips it when a request looks simple, so the sentence names the page and when to read it.
+
+The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
 
 ## Five principles
 
