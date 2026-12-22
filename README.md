@@ -97,4 +97,4 @@ House Rules adds a few choices to standards agents already follow. A project's f
 
 ## License
 
-House Rules is licensed under [MIT No Attribution](LICENSE): anyone may use, change and share it, and a copy installed in a repository carries no notice.
+House Rules is licensed under [MIT No Attribution](LICENSE): anyone may use, change and share it, and needs no notice to do so.
