@@ -5,29 +5,71 @@ description: Build a ready issue on its own branch, one planned commit at a time
 
 # Implement issue
 
-**Starts from:** a ready issue, when the human says to start, from [`plan-work`](../plan-work/SKILL.md); or findings to answer, from [`review-code`](../review-code/SKILL.md).
-**Hands to:** [`review-code`](../review-code/SKILL.md), run by a different agent, once the work is [done](../../rules.md#done) apart from the review.
-
-This skill builds and commits on a local branch. It never opens a pull request or merges, and it pushes only fixes to a branch whose pull request is already open.
+This skill builds a ready issue on a local branch, following the [guidelines](../README.md). It never opens a pull request or merges, and it pushes only fixes to a branch whose pull request is already open. Once the work is [done](#done) apart from the review, [`review-code`](../review-code/SKILL.md) takes over, run by a different agent.
 
 ## Build
 
-1. **Check before starting:** the issue is [ready to build](../../rules.md#ready-to-build), though paired work can start sooner; everything it depends on has merged; and the working tree is clean.
-2. **Plan the commits,** following [Commits](../../rules.md#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../../rules.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead.
-3. **Branch** from the freshly fetched base, or production for a [hotfix](../../rules.md#releases), named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
-4. **Build one commit at a time:** the code and its test, following [Standards](../../standards.md), with the reproducing test first for a bug; then the fast checks in `custom/checks.md`; then the commit, after a yes on the diff when the work is paired.
-5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](../../rules.md#done) apart from the review, running the full checks and ticking each item on the issue's checklist. Then hand over to `review-code`: delegated work goes straight on, without waiting for the human.
+1. **Check before starting:** the issue is [ready to build](../plan-work/SKILL.md#ready-to-build), though paired work can start sooner; everything it depends on has merged; and the working tree is clean.
+2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead.
+3. **Branch** from the freshly fetched base, or production for a [hotfix](../open-pr/SKILL.md#releasing), named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
+4. **Build one commit at a time,** never wide and split afterwards: the code and its test, built to [the bar](#the-bar); then the fast checks; then the commit, after a yes on the diff when the work is paired.
+5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](#done) apart from the review, running the full checks and ticking each item on the issue's checklist. Then hand over to `review-code`: delegated work goes straight on, without waiting for the human. A change too small to seem worth a review still gets one; don't ask whether to skip it.
 
-Throughout, watch for the reasons to [stop and ask](../../rules.md#stop-and-ask), the patch smell first. The plan is a forecast: when building changes it, say so. A change to what the work does goes into the issue's checklist with its reason, as [Changing an issue](../../rules.md#changing-an-issue) says, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone, as [Changing a zone](../../rules.md#changing-a-zone) says.
+Throughout, watch for the reasons to [ask the human](../README.md#asking-the-human), the patch smell first. The plan is a forecast: when building changes it, say so. An open question or a lasting decision goes on the issue's checklist, and anything else that surfaces while building goes in the pull request, as [Changing an issue](../plan-work/SKILL.md#changing-an-issue) says, and anything beyond the issue is a reason to stop and ask. Red work found inside a lower zone raises the zone.
+
+## Commits
+
+- **One concern and one area per commit,** with its tests, leaving the code working, so any commit can be checked out, reverted or bisected on its own. The only edits outside its area are the follow-ons that keep every check passing, such as links to a moved file.
+- **Two to four files is the aim, and five the limit.** More needs a reason, such as a move or a rename, given to the human before committing when paired, and in the pull request when delegated.
+- **On the issue's branch, commit each step as soon as its checks pass,** and in paired work once the human has approved its diff. Don't wait to be asked, even where a tool's default is to commit only on request. New work never starts on top of uncommitted work: commit it first, or discard it or set it aside with the human's agreement.
+- **One line, `area: description (#issue)`,** with no body and no trailers. The description starts with a lowercase verb.
+- **The area comes from the list in the repository's `AGENTS.md` or `CLAUDE.md`,** spelled as it is there. When none fits, check whether the commit should be split, then use the closest area that genuinely fits. A new area is only for a genuinely new part of the codebase: add it to the list in the commit that first uses it, and flag it to the human. There is no catch-all area.
+
+```
+models: validate the invoice total (#42)
+views: show the uploaded logo on the settings page (#42)
+```
+
+## The bar
+
+Agents already write sound code, so the bar holds only what a capable agent still misses, each rule learned from a real failure.
+
+### Code
+
+- **Follow the existing pattern whole,** with its guards, failure handling and retries. A part left out is named in a comment there, with why.
+- **A record that can't be corrected later takes every value from one frozen copy,** so an amount printed beside a signature was read at the same moment as what was signed.
+- **A gate, such as a readiness check, passes only on what it confirmed.** A missing or unreadable value fails it unless the issue says otherwise, and a test covers that case.
+- **A scanner's finding is fixed by restructuring the code, never by silencing the scanner,** and work that touches security is red.
+
+### Testing
+
+- **A bug fix starts with a test that reproduces it,** seen to fail before the fix.
+- **Tests cover the worst case,** not only the typical one: zero, one, the limit, the empty state, the failure path and the user who isn't allowed. Red work also covers a step failing halfway and two requests arriving at once.
+- **Checks run in three tiers,** with the commands in the repository's `AGENTS.md` or `CLAUDE.md`: fast checks before every commit, full checks before a pull request, and extended checks, the slow or costly ones, on demand.
+
+## Done
+
+Work is ready to merge when:
+
+- [ ] every item on the issue's checklist is done and ticked, or the pull request says why not
+- [ ] the full checks pass
+- [ ] a change that can be seen or run has been seen working, not only tested
+- [ ] documentation that describes the changed behaviour is updated
+- [ ] problems found beyond the issue are written up as issues, not fixed here
+- [ ] nothing is left uncommitted
+- [ ] the review's findings are resolved
 
 ## Answering a review
 
-Findings are answered on the same branch, under the same rules, as [Reviews](../../rules.md#reviews) sets out for each priority. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through `plan-work`. Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
+Findings are answered on the same branch, under the same rules, as [the priorities](../review-code/SKILL.md#priorities) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
-## If the session ends first
+## More than one agent
 
-Give a [handback](../../templates.md#handback) in the conversation, and put what must last where the handback template says, so the next session can find its place from the issue and the branch.
+- **One issue, one branch, one agent,** each with its own working copy and its own test database, coordinating through the repository, never through each other's conversations.
+- **Branches run in parallel only when their issues touch different parts of the code.** Work on shared hot spots, such as the database schema, routing and dependency lockfiles, runs one branch at a time.
+- **The branch that merges second updates from the base,** re-runs every check, and resolves any conflict.
+- **Run no more agents than the human can review well.**
 
 ## On GitHub
 
-Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch named in `custom/about.md`, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.
+Branch from the fetched base with `git switch --no-track -c <branch> origin/<base>`, where `<base>` is the base branch the repository's `AGENTS.md` or `CLAUDE.md` names, or production for a hotfix. `--no-track` stops the branch from treating the base as its upstream, so a later push can't land on the base by mistake. Tick a checklist item by editing the issue body with `gh issue edit <number> --body-file <file>`, so backticks and quotes reach GitHub unchanged.

@@ -8,16 +8,12 @@ cmd=update
 . "$(dirname "$0")/helpers.sh"
 
 # A repository with a kit installed and committed, the test kit unless
-# another clone's script is given, and custom/ files of its own, nested ones
-# included, as an adopted repository has.
+# another clone's script is given.
 installed_repo() {
   dir=$(new_repo "$1")
   "$sh_cmd" "${2:-$hrules}" install "$dir" >/dev/null
-  mkdir -p "$dir/house-rules/custom/notes"
-  printf 'This is %s.\n' "$1" > "$dir/house-rules/custom/about.md"
-  printf 'A note of its own.\n' > "$dir/house-rules/custom/notes/one.md"
   git -C "$dir" add -A
-  git_test -C "$dir" commit -q -m "adopt"
+  git_test -C "$dir" commit -q -m "install the kit"
   printf '%s\n' "$dir"
 }
 
@@ -158,63 +154,35 @@ expect_refusal "names how many ignored paths the update would delete" "$dir" \
   "holds 2 paths git ignores, such as" "$newer_hrules"
 check "says them for more than one" 'has "$out" "move or delete them first"'
 
-dir=$(installed_repo ignored-in-custom)
-printf '*.local.md\n' > "$dir/.gitignore"
-git -C "$dir" add .gitignore
-git_test -C "$dir" commit -q -m "ignore local notes"
-printf 'Mine.\n' > "$dir/house-rules/custom/notes.local.md"
-accented=$(printf 'caf\303\251.local.md')
-printf 'Mine too.\n' > "$dir/house-rules/custom/$accented"
-"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
-check "keeps ignored files in custom/ through an update, accented names included" \
-  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(cat "$dir/house-rules/custom/notes.local.md")" = "Mine." ] && [ "$(cat "$dir/house-rules/custom/$accented")" = "Mine too." ]'
-
 # --- Replacing the kit --------------------------------------------------------
 
 dir=$(installed_repo updated)
-custom_before=$(snapshot "$dir/house-rules/custom")
 outside_before=$(snapshot_outside "$dir" house-rules)
 head_before=$(git -C "$dir" rev-parse HEAD)
 check "updates a clean installed repository" '"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1'
 
-expected=$(git -C "$newer" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/' | sort)
-copied=$(cd "$dir" && find house-rules -type f ! -name VERSION ! -path 'house-rules/custom/*' | sort)
-check "holds exactly the newer kit's files, outside custom/" '[ "$copied" = "$expected" ]'
+expected=$(git -C "$newer" ls-tree -r --name-only HEAD house-rules | sort)
+copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
+check "holds exactly the newer kit's files" '[ "$copied" = "$expected" ]'
 check "brings in a changed kit file" 'grep -q "A newer line." "$dir/house-rules/README.md"'
 check "removes a file the newer kit retired" '[ ! -e "$dir/$retired" ]'
 check "rewrites VERSION from git describe" \
   '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$newer" describe --tags --always --long --abbrev=40)" ]'
-check "leaves custom/ byte-for-byte unchanged" '[ "$(snapshot "$dir/house-rules/custom")" = "$custom_before" ]'
 check "changes nothing outside house-rules/" '[ "$(snapshot_outside "$dir" house-rules)" = "$outside_before" ]'
 check "leaves no temporary folder behind" \
   '[ -z "$(cd "$dir" && find . -maxdepth 1 -name ".house-rules.*")" ]'
 check "commits nothing" '[ "$(git -C "$dir" rev-parse HEAD)" = "$head_before" ]'
 
-# A custom/ that is a link, here one whose target is missing, is renamed
-# across like a folder and still points where it did.
-dir=$(new_repo linked-custom)
-"$sh_cmd" "$hrules" install "$dir" >/dev/null
-ln -s ../elsewhere/custom "$dir/house-rules/custom"
-git -C "$dir" add -A
-git_test -C "$dir" commit -q -m "keep custom/ elsewhere"
-before=$(snapshot "$dir/house-rules" | grep '\./custom')
+# A file of the repository's own inside house-rules/, such as an older kit's
+# custom/, is replaced with the rest, and the diff shows it removed.
+dir=$(installed_repo own-file-in-kit)
+mkdir -p "$dir/house-rules/custom"
+printf 'An older fact.\n' > "$dir/house-rules/custom/about.md"
+git -C "$dir" add house-rules
+git_test -C "$dir" commit -q -m "keep a file of its own in the kit"
 "$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
-check "keeps a custom/ that is a link, even a dangling one" \
-  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(snapshot "$dir/house-rules" | grep "\./custom")" = "$before" ]'
-
-# A custom/ that is an ignored link, to a folder kept outside the repository,
-# isn't an ignored path the update would delete: it's renamed across.
-mkdir -p "$work/custom-kept-elsewhere"
-printf 'Kept elsewhere.\n' > "$work/custom-kept-elsewhere/about.md"
-dir=$(new_repo ignored-custom-link)
-"$sh_cmd" "$hrules" install "$dir" >/dev/null
-printf 'house-rules/custom\n' > "$dir/.gitignore"
-git -C "$dir" add -A
-git_test -C "$dir" commit -q -m "install the kit, with custom/ kept elsewhere"
-ln -s ../../custom-kept-elsewhere "$dir/house-rules/custom"
-"$sh_cmd" "$newer_hrules" update "$dir" >/dev/null 2>&1 || true
-check "keeps a custom/ that is an ignored link" \
-  'grep -q "A newer line." "$dir/house-rules/README.md" && [ "$(readlink "$dir/house-rules/custom")" = ../../custom-kept-elsewhere ] && [ "$(cat "$dir/house-rules/custom/about.md")" = "Kept elsewhere." ]'
+check "removes a file of the repository's own from house-rules/, so the diff shows it" \
+  '[ ! -e "$dir/house-rules/custom/about.md" ] && has "$(git -C "$dir" status --porcelain -- house-rules/custom)" "house-rules/custom/about.md"'
 
 dir=$(installed_repo edited-kit-file)
 printf 'A local edit.\n' >> "$dir/$edited"
@@ -233,8 +201,8 @@ check "reports the old and new versions" \
   'has "$out" "Updated house-rules from $old to $(git -C "$newer" describe --tags --always --long --abbrev=40)"'
 check "lists the kit's commits between the two versions" 'has "$out" "a newer kit"'
 check "leaves out commits that don't touch the kit" '! has "$out" "a change outside the kit"'
-check "reports that custom/ and the root are unchanged, and nothing is committed" \
-  'has "$out" "custom/ and everything outside house-rules/ are unchanged, and nothing is committed."'
+check "reports that the root is unchanged, and nothing is committed" \
+  'has "$out" "Everything outside house-rules/ is unchanged, and nothing is committed."'
 
 # A clone whose only new commit is outside the kit.
 outside=$(kit_clone outside-only-kit)
@@ -244,16 +212,6 @@ git_test -C "$outside" commit -q -m "only outside the kit"
 dir=$(installed_repo outside-only)
 out=$("$sh_cmd" "$outside/bin/hrules" update "$dir" 2>&1) || true
 check "says when no commit changed the kit's files" 'has "$out" "only VERSION moves forward"'
-
-# A clone whose only new commit changes the kit's own custom/.
-custom_only=$(kit_clone custom-only-kit)
-printf 'The kit repository'"'"'s own check.\n' >> "$custom_only/house-rules/custom/checks.md"
-git -C "$custom_only" add house-rules/custom
-git_test -C "$custom_only" commit -q -m "only the kit's own custom"
-dir=$(installed_repo custom-only)
-out=$("$sh_cmd" "$custom_only/bin/hrules" update "$dir" 2>&1) || true
-check "leaves out commits to the kit's own custom/, which it never copies" \
-  '! has "$out" "only the kit'"'"'s own custom" && has "$out" "only VERSION moves forward"'
 
 # --- Stopping partway ------------------------------------------------------------
 
@@ -271,7 +229,7 @@ exec /bin/mv "$@"
 EOF
 chmod +x "$work/failing-mv/mv"
 
-for at in 1 2 3; do
+for at in 1 2; do
   dir=$(installed_repo "fails-at-rename-$at")
   before=$(snapshot "$dir")
   if MV_COUNT="$work/mv-count-$at" MV_FAIL_AT=$at PATH="$work/failing-mv:$PATH" \
@@ -284,14 +242,14 @@ for at in 1 2 3; do
   fi
 done
 
-# When rename 3 fails and so does the first rename that undoes it, the old
-# kit can't be put back, so the staging folder, which holds custom/, is kept.
+# When rename 2 fails and so does the rename that undoes the first, the old
+# kit can't be put back, so the staging folder, which holds it, is kept.
 dir=$(installed_repo cannot-put-back)
-out=$(MV_COUNT="$work/mv-count-put-back" MV_FAIL_AT="3 4" PATH="$work/failing-mv:$PATH" \
+out=$(MV_COUNT="$work/mv-count-put-back" MV_FAIL_AT="2 3" PATH="$work/failing-mv:$PATH" \
   "$sh_cmd" "$newer_hrules" update "$dir" 2>&1) || true
 kept=$(cd "$dir" && find . -maxdepth 1 -name '.house-rules.*')
-check "keeps the staging folder, custom/ included, when the old kit can't be put back" \
-  'has "$out" "the update stopped partway" && [ -n "$kept" ] && [ -n "$(cd "$dir" && find "$kept" -path "*/custom/about.md")" ]'
+check "keeps the staging folder, with the old kit, when the old kit can't be put back" \
+  'has "$out" "the update stopped partway" && [ -n "$kept" ] && [ -n "$(cd "$dir" && find "$kept" -path "*/old/VERSION")" ]'
 
 # A folder in the old kit that can't be emptied leaves the staging folder
 # behind once the new kit is in place. Root can empty any folder, so this

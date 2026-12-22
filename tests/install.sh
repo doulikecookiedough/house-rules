@@ -164,10 +164,9 @@ dir=$(new_repo clean)
 head_before=$(git -C "$dir" rev-parse HEAD)
 check "installs into a clean repository" '"$sh_cmd" "$hrules" install "$dir" >/dev/null 2>&1'
 
-expected=$(git -C "$kit" ls-tree -r --name-only HEAD house-rules | grep -v '^house-rules/custom/' | sort)
+expected=$(git -C "$kit" ls-tree -r --name-only HEAD house-rules | sort)
 copied=$(cd "$dir" && find house-rules -type f ! -name VERSION | sort)
 check "copies every committed kit file, and nothing else" '[ "$copied" = "$expected" ]'
-check "leaves custom/ behind" '[ ! -e "$dir/house-rules/custom" ]'
 check "writes VERSION from git describe" \
   '[ "$(cat "$dir/house-rules/VERSION")" = "$(git -C "$kit" describe --tags --always --long --abbrev=40)" ]'
 check "leaves no temporary folder behind" \
@@ -197,7 +196,7 @@ fi
 # --- Leaving the root alone -----------------------------------------------------
 
 # The install only adds house-rules/. The repository's own instruction files
-# are adopt-kit's to change, on its own branch.
+# change only when it is set up, with the human there.
 dir=$(new_repo has-instructions)
 printf '# Claude\n' > "$dir/CLAUDE.md"
 printf '# Agents\n' > "$dir/AGENTS.md"
@@ -217,8 +216,8 @@ dir=$(new_repo report)
 out=$("$sh_cmd" "$hrules" install "$dir" 2>&1) || true
 check "reports that only house-rules/ changed, and how to undo it" \
   'has "$out" "Nothing outside house-rules/ changed" && has "$out" "delete that folder"'
-check "gives the sentence that starts adoption" \
-  'has "$out" "say: Read house-rules/README.md and gather your bearings"'
+check "gives the sentence that starts setting up, and what setting up adds" \
+  'has "$out" "say: Read house-rules/README.md and gather your bearings" && has "$out" "offer to set the kit up"'
 
 expect_refusal "changes nothing on a second run, and points at update" "$dir" "already has an installed kit; to move it forward, use hrules update"
 
@@ -270,13 +269,13 @@ check "cleans up when interrupted mid-install" '[ -n "$started" ] && [ -z "$(lef
 
 # --- One pointer block --------------------------------------------------------------
 
-# adopt-kit adds the pointer, and the kit's own AGENTS.md carries one. The two
-# copies must match, or they drift apart.
+# Setting up adds the pointer from the kit's README, and the kit's own AGENTS.md
+# carries one. The two copies must match, or they drift apart.
 block() { sed -n '/<!-- house-rules:start -->/,/<!-- house-rules:end -->/p' "$1"; }
-in_skill=$(block "$kit/house-rules/skills/adopt-kit/SKILL.md" | sed 's/^  //')
+in_readme=$(block "$kit/house-rules/README.md")
 in_kit=$(block "$kit/AGENTS.md")
-check "keeps adopt-kit's pointer block the same as the kit's own AGENTS.md" \
-  '[ -n "$in_skill" ] && [ "$in_skill" = "$in_kit" ]'
+check "keeps the README's pointer block the same as the kit's own AGENTS.md" \
+  '[ -n "$in_readme" ] && [ "$in_readme" = "$in_kit" ]'
 
 # ---------------------------------------------------------------------------
 
