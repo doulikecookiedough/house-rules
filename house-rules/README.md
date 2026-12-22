@@ -34,7 +34,7 @@ Each step follows its skill: read the skill when its step begins, and write each
 1. **Good morning.** [`gather-bearings`](skills/gather-bearings/SKILL.md) finds where things were left and what has changed, recaps in about five lines, and proposes one next step.
 2. **Decide what to work on.** [`plan-work`](skills/plan-work/SKILL.md) shapes new work into a plan and issues, makes an unready issue ready, and triages issues without a zone. A ready issue goes straight to building once the human says start.
 3. **Build.** [`implement-issue`](skills/implement-issue/SKILL.md) builds the issue one planned commit at a time, each with its test and the fast checks, as closely with the human as the issue's zone requires.
-4. **Review.** [`review-code`](skills/review-code/SKILL.md), run by a different agent, reads the whole branch before its details and ranks each finding P1, P2 or P3. The human may run a second review on another model, and its findings are answered the same way. After P1 and P2 fixes, the whole branch is reviewed again.
+4. **Review.** [`review-code`](skills/review-code/SKILL.md), run by a different agent, reads the whole branch before its details and ranks each finding P1, P2 or P3. Red work gets a second review, ideally on another model, and the human may ask for one on any work; its findings are answered the same way. After P1 and P2 fixes, the whole branch is reviewed again.
 5. **Open the pull request.** [`open-pr`](skills/open-pr/SKILL.md) brings the branch up to date, shows the text for the human's yes, opens it and watches its checks. The human merges.
 6. **End the session.** `gather-bearings` gives the same recap for whoever picks up next, and what they must find goes on the issue and in the commits.
 
@@ -64,10 +64,10 @@ The same file holds the facts the skills need about the repository:
 
 - **Base branch:** the branch pull requests target, and the branch that deploys to production if it differs.
 - **Releases:** how a change reaches production, such as a merge or a tag.
-- **Checks:** the commands for the fast, full and extended tiers, each with a time budget, as [Testing](skills/implement-issue/SKILL.md#testing) describes.
+- **Checks:** the commands for the fast, full and extended tiers, each with a time budget.
 - **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
 - **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
-The agent drafts the block and the facts from the repository itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything. The facts give the kit and the instruction file a commit area, and a yellow row among the risky parts, since they change how every agent behaves, and the two are committed together as one change. Each place the repository's own rules disagree with the kit is listed, quoting both sides, for the human to settle.
+The agent drafts the block and the facts from the repository itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything. The facts give the kit and the instruction file a commit area, and a yellow row among the risky parts, since they change how every agent behaves, and the human commits the two together as one change. Each place the repository's own rules disagree with the kit is listed, quoting both sides, for the human to settle.
 
 `hrules update` replaces the kit's own files with a newer version, so a rule specific to the repository belongs in its instruction file, never in `house-rules/`. The update is reviewed with the human and committed as one change, because a kit split across commits would mix two versions.
