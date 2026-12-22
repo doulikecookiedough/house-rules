@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-22 · The kit hid the workflow it served
+
+- **What happened:** After the cut, the kit still held about 9,900 words in 15 files, while the working day it served is short: gather bearings, pick an issue, build, review it twice and open a pull request. An agent read the README, the profile and `custom/` before it started, then a skill, the rules, the standards and the templates at each step, and a person new to the repository couldn't find that day among the rules around it.
+- **Why it mattered:** A kit no one can explain in a minute is hard to adopt, and an agent that reads everything up front pays for rules its task never uses. With each format kept apart from the skill that writes it, writing one record meant reading two or three files.
+- **What changed:** The kit became a page and a folder of skills. The README shows a working session, each step naming its skill, `skills/README.md` holds the guidelines every skill follows, and each skill holds its procedure and the format of the record it writes, so a skill is read only when its step begins. A repository's facts live in its own `AGENTS.md` or `CLAUDE.md`, so setting the kit up is a pointer and five facts rather than a skill, and the profile's teaching and model settings left the kit, since they belong to a person rather than a repository. The kit went from 15 files and about 9,900 words to 7 files and about 7,200. See the [README](house-rules/README.md) and the [guidelines](house-rules/skills/README.md).
+
 ## 2026-12-20 · Reviews checked only where they were pointed
 
 - **What happened:** Twice a review confirmed what it was pointed at and looked no further. In a red-zone build, the builder's brief named what to check, bypassing the rule that a reviewer starts from only the issue and the branch, and the first two of four reviews confirmed those concerns and passed problems the last two caught; what found them was a reviewer that changed an input between being read and being used. Later, after two fixes on another branch, a reviewer asked to check them confirmed both, as the rule that only fixes are reviewed again allowed, and a pass over the whole branch then found regressions in a form and a race that predated the branch.
@@ -26,7 +32,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
 - **Why it mattered:** A tool that edits files it doesn't own needs a safe undo, a safe order alongside other work, and care for every way those files can be set up. That surface grew faster than it could be made safe.
-- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [Setting up](house-rules/README.md#setting-up).
+- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [Setting up](house-rules/README.md#setting-up). Superseded in part: `adopt-kit` is gone, and the agent drafts the pointer and the repository's facts for the human's yes, as [The kit hid the workflow it served](#2026-12-22--the-kit-hid-the-workflow-it-served) records.
 
 ## 2026-12-17 · A pull request told the change as the builder lived it
 
