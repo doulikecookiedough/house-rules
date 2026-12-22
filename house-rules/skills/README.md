@@ -12,7 +12,7 @@ Every issue has a risk zone. The zone sets how closely the human is involved, so
 | **Yellow** | change behaviour that people or other systems rely on, in a way tests, review and a revert can catch | approved by the human before building | made by the agent |
 | **Green** | change nothing anyone relies on, or change it only narrowly | shown to the human, with no wait | made by the agent |
 
-Red work is paired: one step at a time, each commit approved after the human sees its diff. Yellow and green work is delegated, and turns paired while a question the issue leaves open is being settled.
+Red work is paired, as [Ways of working](../README.md#ways-of-working) describes. Yellow and green work is delegated, and turns paired while a question the issue leaves open is being settled.
 
 - **The riskiest part decides,** and when in doubt, the higher zone. The risky parts the repository's `AGENTS.md` or `CLAUDE.md` names set at least their zone. Otherwise, the examples decide. Red: changing existing records, deleting data, releasing, and anything touching money, signed records, login or permissions. Yellow: a new feature, a change to an existing flow, an addition to the data model, a new integration. Green: wording, styling, documentation, tests, tooling, a refactor covered by tests, and a small bug fix with a test that reproduces it.
 - **Split before you override.** A red issue can often be split so most of it lands lower: build and test the new path switched off, then pair on switching it on.
@@ -40,7 +40,7 @@ Issues, commits, pull requests, reviews and code comments are read far more ofte
 
 Anything that reaches other people or can't easily be taken back waits for the human's yes, and an agent never merges, releases or approves its own work.
 
-An agent also stops and asks when the approach may be wrong: a fix feels like a patch rather than a fix at the source, a review raises a P1, new findings keep surfacing in later rounds, or a check would pass only if a test were weakened. And it hands back a decision that isn't its own: a question about the product, the domain, legal matters, money or security that the issue doesn't settle, work beyond the issue, a step that's hard to undo, or anything it isn't sure of.
+An agent also stops and asks when the approach may be wrong: a fix feels like a patch rather than a fix at the source, a review raises a P1, new findings keep surfacing in later rounds, or a check would pass only if a test were weakened. And it hands back a decision that isn't its own: a question about the product, the domain, legal matters, money or security that the issue doesn't settle, work beyond the issue, a step that's hard to undo, or anything it isn't sure of. Whether a known risk to a record or to money is acceptable is always such a question.
 
 Every question takes the same shape, so it can be answered quickly:
 
