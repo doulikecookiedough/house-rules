@@ -12,7 +12,7 @@ Every issue has a risk zone. The zone sets how closely the human is involved, so
 | **Yellow** | change behaviour that people or other systems rely on, in a way tests, review and a revert can catch | approved by the human before building | made by the agent |
 | **Green** | change nothing anyone relies on, or change it only narrowly | shown to the human, with no wait | made by the agent |
 
-Red work is paired, as [Ways of working](../README.md#ways-of-working) describes. Yellow and green work is delegated, and turns paired while a question the issue leaves open is being settled.
+Every zone follows the same steps in its skill, from the branch to the pull request; the zone only sets what waits for the human. Red work is paired, as [Ways of working](../README.md#ways-of-working) describes. Yellow and green work is delegated, and turns paired while a question the issue leaves open is being settled.
 
 - **The riskiest part decides,** and when in doubt, the higher zone. The risky parts the repository's `AGENTS.md` or `CLAUDE.md` names set at least their zone. Otherwise, the examples decide. Red: changing existing records, deleting data, releasing, and anything touching money, signed records, login or permissions. Yellow: a new feature, a change to an existing flow, an addition to the data model, a new integration. Green: wording, styling, documentation, tests, tooling, a refactor covered by tests, and a small bug fix with a test that reproduces it.
 - **Split before you override.** A red issue can often be split so most of it lands lower: build and test the new path switched off, then pair on switching it on.
