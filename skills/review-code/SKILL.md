@@ -26,7 +26,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 | Priority | Means | For example | The builder |
 |---|---|---|---|
-| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses between its local and structural fixes |
+| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses its local fix, its structural fix, or rethinking the approach |
 | **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
