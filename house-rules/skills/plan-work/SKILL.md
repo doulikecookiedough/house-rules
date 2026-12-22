@@ -19,11 +19,11 @@ An issue picked to build that isn't ready is shaped the same way, starting from 
 
 ## Ready to build
 
-Delegated work starts only from an issue whose story says what exists, why it needs to change and what changes, whose zone the human has confirmed, and which leaves no question about the product, the domain, legal matters, money or security open. Paired work can start sooner, settling those questions as it goes.
+Delegated work starts only from an issue whose story says what exists, why it needs to change and what changes, whose zone the human has confirmed, and which leaves no question about the product, the domain, legal matters, money or security open. Paired work can start sooner, adding each answer to the checklist as it's settled.
 
 ## Changing an issue
 
-An issue is where the work started, not a record kept in step with it. Once work starts, the issue isn't edited to follow the work: what surfaced while building, and any change to what the work does, goes in the pull request, in a sentence or two when a reader needs it. The issue is edited only to tick its checklist when the pull request opens, to change its Zone line as the [guidelines](../README.md#zones) say, and when paired work is handed over to delegated, as [Ways of working](../../README.md#ways-of-working) says.
+An issue's story is where the work started, and it isn't rewritten once work starts. The checklist is the one part kept current: each item is ticked as it is done, and an open question, or a decision that has to outlast the session, is added as a line. Anything else that surfaced while building, and any change to what the work does, goes in the pull request, in a sentence or two when a reader needs it. A change of zone goes on the Zone line, as the [guidelines](../README.md#zones) say.
 
 ## Triage
 
