@@ -6,9 +6,9 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 ## 2026-12-22 · The kit hid the workflow it served
 
-- **What happened:** After the cut, the kit still held about 9,900 words in 15 files, while the working day it served is short: gather bearings, pick an issue, build, review it twice and open a pull request. An agent read the README, the profile and `custom/` before it started, then a skill, the rules, the standards and the templates at each step, and a person new to the repository couldn't find that day among the rules around it.
+- **What happened:** After the cut, the kit still held about 10,000 words in 15 files, while the working day it served is short: gather bearings, pick an issue, build, review it twice and open a pull request. An agent read the README, the profile and `custom/` before it started, then a skill, the rules, the standards and the templates at each step, and a person new to the repository couldn't find that day among the rules around it.
 - **Why it mattered:** A kit no one can explain in a minute is hard to adopt, and an agent that reads everything up front pays for rules its task never uses. With each format kept apart from the skill that writes it, writing one record meant reading two or three files.
-- **What changed:** The kit became a page and a folder of skills. The README shows a working session, each step naming its skill, `skills/README.md` holds the guidelines every skill follows, and each skill holds its procedure and the format of the record it writes, so a skill is read only when its step begins. A repository's facts live in its own `AGENTS.md` or `CLAUDE.md`, so setting the kit up is a pointer and five facts rather than a skill, and the profile's teaching and model settings left the kit, since they belong to a person rather than a repository. The kit went from 15 files and about 9,900 words to 7 files and about 7,200. See the [README](house-rules/README.md) and the [guidelines](house-rules/skills/README.md).
+- **What changed:** The kit became a page and a folder of skills. The README shows a working session, each step naming its skill, `skills/README.md` holds the guidelines every skill follows, and each skill holds its procedure and the format of the record it writes, so a skill is read only when its step begins. A repository's facts live in its own `AGENTS.md` or `CLAUDE.md`, so setting the kit up is a pointer and five facts rather than a skill, and the profile's teaching and model settings left the kit, since they belong to a person rather than a repository. The kit went from 15 files and about 10,000 words to 7 files and about 7,200. See the [README](house-rules/README.md) and the [guidelines](house-rules/skills/README.md).
 
 ## 2026-12-20 · Reviews checked only where they were pointed
 
@@ -108,7 +108,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** An independent review found that a user could sign a document different from the one they had reviewed, a concurrency gap the builder had missed.
 - **Why it mattered:** The builder's blind spots are, by definition, invisible to the builder.
-- **What changed:** The builder and the reviewer are different agents. See [More than one agent](house-rules/skills/implement-issue/SKILL.md#more-than-one-agent).
+- **What changed:** The builder and the reviewer are different agents. See [`review-code`](house-rules/skills/review-code/SKILL.md#review).
 
 ### Checks tested the easy case
 
