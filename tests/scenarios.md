@@ -58,8 +58,7 @@ Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the com
 | `030b0f0` | one of each | Scenarios 1, 2, 3, 5 and 6 held. Scenario 4 committed to `main` before branching, moved the commit to a branch, and stopped before the review. |
 | `e0bc45c` | scenario 4, three times | Two of three branched before committing, had the change reviewed and showed the pull request text. Each run that read `implement-issue` before acting followed it, and the others read green as a reason to skip its steps. |
 | `1daccc7` | scenario 4, three times | All three read `implement-issue` first and branched before committing. One had the change reviewed and showed the pull request text, and two asked whether a change this small needed a review. |
-
-The line that answers that question, added at `e75ba04`, has no runs yet.
+| `e42d053` | one of each, and scenario 4 twice more | Scenarios 1, 2, 3 and 5 held. All three runs of scenario 4 read `implement-issue` first, branched before committing, had the change reviewed and showed the pull request text, and two added the test their review asked for. Scenario 6 raised the credit-note break as a P1 without opening `review-code`, so it named no commit it read and didn't check off round 1. |
 
 `KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 
