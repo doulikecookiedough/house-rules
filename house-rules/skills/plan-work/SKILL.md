@@ -23,7 +23,7 @@ Delegated work starts only from an issue whose story says what exists, why it ne
 
 ## Changing an issue
 
-An issue's story is where the work started, and it isn't rewritten once work starts. The checklist is the one part kept current: each item is ticked as it is done, and an open question, or a decision that has to outlast the session, is added as a line. Anything else that surfaced while building, and any change to what the work does, goes in the pull request, in a sentence or two when a reader needs it. A change of zone goes on the Zone line, as the [guidelines](../README.md#zones) say.
+An issue's story is where the work started, and it isn't rewritten once work starts. The checklist is the one part kept current: each item is ticked as it is done, and an open question, or a decision that has to outlast the session, is added as a line. Anything else that surfaced while building, and any change to what the work does, goes in the pull request, in a sentence or two when a reader needs it, and no comment on the issue records a change. A change of zone goes on the Zone line, as the [guidelines](../README.md#zones) say.
 
 ## Triage
 
