@@ -10,7 +10,7 @@ This skill builds a ready issue on a local branch, following the [guidelines](..
 ## Build
 
 1. **Check before starting:** the issue is [ready to build](../plan-work/SKILL.md#ready-to-build), though paired work can start sooner; everything it depends on has merged; and the working tree is clean.
-2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead. For red work, the plan also lists each rule the change reads and where it lives, and a rule kept in more than one place is brought into one first, in its own commit, or the plan says why not.
+2. **Plan the commits,** following [Commits](#commits): for each one, its area, its description, the files it touches and its test. Look for an existing pattern first. Any judgement call the issue leaves open goes at the top, with a recommendation, so one yes settles it and approves the plan. The issue's [zone](../README.md#zones) sets whether the plan waits for the human's yes, and a zone the human has lowered for this issue applies instead. For red work, the plan also lists each rule of the domain the change reads, such as who may do what, and where it lives, and a rule kept in more than one place is brought into one first, in its own commit, or the plan says why not.
 3. **Branch** from the freshly fetched base, or production for a [hotfix](../open-pr/SKILL.md#releasing), named `<topic>-<issue number>-<short description>`, where the topic is `feature`, `fix` or `chore`: for example, `feature-31-invoice-pdf-download`.
 4. **Build one commit at a time,** never wide and split afterwards: the code and its test, built to [the bar](#the-bar); then the fast checks; then the commit, after a yes on the diff when the work is paired.
 5. **Finish:** read the whole diff as one change, as `review-code` will. Check [Done](#done) apart from the review, running the full checks and ticking each item on the issue's checklist.
@@ -70,9 +70,9 @@ A P1, or a P2 shaped like an earlier finding, takes a root-cause note before any
 - **The rule that broke,** stated as what must always hold, such as "a cancelled invoice is never downloaded".
 - **Every place that rule is enforced or assumed,** found by searching the code rather than recalled: its callers, its pages, and the paths beside the one that broke.
 - **Why the structure allowed it,** such as a rule kept in several places, or a check made apart from what it guards.
-- **Two fixes, each with its cost:** the local one, and the structural one.
+- **The options, each with its cost:** the local fix, the structural fix, and rethinking the approach.
 
-The note goes to the human with the finding, and the human chooses. The chosen fix covers every place the note lists, and the pull request names them.
+The note is the Found and Options of a [question for the human](../README.md#asking-the-human), with a recommendation, and the human chooses. The chosen fix covers every place the note lists, and the pull request names them.
 
 When two review rounds in a row find a P1 or P2 about the same rule or flow, wherever in the code it shows, stop before fixing the second. Ask a fresh agent for a design review of the branch as it stands, given the issue, the branch, where the house rules are and the rounds' reports, and take its answer to the human with the root-cause note.
 
