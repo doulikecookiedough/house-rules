@@ -39,14 +39,12 @@ case $kit_mode in
   installed) ;;
   none)
     [ "$n" != 1 ] || {
-      printf '%s
-' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
+      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
       exit 2
     }
     ;;
   *)
-    printf '%s
-' "unknown KIT: $kit_mode (expected installed or none)" >&2
+    printf '%s\n' "unknown KIT: $kit_mode (expected installed or none)" >&2
     exit 2
     ;;
 esac
