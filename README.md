@@ -63,7 +63,7 @@ The agent will offer to set the kit up, which adds a pointer to it and your repo
 
    > Read house-rules/README.md and gather your bearings.
 
-2. **Let it set the kit up.** The agent finds the kit isn't set up yet and offers to. It reads your repository without changing it, then drafts a pointer to the kit and your repository's facts for the top of your `AGENTS.md` or `CLAUDE.md`: the base branch, how it releases, its checks, its commit areas and its risky parts. It writes them on your yes. [Setting up](house-rules/README.md#setting-up) shows what goes in.
+2. **Let it set the kit up.** The agent finds the kit isn't set up yet and offers to. It reads your repository without changing it, then drafts a pointer to the kit and your repository's facts for the top of your `AGENTS.md` or `CLAUDE.md`: the base branch, how it releases, its checks, its commit areas and its risky parts. It writes them on your yes. [A project's facts](house-rules/README.md#a-projects-facts) shows what goes in.
 3. **Commit the kit and the instruction file together,** as one change. From then on, every new session starts from the kit.
 
 The `zone: green`, `zone: yellow` and `zone: red` labels are created the first time an issue needs one, with your yes.

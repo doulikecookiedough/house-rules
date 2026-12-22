@@ -38,7 +38,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** The installer copied the kit and also added the pointer block to the repository's own instruction files. Each review found another failure in that second part: a truncated file renamed over the original, an undo command that erased unrelated work made after a failed install, and an edited file that blocked the adoption branch once the base branch had changed it. Each fix added code and tests, and the next review found the next failure.
 - **Why it mattered:** A tool that edits files it doesn't own needs a safe undo, a safe order alongside other work, and care for every way those files can be set up. That surface grew faster than it could be made safe.
-- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [Setting up](house-rules/README.md#setting-up). Superseded in part: `adopt-kit` is gone, and the agent drafts the pointer and the repository's facts for the human's yes, as [The kit hid the workflow it served](#2026-12-22--the-kit-hid-the-workflow-it-served) records.
+- **What changed:** The installer only adds `house-rules/`, so undoing it is deleting one folder, and `adopt-kit` adds the pointer on its own branch, with the human there. See [A project's facts](house-rules/README.md#a-projects-facts). Superseded in part: `adopt-kit` is gone, and the agent drafts the pointer and the repository's facts for the human's yes, as [The kit hid the workflow it served](#2026-12-22--the-kit-hid-the-workflow-it-served) records.
 
 ## 2026-12-17 · A pull request told the change as the builder lived it
 
@@ -96,7 +96,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** No instruction file held the human's preferences, so each session began with pairing and with the human reminding the agent of them.
 - **Why it mattered:** Rules kept only in reminders couldn't be reviewed. Copying the kit into each tool's instruction file would trade that for rules kept in two places, the risk [A rule contradicted the router](#2026-12-16--a-rule-contradicted-the-router) records: an agent follows whichever file it read last.
-- **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. See [Setting up](house-rules/README.md#setting-up).
+- **What changed:** Each tool's instruction file holds a pointer to house-rules and copies nothing from it, so every session starts from the same written rules. See [A project's facts](house-rules/README.md#a-projects-facts).
 
 ### Written rules competed with tool defaults
 
