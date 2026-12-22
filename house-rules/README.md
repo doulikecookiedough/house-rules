@@ -7,7 +7,7 @@ Each step of a session has a skill in [`skills/`](skills/), holding its procedur
 ## At the start of every session
 
 1. **Before any answer or write, whatever the request, read this page and the [guidelines](skills/README.md).**
-2. **Before the first write, check the repository is set up:** its `AGENTS.md` or `CLAUDE.md` points here and holds the facts [Setting up](#setting-up) lists. If not, say so, offer to set it up, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it.
+2. **Before the first write, check the repository is set up:** the instruction file this agent read, such as `AGENTS.md` or `CLAUDE.md`, points here and holds the facts [Setting up](#setting-up) lists. If not, say so, offer to set it up, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
 A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full.
@@ -68,6 +68,6 @@ The same file holds the facts the skills need about the repository:
 - **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
 - **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
-The agent drafts the block and the facts from the repository itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything. Each place the repository's own rules disagree with the kit is listed, quoting both sides, for the human to settle.
+The agent drafts the block and the facts from the repository itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything. The facts give the kit and the instruction file a commit area, and a yellow row among the risky parts, since they change how every agent behaves, and the two are committed together as one change. Each place the repository's own rules disagree with the kit is listed, quoting both sides, for the human to settle.
 
 `hrules update` replaces the kit's own files with a newer version, so a rule specific to the repository belongs in its instruction file, never in `house-rules/`. The update is reviewed with the human and committed as one change, because a kit split across commits would mix two versions.
