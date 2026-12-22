@@ -65,7 +65,7 @@ Work is ready to merge when:
 
 Findings are answered on the same branch, under the same rules, as [the priorities](../review-code/SKILL.md#priorities) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
-A P1, or a finding shaped like an earlier one, starts with a root-cause note before any code is written, because fixing the one place a rule broke leaves the others for the next round to find:
+A P1, or a P2 shaped like an earlier finding, takes a root-cause note before any code is written, because fixing the one place a rule broke leaves the others for the next round to find:
 
 - **The rule that broke,** stated as what must always hold, such as "a cancelled invoice is never downloaded".
 - **Every place that rule is enforced or assumed,** found by searching the code rather than recalled: its callers, its pages, and the paths beside the one that broke.

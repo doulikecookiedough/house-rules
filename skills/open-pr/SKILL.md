@@ -11,7 +11,7 @@ This skill takes a branch that [`review-code`](../review-code/SKILL.md) left wit
 
 1. **Check [Done](../implement-issue/SKILL.md#done)** in full, including the review's findings. Anything unmet goes back to `implement-issue`.
 2. **Update from the base:** merge the freshly fetched base branch, or production for a [hotfix](#releasing), into the work's branch, then run the full checks again. A conflict that isn't mechanical is a reason to stop and ask.
-3. **Draft the text** in [the pull request's format](#the-pull-request). From the review, only a P1 and how it was resolved goes in. Reread it as someone who wasn't there.
+3. **Draft the text** in [the pull request's format](#the-pull-request). From the review, only a finding that took a [root-cause note](../implement-issue/SKILL.md#answering-a-review) goes in, with how it was resolved. Reread it as someone who wasn't there.
 4. **Show the title and body, and end the turn.** The yes comes in the human's next message. It is never assumed, and the text is never shown and opened in the same turn. Changes go into the text before anything is pushed.
 5. **Push and open:** confirm the current branch is the work's branch, since parallel working copies can switch it underneath a session; push it; open the pull request against the base, or production for a hotfix, with the approved text; and report the link.
 6. **Watch the checks** until they finish, then report that the pull request is ready for the human, or that a check failed, with its cause and a recommended fix, in the shape [Asking the human](../README.md#asking-the-human) sets out. Nothing is fixed until the human says yes, and the fix goes through `implement-issue`. A check that passes on a re-run is reported as flaky, never quietly re-run, and a failure unrelated to the change, such as an outage, is reported as exactly that.
@@ -35,7 +35,7 @@ The test: someone a year from now, with only the pull request and its issue, can
 Closes #<issue>.
 ```
 
-What surfaced while building and changed the work, a P1 found in review, with the places its fix covers, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
+What surfaced while building and changed the work, a finding from review that took a root-cause note, naming the places its fix covers, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
 
 ```markdown
 Feature-31: Add Invoice PDF Downloads

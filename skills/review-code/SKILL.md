@@ -19,7 +19,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
    5. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, and nothing carries meta-commentary.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it, and a finding shaped like an earlier one says so. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it, and a P2 shaped like an earlier finding says so. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
 5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. When two rounds in a row have found a P1 or P2 in the same area, the next round is a design review instead: a fresh agent, given the issue, the branch and the findings so far, asks whether the design is the right shape for the goal rather than hunting for more bugs, and its answer goes to the human before any more fixes. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
@@ -27,7 +27,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 | Priority | Means | For example | The builder |
 |---|---|---|---|
 | **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses its local fix, its structural fix, or rethinking the approach |
-| **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
+| **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes; a P2 shaped like an earlier finding takes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) first |
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
