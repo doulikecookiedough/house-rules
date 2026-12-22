@@ -9,7 +9,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## Review
 
-1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are, and for a later round the earlier rounds' reports, read after its own pass so they don't steer it. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Is anything missing that it implies, such as another place the same rule lives, a migration, a test or a doc? Do its commits tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, or a reason it wasn't done, and nothing goes beyond the issue.
@@ -20,7 +20,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
 4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it, and a P2 shaped like an earlier finding says so. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. When two rounds in a row have found a P1 or P2 in the same area, the next round is a design review instead: a fresh agent, given the issue, the branch and the findings so far, asks whether the design is the right shape for the goal rather than hunting for more bugs, and its answer goes to the human before any more fixes. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. A design review, which the builder asks for after two rounds about the same rule or flow, asks whether the design is the right shape for the goal rather than hunting for more bugs, and ends with a design question for the human. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
 
@@ -42,7 +42,7 @@ A review goes in the conversation for a branch, or as comments on an open pull r
 ```markdown
 ## Review · <branch or pull request> at <commit> · round <n>
 
-**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or only the named fixes checked>
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, a design question for the human, or only the named fixes checked>
 
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 

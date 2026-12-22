@@ -74,6 +74,8 @@ A P1, or a P2 shaped like an earlier finding, takes a root-cause note before any
 
 The note goes to the human with the finding, and the human chooses. The chosen fix covers every place the note lists, and the pull request names them.
 
+When two review rounds in a row find a P1 or P2 about the same rule or flow, wherever in the code it shows, stop before fixing the second. Ask a fresh agent for a design review of the branch as it stands, given the issue, the branch, where the house rules are and the rounds' reports, and take its answer to the human with the root-cause note.
+
 ## More than one agent
 
 - **One issue, one branch, one agent,** each with its own working copy and its own test database, coordinating through the repository, never through each other's conversations.
