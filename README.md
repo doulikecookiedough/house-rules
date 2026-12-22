@@ -21,7 +21,7 @@ The first time in a project, the agent offers to write down the project's facts,
 ## At the start of every session
 
 1. **Before any answer or write, whatever the request, read this page and the [guidelines](skills/README.md).**
-2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it.
+2. **Before the first write, check the project's facts:** the instruction file this agent read in the project, such as `AGENTS.md` or `CLAUDE.md`, holds the facts [A project's facts](#a-projects-facts) lists. If not, say so, offer to draft them, and wait for the answer. If the human declines, carry on, and ask for a fact when a step needs it. Where the project's instruction file and the kit disagree, ask before acting.
 3. **Before the first write, gather bearings** with [`gather-bearings`](skills/gather-bearings/SKILL.md). A message that picks up earlier work, such as "good morning", "where were we?" or "let's continue", asks for bearings too.
 
 A request that only reads, such as explaining a rule, reviewing a file or answering a question, starts after step 1. Only reading means nothing is written, pushed or published: reading files, the history, issues and pull requests counts, and so do `git fetch` and a check that leaves the working tree as it found it. A request that's unclear starts in full.
