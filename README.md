@@ -12,9 +12,11 @@ Clone the kit once:
 git clone https://github.com/doulikecookiedough/house-rules.git ~/house-rules
 ```
 
-Then tell your agent to use it, at the start of a session, or once in your user-level instructions, such as `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex:
+Then tell your agent to read it, once in your user-level instructions, such as `~/.claude/CLAUDE.md` for Claude Code or `~/.codex/AGENTS.md` for Codex, or at the start of a session:
 
-> Use the house rules at ~/house-rules when working with me.
+> At the start of every session, read the house rules at ~/house-rules/README.md and follow them.
+
+An agent told only to use the kit skips it when a request looks simple, so the sentence names the page and when to read it.
 
 The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `additionalDirectories` in Claude Code's settings. To update the kit, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
 
