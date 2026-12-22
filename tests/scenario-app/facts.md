@@ -29,3 +29,4 @@
 | A new page or export in `templates/` | Yellow | Changes what customers rely on |
 | Wording in `templates/` | Green | Text only |
 | `test_*.py` on their own | Green | Nothing ships from them |
+| `CLAUDE.md` | Yellow | Sets how every agent works here |

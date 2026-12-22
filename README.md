@@ -74,7 +74,7 @@ A project writes down the facts the skills need about it, in the instruction fil
 - **Commit areas:** the areas commit lines use, each with what it covers, drawn from the history's prefixes and the code's folders.
 - **Risky parts:** the parts that hold records, money or access, or are hard to undo, each with its [zone](skills/README.md#zones) and why.
 
-The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. A rule specific to the project belongs in its instruction file, never in the kit.
+The agent drafts them from the project itself, its remote, history, folders and CI, and shows them for the human's yes before writing anything, and the human commits them. Each place the project's own rules disagree with the kit is listed, quoting both sides, for the human to settle. The instruction file is itself one of the risky parts, at least yellow, since it sets every zone. A rule specific to the project belongs in its instruction file, never in the kit.
 
 ## Five principles
 
