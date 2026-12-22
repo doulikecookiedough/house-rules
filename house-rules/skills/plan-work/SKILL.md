@@ -15,7 +15,7 @@ This skill writes plans and issues, following the [guidelines](../README.md). It
 4. **Present the plan with the full text of every issue,** each with its title and zone label, and wait for one yes for the set. Any change goes into the plan and the issues before anything is created.
 5. **Create them,** the parent first, then each slice with its zone label, and report the links. If a zone label doesn't exist yet, ask before creating it.
 
-An issue picked to build that isn't ready is shaped the same way, starting from what its author observed, such as the steps to reproduce a bug, and is updated in place. With several slices, it becomes the parent. Text that someone other than the human wrote is kept at the end, under **Original report**.
+An issue picked to build that isn't ready is shaped the same way, starting from what its author observed, such as the steps to reproduce a bug, and is updated in place. Before its body is replaced, compare the new one with the old and name anything left out, with its reason, for the human to confirm. With several slices, it becomes the parent. Text that someone other than the human wrote is kept at the end, under **Original report**.
 
 ## Ready to build
 
