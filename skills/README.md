@@ -42,7 +42,7 @@ Issues, commits, pull requests, reviews and code comments are read far more ofte
 
 Anything that reaches other people or can't easily be taken back waits for the human's yes, and an agent never merges, releases or approves its own work.
 
-An agent also stops and asks when the approach may be wrong: a fix feels like a patch rather than a fix at the source, a review raises a P1, new findings keep surfacing in later rounds, or a check would pass only if a test were weakened. And it hands back a decision that isn't its own: a question about the product, the domain, legal matters, money or security that the issue doesn't settle, work beyond the issue, a step that's hard to undo, or anything it isn't sure of. Whether a known risk to a record or to money is acceptable is always such a question.
+An agent also stops and asks when the approach may be wrong: a fix feels like a patch rather than a fix at the source, a review raises a P1, two review rounds in a row find a P1 or P2 in the same area, or a check would pass only if a test were weakened. And it hands back a decision that isn't its own: a question about the product, the domain, legal matters, money or security that the issue doesn't settle, work beyond the issue, a step that's hard to undo, or anything it isn't sure of. Whether a known risk to a record or to money is acceptable is always such a question.
 
 Every question takes the same shape, so it can be answered quickly:
 

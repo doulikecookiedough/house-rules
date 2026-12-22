@@ -20,7 +20,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
 4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it, and a finding shaped like an earlier one says so. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. When two rounds in a row have found a P1 or P2 in the same area, the next round is a design review instead: a fresh agent, given the issue, the branch and the findings so far, asks whether the design is the right shape for the goal rather than hunting for more bugs, and its answer goes to the human before any more fixes. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
 
