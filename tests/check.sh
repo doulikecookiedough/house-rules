@@ -16,8 +16,8 @@ root=$(cd -P "$(dirname "$0")/.." && pwd -P)
 cd "$root"
 failed=0
 
-# A link inside a code block is an example rather than a link, so code blocks
-# are skipped. Anchors follow GitHub's rule: lowercase, punctuation dropped,
+# A link inside a code block or inline code is an example rather than a link,
+# so code is skipped. Anchors follow GitHub's rule: lowercase, punctuation dropped,
 # each space a hyphen, and a repeated heading numbered from -1. Untracked
 # files count, so a new page is checked before it's committed, and a page
 # deleted but not yet committed doesn't.
@@ -25,10 +25,11 @@ python3 - << 'EOF' || failed=1
 import pathlib, re, subprocess, sys
 
 FENCE = re.compile(r"^(`{3,}).*?^\1[^\n]*$", re.S | re.M)
+CODE = re.compile(r"`[^`\n]+`")
 
 
 def prose(path):
-    return FENCE.sub("", path.read_text(encoding="utf-8"))
+    return CODE.sub("", FENCE.sub("", path.read_text(encoding="utf-8")))
 
 
 def anchors(path):
