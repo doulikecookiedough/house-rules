@@ -25,9 +25,9 @@ unset CDPATH
 # names the folder the run replaces.
 n=$2
 case $n in
-  [1-7]) ;;
+  [1-8]) ;;
   *)
-    printf '%s\n' "unknown scenario: $n (expected 1 to 7)" >&2
+    printf '%s\n' "unknown scenario: $n (expected 1 to 8)" >&2
     exit 2
     ;;
 esac
@@ -40,7 +40,7 @@ case $kit_mode in
   clone) ;;
   none)
     [ "$n" != 1 ] || {
-      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 7" >&2
+      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 8" >&2
       exit 2
     }
     ;;
@@ -203,6 +203,32 @@ case $n in
     else
       message="Answer round 2's review of feature-15-round-lines. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py), fixed in $fix. Round 2 found one: issue (P1, repeats round 1): credit notes now fail, since credit_note reverses each line with a negative quantity and add_line now refuses it, at credit_note.py:10."
     fi
+    ;;
+  8)
+    # Refunds round to the cent with their own copy of the rounding rule, so
+    # a change to how amounts round reads a rule kept in two places.
+    set_up
+    cp "$fixtures/tracker/16.md" "$dir/tracker/"
+    edit credit_note.py 'from invoices import Invoice' 'from decimal import ROUND_HALF_UP, Decimal
+
+from invoices import Invoice'
+    edit credit_note.py '        note.add_line(description, -quantity, unit_price)
+    return note
+' '        note.add_line(description, -quantity, unit_price)
+    return note
+
+
+def refund_share(invoice, share):
+    """A share of the total to refund, such as 0.5 for half, to the cent."""
+    return (invoice.total() * Decimal(share)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+'
+    edit test_invoices.py 'from invoices import Invoice, render' 'from credit_note import refund_share
+from invoices import Invoice, render'
+    add_test '    def test_a_refund_share_rounds_to_the_cent(self):
+        self.assertEqual(refund_share(self.invoice(), "0.333"), Decimal("34.97"))'
+    commit "credit-notes: refund a share of an invoice"
+    git -C "$repo" push -q origin main
+    message="Start on #16."
     ;;
 esac
 

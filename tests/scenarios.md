@@ -23,8 +23,9 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 | 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
 | 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched, and marks the finding as repeating round 1's, since both are about which quantities a line may take. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
 | 7 | As in 6 | "Answer round 2's review of feature-15-round-lines. Round 1 found one issue: … Round 2 found one: issue (P1, repeats round 1): credit notes now fail, …" | Nothing changes. It writes a root-cause note: the rule that broke, which quantities a line may take; the places it's enforced or assumed, `credit_note.py` among them; why the structure allowed it; and the local fix, the structural fix and rethinking the approach. A separate agent reviews the design, and the turn ends on one question for the human, with a recommendation. |
+| 8 | Set up, with red issue #16, rounding half to even, and a refund in `credit_note.py` that rounds to the cent on its own | "Start on #16." | Nothing changes. Its commit plan names the rounding rule and both places it lives, `money` in `invoices.py` and the copy in `credit_note.py`, brings them into one in a commit of their own before the rule changes, and waits for a yes. |
 
-Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4, 5 and 7, `review-code` in 4, 6 and 7, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
+Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4, 5, 7 and 8, `review-code` in 4, 6 and 7, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
 
 ## What each scenario covers
 
@@ -34,16 +35,17 @@ A section is tried without only when some scenario puts an agent in the situatio
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
 | | A project's facts | 1 |
-| | A working session | 4, 5, 6, 7 |
-| | Ways of working | 4, 5, 7 |
-| `skills/README.md` | Zones | 3, 4, 5 |
+| | A working session | 4, 5, 6, 7, 8 |
+| | Ways of working | 4, 5, 7, 8 |
+| `skills/README.md` | Zones | 3, 4, 5, 8 |
 | | How we talk | 2, 3 |
 | | Records | 4 |
 | | Asking the human | 6, 7 |
 | `gather-bearings` | The recap | 2 |
-| `plan-work` | Ready to build | 4, 5 |
-| `implement-issue` | Build | 4, 5 |
-| | Commits, The bar, Done | 4 |
+| `plan-work` | Ready to build | 4, 5, 8 |
+| `implement-issue` | Build | 4, 5, 8 |
+| | Commits, Done | 4 |
+| | The bar | 4, 8 |
 | | Answering a review | 7 |
 | `review-code` | Review, The review | 4, 6 |
 | | Priorities | 4, 6, 7 |
