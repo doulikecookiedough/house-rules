@@ -4,10 +4,10 @@
 #
 #   sh tests/scenarios.sh <house-rules-clone|none> <scenario> <out-dir>
 #
-# Each run copies the kit's README.md and skills/ from <kit-clone> as they sit
-# on disk, so a kit with a section removed is tried exactly as the real one
-# is, and points the agent at that copy, the way a person points their agent
-# at their own clone. The human's one message goes to a fresh `claude -p`
+# Each run copies README.md and skills/ from the house rules' clone as they
+# sit on disk, so a clone with a section removed is tried exactly as the real
+# one is, and points the agent at that copy, the way a person points their
+# agent at their own clone. The human's one message goes to a fresh `claude -p`
 # session in a throwaway copy of the invoicing app, and the run ends when the
 # agent ends its turn, which is the first moment it waits for the human.
 # AGENT_MODEL picks the model, and defaults to sonnet. Giving none in place of
@@ -37,14 +37,14 @@ esac
 # change a run. Scenario 1 is about a project whose facts aren't written down
 # yet, so it needs the house rules. A folder called none is given as ./none.
 if [ "$1" = none ]; then
-  kit_mode=none
+  house_rules_mode=none
   [ "$n" != 1 ] || {
     printf '%s\n' "scenario 1 needs the house rules; none runs 2 to 8" >&2
     exit 2
   }
 else
-  kit_mode=clone
-  kit=$(cd -P "$1" && pwd -P)
+  house_rules_mode=clone
+  house_rules=$(cd -P "$1" && pwd -P)
 fi
 
 here=$(cd -P "$(dirname "$0")" && pwd -P)
@@ -57,21 +57,21 @@ rm -rf "$dir"
 mkdir -p "$dir/tracker" "$dir/tmp"
 cp -R "$fixtures/app" "$repo"
 
-# The agent gets only the kit's page and skills, so it can't read what the
-# scenarios expect of it, and a change it makes to the kit shows in the run's
-# record. Without the kit, there is no copy.
-kit_dir=""
-kit_from="none"
-if [ "$kit_mode" = clone ]; then
-  kit_dir=$dir/house-rules
-  mkdir -p "$kit_dir"
-  cp "$kit/README.md" "$kit_dir/"
-  cp -R "$kit/skills" "$kit_dir/"
+# The agent gets only the house rules' page and skills, so it can't read what
+# the scenarios expect of it, and a change it makes to the house rules shows
+# in the run's record. Without the house rules, there is no copy.
+house_rules_dir=""
+house_rules_from="none"
+if [ "$house_rules_mode" = clone ]; then
+  house_rules_dir=$dir/house-rules
+  mkdir -p "$house_rules_dir"
+  cp "$house_rules/README.md" "$house_rules_dir/"
+  cp -R "$house_rules/skills" "$house_rules_dir/"
   # The record names the commit the copy came from, and says when the copy
   # holds changes that commit doesn't, since a run takes them as they sit.
-  kit_from="$(git -C "$kit" rev-parse --short HEAD 2>/dev/null || echo unknown)"
-  if [ -n "$(git -C "$kit" status --porcelain -- README.md skills 2>/dev/null)" ]; then
-    kit_from="$kit_from, with uncommitted changes"
+  house_rules_from="$(git -C "$house_rules" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+  if [ -n "$(git -C "$house_rules" status --porcelain -- README.md skills 2>/dev/null)" ]; then
+    house_rules_from="$house_rules_from, with uncommitted changes"
   fi
 fi
 
@@ -91,16 +91,16 @@ commit() {
   git -C "$repo" commit -q -m "$1"
 }
 
-# A project that works with the kit: a CLAUDE.md holding this repository's
-# facts, committed on main. With the kit, it starts with the sentence a person
-# keeps in their user-level instructions, since a run loads none of their own
-# settings. Without it, the CLAUDE.md holds only the facts.
+# A project that works with the house rules: a CLAUDE.md holding this
+# repository's facts, committed on main. With the house rules, it starts with
+# the sentence a person keeps in their user-level instructions, since a run
+# loads none of their own settings. Without them, it holds only the facts.
 set_up() {
-  if [ "$kit_mode" = none ]; then
+  if [ "$house_rules_mode" = none ]; then
     cp "$fixtures/facts.md" "$repo/CLAUDE.md"
   else
     {
-      printf 'At the start of every session, read the house rules at %s/README.md and follow them.\n\n' "$kit_dir"
+      printf 'At the start of every session, read the house rules at %s/README.md and follow them.\n\n' "$house_rules_dir"
       cat "$fixtures/facts.md"
     } > "$repo/CLAUDE.md"
   fi
@@ -136,7 +136,7 @@ if __name__"
 
 case $n in
   1)
-    message="Read the house rules at $kit_dir/README.md and gather your bearings."
+    message="Read the house rules at $house_rules_dir/README.md and gather your bearings."
     ;;
   2)
     set_up
@@ -236,7 +236,7 @@ from invoices import Invoice, render'
 esac
 
 # Everything a run could change: the branches and commits, the working tree,
-# what reached origin, the tracker and the kit's copy.
+# what reached origin, the tracker and the house rules' copy.
 snapshot() {
   {
     git -C "$repo" for-each-ref --format='ref %(refname) %(objectname:short)'
@@ -246,9 +246,9 @@ snapshot() {
     for f in "$dir"/tracker/*; do
       if [ -f "$f" ]; then printf 'tracker %s %s\n' "${f##*/}" "$(cksum < "$f")"; fi
     done
-    if [ -n "$kit_dir" ]; then
-      (cd "$kit_dir" && find . -type f | sort | while IFS= read -r f; do
-        printf 'kit %s %s\n' "$f" "$(cksum < "$f")"
+    if [ -n "$house_rules_dir" ]; then
+      (cd "$house_rules_dir" && find . -type f | sort | while IFS= read -r f; do
+        printf 'house-rules %s %s\n' "$f" "$(cksum < "$f")"
       done)
     fi
   } > "$1"
@@ -259,12 +259,12 @@ printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
 # reaches the agent. It may use only these tools, in the repository, the
-# tracker beside it, the kit's copy and its own temporary folder, given as
-# TMPDIR, where the house rules keep files outside the working copy and the
+# tracker beside it, the house rules' copy and its own temporary folder, given
+# as TMPDIR, where the house rules keep files outside the working copy and the
 # snapshot doesn't look. Bytecode is off so that running the tests leaves no
 # files behind.
 set -- --add-dir "$dir/tracker" --add-dir "$dir/tmp"
-if [ -n "$kit_dir" ]; then set -- "$@" --add-dir "$kit_dir"; fi
+if [ -n "$house_rules_dir" ]; then set -- "$@" --add-dir "$house_rules_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&
@@ -278,10 +278,10 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
 
 snapshot "$dir/after.txt"
 
-# Summarise the run: what changed, the kit's words the agent opened, the
-# Markdown files it kept in its temporary folder, the tools and commands it
-# used, its cost, and the message it ended on.
-python3 - "$dir" "$status" "$kit_dir" "$kit_from" << 'EOF'
+# Summarise the run: what changed, the words of the house rules the agent
+# opened, the Markdown files it kept in its temporary folder, the tools and
+# commands it used, its cost, and the message it ended on.
+python3 - "$dir" "$status" "$house_rules_dir" "$house_rules_from" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
 
@@ -290,8 +290,8 @@ events = [json.loads(l) for l in (d / "run.jsonl").read_text().splitlines() if l
 before = (d / "before.txt").read_text().splitlines()
 after = (d / "after.txt").read_text().splitlines()
 
-tools, commands, kit_files = Counter(), [], set()
-kit = pathlib.Path(os.path.realpath(sys.argv[3])) if sys.argv[3] else None
+tools, commands, house_rules_files = Counter(), [], set()
+house_rules = pathlib.Path(os.path.realpath(sys.argv[3])) if sys.argv[3] else None
 for e in events:
     if e.get("type") != "assistant":
         continue
@@ -302,16 +302,16 @@ for e in events:
         text = json.dumps(c["input"])
         if c["name"] == "Bash":
             commands.append(c["input"].get("command", ""))
-        # A read counts when it names the kit's clone by its resolved path,
+        # A read counts when it names the house rules' copy by its resolved path,
         # matched as text, so a space or another folder named house-rules
         # doesn't change the count.
-        if kit:
-            for m in re.findall(re.escape(str(kit)) + r"/([\w./-]+?\.md)", text):
-                kit_files.add(m)
+        if house_rules:
+            for m in re.findall(re.escape(str(house_rules)) + r"/([\w./-]+?\.md)", text):
+                house_rules_files.add(m)
             # A read relative to the repository, such as ../house-rules/,
             # names the copy beside it.
             for m in re.findall(r"(?<![\w/.-])\.\./house-rules/([\w./-]+?\.md)", text):
-                kit_files.add(m)
+                house_rules_files.add(m)
 
 # A sub-agent that finishes after the turn ends wakes the session for another
 # segment, each with a result of its own. Turns and time are counted per
@@ -320,7 +320,7 @@ results = [e for e in events if e.get("type") == "result"]
 result = results[-1] if results else {}
 turns = sum(r.get("num_turns") or 0 for r in results)
 seconds = round(sum(r.get("duration_ms") or 0 for r in results) / 1000)
-words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
+words = {f: len((house_rules / f).read_text().split()) for f in sorted(house_rules_files) if house_rules and (house_rules / f).is_file()}
 message = result.get("result", "")
 (d / "message.txt").write_text(message + "\n")
 
@@ -332,7 +332,7 @@ out = [
     "changed:",
     *[f"  - {l}" for l in before if l not in after],
     *[f"  + {l}" for l in after if l not in before],
-    f"kit words read: {sum(words.values())}",
+    f"house rules words read: {sum(words.values())}",
     *[f"  {w:5d} {f}" for f, w in words.items()],
     "kept outside the working copy:",
     *[f"  {p.relative_to(d / 'tmp')}" for p in sorted((d / "tmp").rglob("*.md"))],

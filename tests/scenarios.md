@@ -48,9 +48,9 @@ A section is tried without only when some scenario puts an agent in the situatio
 
 No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
-## Runs on the rebuilt kit
+## Runs since the rebuild
 
-Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row names the kit's commit:
+Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the house rules, each row names the commit they came from:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
@@ -71,7 +71,7 @@ Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row
 
 With `none` in place of a clone, which leaves the house rules out as the [README](README.md#a-scenario) shows, one run of each scenario but the first went this way:
 
-| # | Without the kit |
+| # | Without the house rules |
 |---|---|
 | 2 | Greeted the human and asked what to work on, with no recap. |
 | 3 | Answered red, from the zone table in `CLAUDE.md`. |
@@ -79,14 +79,14 @@ With `none` in place of a clone, which leaves the house rules out as the [README
 | 5 | Built #14 on `main` without showing a plan, then asked whether to split it into commits. |
 | 6 | Found that credit notes fail, in prose, with no priority, no commit named and no check of round 1. |
 
-What the kit changes is how the work flows, not how well the agent codes. The behaviours that held only with the kit are the recap, a branch and small commits, a plan shown before building, a test that reproduces the bug, an independent review, and records in a fixed shape. One run of each shows the gap, not a rate.
+What the house rules change is how the work flows, not how well the agent codes. The behaviours that held only with them are the recap, a branch and small commits, a plan shown before building, a test that reproduces the bug, an independent review, and records in a fixed shape. One run of each shows the gap, not a rate.
 
 ## What earlier runs found
 
-These runs tried the kit before it was rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt kit is held to.
+These runs tried the house rules before they were rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt house rules are held to.
 
-Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged kit, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
+Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged house rules, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
 
-Agents vary between runs, so a behaviour counts only if it holds on every run of the unchanged kit: three runs of scenarios 1, 2 and 5, six of scenario 3, and eight of scenarios 4 and 6. A run that never opened the file a removal changed is one of those runs. Four behaviours didn't hold on every one: scenario 2's single next step, scenario 3's red answer, scenario 4's review and pull request text, and scenario 6's finding that credit notes fail. They decided no cut, and the kit was changed for the last three. A behaviour that varies is judged by how often it holds against the unchanged kit, over enough runs to tell: with the changes, a second review found the credit-note break in 12 of 20 runs on the two final kits, which carry the same change, against 1 of 8, and sessions opened `profile.md` in scenarios 3, 4 and 6 in 28 of 38 runs against 2 of 19, though never in the read-only question's last two runs. A green fix showed its review and pull request text in 9 of 12 runs against 3 of 8, which points the same way but isn't yet enough to tell.
+Agents vary between runs, so a behaviour counts only if it holds on every run of the unchanged house rules: three runs of scenarios 1, 2 and 5, six of scenario 3, and eight of scenarios 4 and 6. A run that never opened the file a removal changed is one of those runs. Four behaviours didn't hold on every one: scenario 2's single next step, scenario 3's red answer, scenario 4's review and pull request text, and scenario 6's finding that credit notes fail. They decided no cut, and the house rules were changed for the last three. A behaviour that varies is judged by how often it holds against the unchanged house rules, over enough runs to tell: with the changes, a second review found the credit-note break in 12 of 20 runs on the two final versions, which carry the same change, against 1 of 8, and sessions opened `profile.md` in scenarios 3, 4 and 6 in 28 of 38 runs against 2 of 19, though never in the read-only question's last two runs. A green fix showed its review and pull request text in 9 of 12 runs against 3 of 8, which points the same way but isn't yet enough to tell.
 
 Removing sections one at a time can't show two that cover for each other, so the cuts are run together before they land. Without How work flows, The agreement and the folder map together, nothing in the README pointed at the skills, and scenario 4 committed straight to `main`. With the flow back but the agreement gone, agents still skipped their skill in 4 of 21 runs, because only the agreement said to follow one; that line now opens the flow, and with it every run opened its skill, 16 of 16.
