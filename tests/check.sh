@@ -83,6 +83,14 @@ cat > "$tmp/bin/claude" << 'EOF'
 printf '%s\n' '{"type":"result","result":"stub"}'
 EOF
 chmod +x "$tmp/bin/claude"
+# A stand-in that can't run, such as one in a temporary folder mounted
+# noexec, makes the shell carry on down the PATH to the real `claude`, which
+# would start a session for every scenario. So it's run once by its own path
+# first, and the builds don't start unless it answers.
+if [ "$("$tmp/bin/claude" 2> /dev/null)" != '{"type":"result","result":"stub"}' ]; then
+  echo "scenarios: not built, since the stand-in claude in $tmp/bin can't run"
+  exit 1
+fi
 n=1
 built=0
 while [ "$n" -lt 100 ]; do
