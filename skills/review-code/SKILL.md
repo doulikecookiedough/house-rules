@@ -9,7 +9,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## Review
 
-1. **Start fresh, every round.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are, and for a later round the earlier rounds' reports. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh, every round.** The reviewer is a different agent from the builder: a new session, or a sub-agent. Its brief gives only the issue number, the branch and where the house rules are, and for a later round where the earlier rounds' reports are, never what they say or what to look for. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Is anything missing that it implies, such as another place the same rule lives, a migration, a test or a doc? Do its commits tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, or a reason it wasn't done, and nothing goes beyond the issue.
@@ -62,7 +62,7 @@ Findings come in priority order, then questions and praise. Each starts with a l
 
 ## A design review
 
-When a repeat stops the loop, a fresh agent reviews the design rather than hunting for more bugs. Its brief is a later round's, as [Review](#review) sets out, plus the root-cause note, which it also reads only after its own pass. It asks whether the design is the right shape for the issue's goal and which of the note's options to recommend, and reports in [the review's format](#the-review) with a design question for the human as its verdict. Its recommendation completes the note, so the human answers one question.
+When a repeat stops the loop, a fresh agent reviews the design rather than hunting for more bugs. Its brief is a later round's, as [Review](#review) sets out, plus where the root-cause note is, which it also reads only after its own pass. It asks whether the design is the right shape for the issue's goal and which of the note's options to recommend, and reports in [the review's format](#the-review) with a design question for the human as its verdict. Its recommendation completes the note, so the human answers one question.
 
 ## On GitHub
 
