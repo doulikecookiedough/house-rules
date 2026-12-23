@@ -25,7 +25,18 @@ A scenario needs the `claude` CLI, signed in, as well, and each run is one agent
 sh tests/scenarios.sh <house-rules-clone|none> <scenario> <out-dir>
 ```
 
-The first argument is the clone of House Rules to try, or `none` to run without them. For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
+- **`<house-rules-clone|none>`** is the clone of House Rules to try: `.` for this working copy, or `~/house-rules` for the clone your agent reads. `none` runs without house rules.
+- **`<scenario>`** is a scenario's number in [the set](scenarios.md#the-set), such as `4`.
+- **`<out-dir>`** is where runs go, such as `../runs`. Keep it outside the clone, so the fast checks and `git status` don't pick it up. A run goes in `<out-dir>/<scenario>`, replacing any earlier run there.
+
+From the clone's root:
+
+```sh
+sh tests/scenarios.sh . 4 ../runs                    # this working copy's house rules on scenario 4, into ../runs/4
+sh tests/scenarios.sh none 4 ../runs-without         # the same scenario without house rules, into ../runs-without/4
+AGENT_MODEL=opus sh tests/scenarios.sh . 6 ../runs   # scenario 6 on another model
+cat ../runs/4/summary.txt                            # the run's record
+```
 
 Each scenario starts a fresh agent session in a throwaway copy of `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The copy has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. The session loads none of your own settings, and may use only a fixed list of tools, in the run's folder.
 
