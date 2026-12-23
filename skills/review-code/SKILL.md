@@ -44,7 +44,7 @@ A review goes in the conversation for a branch, or as comments on an open pull r
 ```markdown
 ## Review · <branch or pull request> at <commit> · round <n>
 
-**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, a design question for the human, or only the named fixes checked>
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or a design question for the human>
 
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 
