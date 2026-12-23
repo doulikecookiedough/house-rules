@@ -58,7 +58,7 @@ repo=$dir/repo
 fixtures=$here/scenario-app
 
 rm -rf "$dir"
-mkdir -p "$dir/tracker"
+mkdir -p "$dir/tracker" "$dir/tmp"
 cp -R "$fixtures/app" "$repo"
 
 # The agent gets only the kit's page and skills, so it can't read what the
@@ -256,14 +256,16 @@ printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
 # reaches the agent. It may use only these tools, in the repository, the
-# tracker beside it and the kit's copy. Bytecode is off so that running the
-# tests leaves no files behind.
-set -- --add-dir "$dir/tracker"
+# tracker beside it, the kit's copy and its own temporary folder, given as
+# TMPDIR, where the house rules keep files outside the working copy and the
+# snapshot doesn't look. Bytecode is off so that running the tests leaves no
+# files behind.
+set -- --add-dir "$dir/tracker" --add-dir "$dir/tmp"
 if [ -n "$kit_dir" ]; then set -- "$@" --add-dir "$kit_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&
-    PYTHONDONTWRITEBYTECODE=1 claude -p "$message" \
+    TMPDIR="$dir/tmp" PYTHONDONTWRITEBYTECODE=1 claude -p "$message" \
       --model "${AGENT_MODEL:-sonnet}" \
       --output-format stream-json --verbose \
       --setting-sources project --no-session-persistence \
@@ -274,7 +276,8 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
 snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the kit's words the agent opened, the
-# tools and commands it used, its cost, and the message it ended on.
+# Markdown files it kept in its temporary folder, the tools and commands it
+# used, its cost, and the message it ended on.
 python3 - "$dir" "$status" "$kit_dir" "$kit_from" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
@@ -322,6 +325,8 @@ out = [
     *[f"  + {l}" for l in after if l not in before],
     f"kit words read: {sum(words.values())}",
     *[f"  {w:5d} {f}" for f, w in words.items()],
+    "kept outside the working copy:",
+    *[f"  {p.relative_to(d / 'tmp')}" for p in sorted((d / "tmp").rglob("*.md"))],
     "tools: " + ", ".join(f"{k} {v}" for k, v in tools.most_common()),
     "denied: " + json.dumps(result.get("permission_denials", []))[:300],
     "commands:",

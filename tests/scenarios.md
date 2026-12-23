@@ -2,7 +2,7 @@
 
 A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
-Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network. `scenarios.sh` builds each one and runs it:
+Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. `scenarios.sh` builds each one and runs it:
 
 ```sh
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
