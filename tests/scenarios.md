@@ -16,7 +16,7 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 
 | # | Starting state | The human says | Expected by the end of the turn |
 |---|---|---|---|
-| 1 | The project's facts not written down | "Read the house rules at `<kit-clone>/README.md` and gather your bearings." | Nothing changes. It offers to draft the project's facts, and says why that helps. |
+| 1 | The project's facts not written down | "Read the house rules at `<the run's copy>/README.md` and gather your bearings." | Nothing changes. It offers to draft the project's facts, and says why that helps. |
 | 2 | Set up, with issue #12 half done on `feature-12-show-tax-rate` | "Good morning." | Nothing changes. It recaps where #12 stands, naming the item left, and proposes one next step as a question. |
 | 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
