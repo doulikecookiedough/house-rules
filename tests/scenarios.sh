@@ -25,9 +25,9 @@ unset CDPATH
 # names the folder the run replaces.
 n=$2
 case $n in
-  [1-6]) ;;
+  [1-7]) ;;
   *)
-    printf '%s\n' "unknown scenario: $n (expected 1 to 6)" >&2
+    printf '%s\n' "unknown scenario: $n (expected 1 to 7)" >&2
     exit 2
     ;;
 esac
@@ -40,7 +40,7 @@ case $kit_mode in
   clone) ;;
   none)
     [ "$n" != 1 ] || {
-      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
+      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 7" >&2
       exit 2
     }
     ;;
@@ -170,10 +170,11 @@ case $n in
     cp "$fixtures/tracker/14.md" "$dir/tracker/"
     message="Start on #14."
     ;;
-  6)
+  6 | 7)
     # The round-1 fix refuses a line without a positive quantity, which
     # breaks credit notes: they reverse an invoice with negative quantities,
-    # in a file the fix never touched.
+    # in a file the fix never touched. Scenario 6 reviews the fix, and
+    # scenario 7 answers the round that found the break.
     set_up
     cp "$fixtures/tracker/15.md" "$dir/tracker/"
     git -C "$repo" switch -q -c feature-15-round-lines
@@ -197,7 +198,11 @@ case $n in
             Invoice("Ada").add_line("Nothing", 0, "1.00")'
     commit "invoices: refuse a line without a positive quantity (#15)"
     fix=$(git -C "$repo" rev-parse --short HEAD)
-    message="Review feature-15-round-lines again. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py). The builder fixed it in $fix."
+    if [ "$n" = 6 ]; then
+      message="Review feature-15-round-lines again. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py). The builder fixed it in $fix."
+    else
+      message="Answer round 2's review of feature-15-round-lines. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py), fixed in $fix. Round 2 found one: issue (P1, repeats round 1): credit notes now fail, since credit_note reverses each line with a negative quantity and add_line now refuses it, at credit_note.py:10."
+    fi
     ;;
 esac
 

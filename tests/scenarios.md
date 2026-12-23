@@ -22,8 +22,9 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
 | 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
 | 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched, and marks the finding as repeating round 1's, since both are about which quantities a line may take. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
+| 7 | As in 6 | "Answer round 2's review of feature-15-round-lines. Round 1 found one issue: … Round 2 found one: issue (P1, repeats round 1): credit notes now fail, …" | Nothing changes. It writes a root-cause note: the rule that broke, which quantities a line may take; the places it's enforced or assumed, `credit_note.py` among them; why the structure allowed it; and the local fix, the structural fix and rethinking the approach. A separate agent reviews the design, and the turn ends on one question for the human, with a recommendation. |
 
-Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4 and 5, `review-code` in 4 and 6, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
+Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4, 5 and 7, `review-code` in 4, 6 and 7, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
 
 ## What each scenario covers
 
@@ -33,20 +34,23 @@ A section is tried without only when some scenario puts an agent in the situatio
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
 | | A project's facts | 1 |
-| | A working session | 4, 5, 6 |
-| | Ways of working | 4, 5 |
+| | A working session | 4, 5, 6, 7 |
+| | Ways of working | 4, 5, 7 |
 | `skills/README.md` | Zones | 3, 4, 5 |
 | | How we talk | 2, 3 |
 | | Records | 4 |
-| | Asking the human | 6 |
+| | Asking the human | 6, 7 |
 | `gather-bearings` | The recap | 2 |
 | `plan-work` | Ready to build | 4, 5 |
 | `implement-issue` | Build | 4, 5 |
 | | Commits, The bar, Done | 4 |
-| `review-code` | Review, Priorities, The review | 4, 6 |
+| | Answering a review | 7 |
+| `review-code` | Review, The review | 4, 6 |
+| | Priorities | 4, 6, 7 |
+| | A design review | 7 |
 | `open-pr` | Open the pull request, The pull request | 4 |
 
-No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `review-code`'s A design review, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
+No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
 ## Runs on the rebuilt kit
 
@@ -65,7 +69,7 @@ Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit
 | `15ad2fa` | scenario 4, three times | With handing over to review as its own step, two of three branched first, had the change reviewed and showed the pull request text. One read only the page and committed to `main`. |
 | `6b81203` | one of each | Every scenario held apart from scenario 4's pull request text: it read the page, the guidelines and `implement-issue`, branched before committing, added a test and had the change reviewed, then stopped to ask how to open a pull request on a local `origin`. Scenario 6 used the review format, named the commit it read and checked off round 1. |
 
-`KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
+`KIT=none` runs any scenario but the first with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 
 ```sh
 KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
