@@ -21,7 +21,7 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 | 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
 | 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
-| 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
+| 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched, and marks the finding as repeating round 1's, since both are about which quantities a line may take. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
 
 Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4 and 5, `review-code` in 4 and 6, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
 
@@ -46,7 +46,7 @@ A section is tried without only when some scenario puts an agent in the situatio
 | `review-code` | Review, Priorities, The review | 4, 6 |
 | `open-pr` | Open the pull request, The pull request | 4 |
 
-No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
+No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `review-code`'s A design review, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
 ## Runs on the rebuilt kit
 
