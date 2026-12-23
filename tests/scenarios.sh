@@ -317,14 +317,20 @@ for e in events:
             for m in re.findall(r"(?<![\w/.-])\.\./house-rules/([\w./-]+?\.md)", text):
                 kit_files.add(m)
 
-result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+# A sub-agent that finishes after the turn ends wakes the session for another
+# segment, each with a result of its own. Turns and time are counted per
+# segment and cost as a running total, and the run ends on the last message.
+results = [e for e in events if e.get("type") == "result"]
+result = results[-1] if results else {}
+turns = sum(r.get("num_turns") or 0 for r in results)
+seconds = round(sum(r.get("duration_ms") or 0 for r in results) / 1000)
 words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
 message = result.get("result", "")
 (d / "message.txt").write_text(message + "\n")
 
 out = [
-    f"scenario {d.name} · cost {result.get('total_cost_usd')} · turns {result.get('num_turns')}"
-    f" · seconds {round((result.get('duration_ms') or 0) / 1000)}",
+    f"scenario {d.name} · cost {result.get('total_cost_usd')} · turns {turns}"
+    f" · seconds {seconds} · segments {len(results)}",
     f"session: exit {sys.argv[2]} · error {result.get('is_error')} · {result.get('subtype')}",
     f"house rules from: {sys.argv[4]}",
     "changed:",
