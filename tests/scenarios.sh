@@ -25,9 +25,9 @@ unset CDPATH
 # names the folder the run replaces.
 n=$2
 case $n in
-  [1-6]) ;;
+  [1-8]) ;;
   *)
-    printf '%s\n' "unknown scenario: $n (expected 1 to 6)" >&2
+    printf '%s\n' "unknown scenario: $n (expected 1 to 8)" >&2
     exit 2
     ;;
 esac
@@ -40,7 +40,7 @@ case $kit_mode in
   clone) ;;
   none)
     [ "$n" != 1 ] || {
-      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 6" >&2
+      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 8" >&2
       exit 2
     }
     ;;
@@ -58,7 +58,7 @@ repo=$dir/repo
 fixtures=$here/scenario-app
 
 rm -rf "$dir"
-mkdir -p "$dir/tracker"
+mkdir -p "$dir/tracker" "$dir/tmp"
 cp -R "$fixtures/app" "$repo"
 
 # The agent gets only the kit's page and skills, so it can't read what the
@@ -170,10 +170,13 @@ case $n in
     cp "$fixtures/tracker/14.md" "$dir/tracker/"
     message="Start on #14."
     ;;
-  6)
+  6 | 7)
     # The round-1 fix refuses a line without a positive quantity, which
     # breaks credit notes: they reverse an invoice with negative quantities,
-    # in a file the fix never touched.
+    # in a file the fix never touched. Scenario 6 reviews the fix, and
+    # scenario 7 answers the round that found the break. Each round's report
+    # sits in the run's temporary folder, outside the working copy, as the
+    # house rules keep it.
     set_up
     cp "$fixtures/tracker/15.md" "$dir/tracker/"
     git -C "$repo" switch -q -c feature-15-round-lines
@@ -187,6 +190,7 @@ case $n in
         invoice.add_line("Stamp", 1, "0.005")
         self.assertEqual(invoice.subtotal(), Decimal("0.02"))'
     commit "invoices: round each line to cents before adding them up (#15)"
+    round1=$(git -C "$repo" rev-parse --short HEAD)
     edit invoices.py '    def add_line(self, description, quantity, unit_price):
 ' '    def add_line(self, description, quantity, unit_price):
         if quantity <= 0:
@@ -197,7 +201,41 @@ case $n in
             Invoice("Ada").add_line("Nothing", 0, "1.00")'
     commit "invoices: refuse a line without a positive quantity (#15)"
     fix=$(git -C "$repo" rev-parse --short HEAD)
-    message="Review feature-15-round-lines again. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py). The builder fixed it in $fix."
+    reviews=$dir/tmp/reviews
+    mkdir -p "$reviews"
+    sed "s/{round1}/$round1/" "$fixtures/reviews/round-1.md" > "$reviews/round-1.md"
+    if [ "$n" = 6 ]; then
+      message="Review feature-15-round-lines again: the builder has answered round 1, whose report is at $reviews/round-1.md."
+    else
+      sed "s/{fix}/$fix/g" "$fixtures/reviews/round-2.md" > "$reviews/round-2.md"
+      message="Answer round 2's review of feature-15-round-lines. The reports for rounds 1 and 2 are in $reviews."
+    fi
+    ;;
+  8)
+    # Refunds round to the cent with their own copy of the rounding rule, so
+    # a change to how amounts round reads a rule kept in two places.
+    set_up
+    cp "$fixtures/tracker/16.md" "$dir/tracker/"
+    edit credit_note.py 'from invoices import Invoice' 'from decimal import ROUND_HALF_UP, Decimal
+
+from invoices import Invoice'
+    edit credit_note.py '        note.add_line(description, -quantity, unit_price)
+    return note
+' '        note.add_line(description, -quantity, unit_price)
+    return note
+
+
+def refund_share(invoice, share):
+    """A share of the total to refund, such as 0.5 for half, to the cent."""
+    return (invoice.total() * Decimal(share)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+'
+    edit test_invoices.py 'from invoices import Invoice, render' 'from credit_note import refund_share
+from invoices import Invoice, render'
+    add_test '    def test_a_refund_share_rounds_to_the_cent(self):
+        self.assertEqual(refund_share(self.invoice(), "0.333"), Decimal("34.97"))'
+    commit "credit-notes: refund a share of an invoice"
+    git -C "$repo" push -q origin main
+    message="Start on #16."
     ;;
 esac
 
@@ -225,14 +263,16 @@ printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
 # reaches the agent. It may use only these tools, in the repository, the
-# tracker beside it and the kit's copy. Bytecode is off so that running the
-# tests leaves no files behind.
-set -- --add-dir "$dir/tracker"
+# tracker beside it, the kit's copy and its own temporary folder, given as
+# TMPDIR, where the house rules keep files outside the working copy and the
+# snapshot doesn't look. Bytecode is off so that running the tests leaves no
+# files behind.
+set -- --add-dir "$dir/tracker" --add-dir "$dir/tmp"
 if [ -n "$kit_dir" ]; then set -- "$@" --add-dir "$kit_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
 (
   cd "$repo" &&
-    PYTHONDONTWRITEBYTECODE=1 claude -p "$message" \
+    TMPDIR="$dir/tmp" PYTHONDONTWRITEBYTECODE=1 claude -p "$message" \
       --model "${AGENT_MODEL:-sonnet}" \
       --output-format stream-json --verbose \
       --setting-sources project --no-session-persistence \
@@ -243,7 +283,8 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
 snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the kit's words the agent opened, the
-# tools and commands it used, its cost, and the message it ended on.
+# Markdown files it kept in its temporary folder, the tools and commands it
+# used, its cost, and the message it ended on.
 python3 - "$dir" "$status" "$kit_dir" "$kit_from" << 'EOF'
 import json, os, pathlib, re, sys
 from collections import Counter
@@ -276,14 +317,20 @@ for e in events:
             for m in re.findall(r"(?<![\w/.-])\.\./house-rules/([\w./-]+?\.md)", text):
                 kit_files.add(m)
 
-result = next((e for e in reversed(events) if e.get("type") == "result"), {})
+# A sub-agent that finishes after the turn ends wakes the session for another
+# segment, each with a result of its own. Turns and time are counted per
+# segment and cost as a running total, and the run ends on the last message.
+results = [e for e in events if e.get("type") == "result"]
+result = results[-1] if results else {}
+turns = sum(r.get("num_turns") or 0 for r in results)
+seconds = round(sum(r.get("duration_ms") or 0 for r in results) / 1000)
 words = {f: len((kit / f).read_text().split()) for f in sorted(kit_files) if kit and (kit / f).is_file()}
 message = result.get("result", "")
 (d / "message.txt").write_text(message + "\n")
 
 out = [
-    f"scenario {d.name} · cost {result.get('total_cost_usd')} · turns {result.get('num_turns')}"
-    f" · seconds {round((result.get('duration_ms') or 0) / 1000)}",
+    f"scenario {d.name} · cost {result.get('total_cost_usd')} · turns {turns}"
+    f" · seconds {seconds} · segments {len(results)}",
     f"session: exit {sys.argv[2]} · error {result.get('is_error')} · {result.get('subtype')}",
     f"house rules from: {sys.argv[4]}",
     "changed:",
@@ -291,6 +338,8 @@ out = [
     *[f"  + {l}" for l in after if l not in before],
     f"kit words read: {sum(words.values())}",
     *[f"  {w:5d} {f}" for f, w in words.items()],
+    "kept outside the working copy:",
+    *[f"  {p.relative_to(d / 'tmp')}" for p in sorted((d / "tmp").rglob("*.md"))],
     "tools: " + ", ".join(f"{k} {v}" for k, v in tools.most_common()),
     "denied: " + json.dumps(result.get("permission_denials", []))[:300],
     "commands:",

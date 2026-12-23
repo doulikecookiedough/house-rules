@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-22 · Review rounds fixed symptoms of one design problem
+
+- **What happened:** On a red branch, about ten rounds of review each found another place where one rule failed. The rule was checked in several places, and one check was made apart from what it guarded, so each fix closed the place it was found and the next round found another. The guidelines said to stop when new findings keep surfacing in later rounds, but nothing said when that was. A second finding of the same shape, early on, was the moment to step back and look at the design. The first draft of the fix then restated its own triggers in the guidelines and two skills, and two review rounds each found a copy out of step. In the scenarios, reviewers found where a fix broke another path but seldom marked it as a repeat, while the check against earlier rounds sat inside the report step. And with the reviews kept only in the conversation, builders pasted them and the root-cause note into a reviewer's brief, so the rule to read them after its own pass couldn't be followed.
+- **Why it mattered:** Every round cost a review and a fix, and every fix was right where it was made, so nothing looked wrong until the design was seen as a whole. "A rule lives in one place" had left the bar in the rebuild, because no scenario showed an agent needed telling.
+- **What changed:** A [repeat](skills/review-code/SKILL.md#priorities) stops the loop: the builder writes a root-cause note, finding every place the rule lives by searching, and a fresh agent's design review recommends the local fix, the structural fix or rethinking the approach, for the human to choose. A P1 takes the same note, each trigger is written once, a red commit plan lists each rule it reads and where it lives, and "a rule lives in one place" is back on the bar. Every round is a fresh review, with the check against the earlier rounds as a step of its own after it. A branch's reviews and notes are kept in files outside the working copy, and a brief says where they are, never what they say. See [Review](skills/review-code/SKILL.md#review), [Priorities](skills/review-code/SKILL.md#priorities), [Answering a review](skills/implement-issue/SKILL.md#answering-a-review) and [the bar](skills/implement-issue/SKILL.md#the-bar).
+
 ## 2026-12-22 · The installer outlived what it installed
 
 - **What happened:** Once the kit was cut to conventions and a project's facts moved into its own instruction file, `hrules` still copied a `house-rules/` folder into every project, behind 325 lines of shell and two test suites. A person needed a tool on their `PATH`, and every project held a copy that fell behind until someone updated it. The human described the setup they wanted as cloning the kit once and telling their agent to use it.
@@ -26,7 +32,7 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 - **What happened:** Twice a review confirmed what it was pointed at and looked no further. In a red-zone build, the builder's brief named what to check, bypassing the rule that a reviewer starts from only the issue and the branch, and the first two of four reviews confirmed those concerns and passed problems the last two caught; what found them was a reviewer that changed an input between being read and being used. Later, after two fixes on another branch, a reviewer asked to check them confirmed both, as the rule that only fixes are reviewed again allowed, and a pass over the whole branch then found regressions in a form and a race that predated the branch.
 - **Why it mattered:** A reviewer handed a list checks the list, and stops once it has found what it was told to look for. A verdict on the named items read as a verdict on the branch.
-- **What changed:** After fixes, the whole branch is reviewed again at its new commit before earlier findings are checked off, a review names the commit it read, and a check of only named fixes says so in its verdict. Every review removes each input and changes it between being read and being used, and red work gets a second independent review. See [Priorities](skills/review-code/SKILL.md#priorities) and [`review-code`](skills/review-code/SKILL.md).
+- **What changed:** After fixes, the whole branch is reviewed again at its new commit before earlier findings are checked off, a review names the commit it read, and a check of only named fixes says so in its verdict. Every review removes each input and changes it between being read and being used, and red work gets a second independent review. See [Priorities](skills/review-code/SKILL.md#priorities) and [`review-code`](skills/review-code/SKILL.md). Superseded in part: every round is now a fresh review, so no verdict checks only named fixes, as [Review rounds fixed symptoms of one design problem](#2026-12-22--review-rounds-fixed-symptoms-of-one-design-problem) records.
 
 ## 2026-12-19 · The kit grew past what it could explain
 
@@ -114,7 +120,7 @@ These lessons come from months of pairing with an agent on a production web appl
 
 - **What happened:** Fixes that treated a symptom led to round after round of review, each finding the next problem.
 - **Why it mattered:** Each round cost a full review, and the cause stayed in place.
-- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Asking the human](skills/README.md#asking-the-human).
+- **What changed:** A patch is the strongest signal to stop and rethink, and repeated findings trip a circuit breaker. See [Asking the human](skills/README.md#asking-the-human). Superseded in part: the circuit breaker is now a repeat, which stops the loop for a design review, as [Review rounds fixed symptoms of one design problem](#2026-12-22--review-rounds-fixed-symptoms-of-one-design-problem) records.
 
 ### The builder couldn't fully check its own work
 

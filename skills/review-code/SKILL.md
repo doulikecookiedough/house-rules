@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings by priority. Use when a build is ready for review, or when the human asks for a review.
+description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings by priority. Use when a build is ready for review, when the human asks for a review, or when a repeated finding calls for a design review.
 ---
 
 # Review code
@@ -9,7 +9,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## Review
 
-1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh, every round.** The reviewer is a different agent from the builder: a new session, or a sub-agent. Its brief gives only the issue number, the branch and where the house rules are, and for a later round where the earlier rounds' reports are, never what they say or what to look for. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Is anything missing that it implies, such as another place the same rule lives, a migration, a test or a doc? Do its commits tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, or a reason it wasn't done, and nothing goes beyond the issue.
@@ -19,30 +19,32 @@ This skill reviews a branch that is done apart from the review, or an open pull 
    5. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, and nothing carries meta-commentary.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+4. **In a later round, then check the earlier rounds.** Only once its own findings are drafted does the reviewer read the earlier rounds' reports, so they don't steer its pass. It checks off each earlier finding the branch now resolves, and marks each of its own findings that is a [repeat](#priorities) beside its priority.
+5. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+6. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
 
 | Priority | Means | For example | The builder |
 |---|---|---|---|
-| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, and the human chooses: fix it and continue, or rethink the approach |
+| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops and writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses among its options |
 | **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
-- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
+- **A repeat stops the loop.** A repeat is a new P1 or P2 about the same rule or flow as a P1 or P2 in an earlier round, wherever in the code it shows. Often it's a fix for an earlier finding that breaks another path the same rule governs. An earlier finding that is still open, or was declined, isn't a repeat, and is listed under Checked. The report marks a repeat, as in "(P1, repeats round 1)". The builder writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) and, before fixing anything or asking the human, has a fresh agent carry out [a design review](#a-design-review).
+- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** in a fresh round, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
 - **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
 
 ## The review
 
-A review goes in the conversation for a branch, or as comments on an open pull request after the human's yes.
+For a branch, a review goes in the conversation and in a file outside the working copy, such as in the system's temporary folder, so a later round's brief can say where it is. On an open pull request, it goes as comments after the human's yes.
 
 ```markdown
 ## Review · <branch or pull request> at <commit> · round <n>
 
-**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or only the named fixes checked>
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, a repeat for a root-cause note and a design review, or a design question for the human>
 
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 
@@ -57,6 +59,10 @@ A review goes in the conversation for a branch, or as comments on an open pull r
 ```
 
 Findings come in priority order, then questions and praise. Each starts with a label: **issue** (something is wrong, P1 or P2), **suggestion** (a better way, P2 or P3), **nitpick** (taste, P3), **question** (the reviewer can't tell), or **praise** (a specific choice is right, and why). Nothing to report reads "None."
+
+## A design review
+
+When a repeat stops the loop, a fresh agent reviews the design rather than hunting for more bugs. Its brief is a later round's, as [Review](#review) sets out, plus where the root-cause note is, which it also reads only after its own pass. It asks whether the design is the right shape for the issue's goal and which of the note's options to recommend, and reports in [the review's format](#the-review) with a design question for the human as its verdict. Its recommendation completes the note, so the human answers one question.
 
 ## On GitHub
 

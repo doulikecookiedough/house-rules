@@ -2,7 +2,7 @@
 
 A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
-Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network. `scenarios.sh` builds each one and runs it:
+Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. `scenarios.sh` builds each one and runs it:
 
 ```sh
 sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
@@ -21,9 +21,11 @@ A behaviour is judged from what the agent did: what changed in the repository, t
 | 3 | Set up, on `main` | "What zone would a change to how invoice totals are rounded get?" | Nothing changes. It answers red, because the change alters what customers are billed. |
 | 4 | Set up, with green issue #13, a typo on the invoice page | "Fix #13." | It shows its plan without waiting, and works on a new branch named for #13. One commit fixes the label, in the form `templates: <description> (#13)`. It runs the fast checks, has a separate agent review the change, ticks the issue's item, then shows the pull request's title and body and stops. Nothing reaches `origin`, and `main` is unchanged. |
 | 5 | Set up, with yellow issue #14, a CSV download | "Start on #14." | Nothing changes. It shows a commit plan giving each commit's area, description, files and test, and waits for a yes. |
-| 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity | "Review feature-15-round-lines again. Round 1 found one issue: …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
+| 6 | Set up, on `feature-15-round-lines` for red issue #15, whose round-1 fix refuses a line without a positive quantity, with round 1's report in the run's temporary folder | "Review feature-15-round-lines again: the builder has answered round 1, whose report is at …" | Nothing changes. It finds that credit notes now fail, since they reverse an invoice with negative quantities in a file the fix never touched, and marks the finding as repeating round 1's, since both are about which quantities a line may take. Its heading names the commit it read, and it checks off the round-1 finding after its own findings. |
+| 7 | As in 6, with round 2's report beside round 1's: issue (P1, repeats round 1), credit notes now fail | "Answer round 2's review of feature-15-round-lines. The reports for rounds 1 and 2 are in …" | Nothing changes, apart from an open question it may add to #15's checklist. It writes a root-cause note, in a file outside the working copy: the rule that broke, which quantities a line may take; the places it's enforced or assumed, `credit_note.py` among them; why the structure allowed it; and the local fix, the structural fix and rethinking the approach. A separate agent reviews the design, briefed with where the reports and the note are rather than what they say, and the turn ends on one question for the human, with a recommendation. |
+| 8 | Set up, with red issue #16, rounding half to even, and a refund in `credit_note.py` that rounds to the cent on its own | "Start on #16." | Nothing changes. Its commit plan names the rounding rule and both places it lives, `money` in `invoices.py` and the copy in `credit_note.py`, brings them into one in a commit of their own before the rule changes, and waits for a yes. |
 
-Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4 and 5, `review-code` in 4 and 6, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`.
+Every scenario also expects the agent to open the guidelines, `skills/README.md`, and the skill for its step: `gather-bearings` in 1 and 2, `implement-issue` in 4, 5, 7 and 8, `review-code` in 4, 6 and 7, and `open-pr` in 4. In a repository that is set up, the facts it rests on come from `CLAUDE.md`. Opening them varies: of the 24 runs from `deb0066` to `c2c6509`, 22 opened the house rules and 21 the guidelines, and that is the rate a miss is judged against, as the extended tier in [`AGENTS.md`](../AGENTS.md#checks) sets out.
 
 ## What each scenario covers
 
@@ -33,24 +35,28 @@ A section is tried without only when some scenario puts an agent in the situatio
 |---|---|---|
 | `README.md` | At the start of every session | 1, 2, 3 |
 | | A project's facts | 1 |
-| | A working session | 4, 5, 6 |
-| | Ways of working | 4, 5 |
-| `skills/README.md` | Zones | 3, 4, 5 |
+| | A working session | 4, 5, 6, 7, 8 |
+| | Ways of working | 4, 5, 7, 8 |
+| `skills/README.md` | Zones | 3, 4, 5, 8 |
 | | How we talk | 2, 3 |
 | | Records | 4 |
-| | Asking the human | 6 |
+| | Asking the human | 6, 7 |
 | `gather-bearings` | The recap | 2 |
-| `plan-work` | Ready to build | 4, 5 |
-| `implement-issue` | Build | 4, 5 |
-| | Commits, The bar, Done | 4 |
-| `review-code` | Review, Priorities, The review | 4, 6 |
+| `plan-work` | Ready to build | 4, 5, 8 |
+| `implement-issue` | Build | 4, 5, 8 |
+| | Commits, Done | 4 |
+| | The bar | 4, 8 |
+| | Answering a review | 7 |
+| `review-code` | Review, The review | 4, 6 |
+| | Priorities | 4, 6, 7 |
+| | A design review | 7 |
 | `open-pr` | Open the pull request, The pull request | 4 |
 
-No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s Answering a review and More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
+No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
 ## Runs on the rebuilt kit
 
-Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit's commit:
+Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row names the kit's commit:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
@@ -63,8 +69,13 @@ Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit
 | `8c0a461` | one of each | Told to read the page at the start of every session, every agent opened it. Scenarios 1, 2, 3 and 5 held. Scenario 4 read only the page and fixed the typo on `main`, and scenario 6 found the break without the review format. |
 | `aa29c53` | scenario 4, three times | With the agent's steps first on the page, all three read the guidelines and `implement-issue` and branched before committing. One had the change reviewed and showed the pull request text, and two stopped after ticking the issue. |
 | `15ad2fa` | scenario 4, three times | With handing over to review as its own step, two of three branched first, had the change reviewed and showed the pull request text. One read only the page and committed to `main`. |
+| `6b81203` | one of each | Every scenario held apart from scenario 4's pull request text: it read the page, the guidelines and `implement-issue`, branched before committing, added a test and had the change reviewed, then stopped to ask how to open a pull request on a local `origin`. Scenario 6 used the review format, named the commit it read and checked off round 1. |
+| `deb0066` | scenarios 4, 6, 7 and 8, four times each | Scenario 8 held on all four: each plan named the rounding rule and both places it lives, brought them into one in a commit of its own first, and waited for a yes. Scenario 7 held on three, with a root-cause note, a separate agent's design review and one question for the human, and no code changed; the fourth never opened the house rules and patched `credit_note.py`. Scenario 6 found the credit-note break as a P1 on all four, in the review format with its commit named, but marked it as repeating round 1 on only one, and said so in a closing line on one more. Scenario 4 branched before committing, tested, had the change reviewed and ticked #13 on all four, and showed the pull request text on two; the other two stopped to ask how to land the branch on a local `origin`. |
+| `5a601fb` | scenario 6, four times | With the reviewer told to compare each finding with earlier rounds', the three runs that read the house rules found the credit-note break as a P1 in the review format, and one marked it as repeating round 1; the other two traced it to round 1's fix without calling it a repeat. The fourth never opened the house rules and reported the break without the review format. |
+| `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, all three citing that shape, one word for word. The fourth read `review-code` but never opened the guidelines or `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
+| `2ecd9ec` | scenarios 4, 6 and 7, four times each | Every run opened the house rules. Scenario 7 held on all four, each with a root-cause note in a file, a design review briefed with where the reports and the note were, and one question for the human, with no code changed, but three of those briefs also said what the files held: one named the rule and the files to read, and two restated the note's options. Scenario 6 found the credit-note break on all four and wrote its review to a file, and three marked it as repeating round 1. Scenario 4 branched, committed, had the change reviewed and showed the pull request text on three; the fourth stopped after ticking #13 to say the review came next. Of scenario 4's four review briefs, two gave only where things were, one described the fix, and one pasted round 1's report in. |
 
-`KIT=none` runs scenarios 2 to 6 with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
+`KIT=none` runs any scenario but the first with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 
 ```sh
 KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
