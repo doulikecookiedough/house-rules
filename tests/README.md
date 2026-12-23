@@ -15,7 +15,7 @@ They need `git`, `python3` and `sh`, take a few seconds, and run before every co
 sh tests/check.sh
 ```
 
-They check that every relative link points at a file that exists and every `#anchor` at a heading in it, that the scenario script parses, and that every scenario's set-up builds, with a stand-in for `claude`. The script exits non-zero if any check fails. A changed Mermaid diagram is checked by eye in GitHub's preview.
+They check that every relative link points at a file that exists and every `#anchor` at a heading in it, that the scenario script parses, and that every scenario's set-up builds, with the house rules and without them, using a stand-in for `claude`. The script exits non-zero if any check fails. A changed Mermaid diagram is checked by eye in GitHub's preview.
 
 ## A scenario
 

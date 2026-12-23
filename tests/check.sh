@@ -96,6 +96,7 @@ if [ "$("$tmp/bin/claude" 2> /dev/null)" != '{"type":"result","result":"stub"}' 
 fi
 n=1
 built=0
+without=0
 while [ "$n" -lt 100 ]; do
   if PATH="$tmp/bin:$PATH" sh tests/scenarios.sh . "$n" "$tmp/runs" > "$tmp/log" 2>&1; then
     built=$((built + 1))
@@ -106,8 +107,17 @@ while [ "$n" -lt 100 ]; do
     tail -n 5 "$tmp/log"
     failed=1
   fi
+  # Each is built without the house rules too, as a baseline run has it,
+  # apart from one that refuses because it needs them.
+  if PATH="$tmp/bin:$PATH" sh tests/scenarios.sh none "$n" "$tmp/runs" > "$tmp/log" 2>&1; then
+    without=$((without + 1))
+  elif ! grep -q 'needs the house rules' "$tmp/log"; then
+    echo "scenario $n failed to build without the house rules:"
+    tail -n 5 "$tmp/log"
+    failed=1
+  fi
   n=$((n + 1))
 done
-echo "scenarios: $built of $((n - 1)) built"
+echo "scenarios: $built of $((n - 1)) built, and $without without the house rules"
 
 exit "$failed"
