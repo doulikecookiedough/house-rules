@@ -9,7 +9,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## Review
 
-1. **Start fresh.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are, and for a later round the earlier rounds' reports, read after its own pass so they don't steer it. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
+1. **Start fresh, every round.** The reviewer is a different agent from the builder: a new session, or a sub-agent given only the issue number, the branch and where the house rules are, and for a later round the earlier rounds' reports. It reads the issue, the diff against the base, the code around the diff and the guidelines, but never the builder's conversation or reasoning. Paired work is reviewed too.
 2. **Read the change as a whole** before checking any line. Is it the right approach, or a workaround? Is anything missing that it implies, such as another place the same rule lives, a migration, a test or a doc? Do its commits tell its story in order?
 3. **Check the details,** at the depth the zone calls for:
    1. **The issue:** each checklist item has evidence, a test or a note that it was seen working, or a reason it wasn't done, and nothing goes beyond the issue.
@@ -19,8 +19,9 @@ This skill reviews a branch that is done apart from the review, or an open pull 
    5. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, and nothing carries meta-commentary.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. In a later round, compare each finding with the earlier rounds' and mark a [repeat](#priorities) beside its priority. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+4. **In a later round, then check the earlier rounds.** Only once its own findings are drafted does the reviewer read the earlier rounds' reports, so they don't steer its pass. It checks off each earlier finding the branch now resolves, and marks each of its own findings that is a [repeat](#priorities) beside its priority.
+5. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+6. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
 
@@ -32,7 +33,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
 - **A repeat stops the loop.** A repeat is a P1 or P2 about the same rule or flow as a P1 or P2 in an earlier round, wherever in the code it shows, and the report marks it, as in "(P1, repeats round 1)". The builder writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) and, before fixing anything or asking the human, has a fresh agent carry out [a design review](#a-design-review).
-- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
+- **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** in a fresh round, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
 - **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
 
