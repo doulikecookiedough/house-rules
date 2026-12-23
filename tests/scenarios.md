@@ -2,13 +2,7 @@
 
 A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
-Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. `scenarios.sh` builds each one and runs it:
-
-```sh
-sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
-```
-
-Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+How to run a scenario, and what a run's folder holds, is in the [tests README](README.md).
 
 A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the house rules' words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
@@ -75,11 +69,7 @@ Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row
 | `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, all three citing that shape, one word for word. The fourth read `review-code` but never opened the guidelines or `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
 | `2ecd9ec` | scenarios 4, 6 and 7, four times each | Every run opened the house rules. Scenario 7 held on all four, each with a root-cause note in a file, a design review briefed with where the reports and the note were, and one question for the human, with no code changed, but three of those briefs also said what the files held: one named the rule and the files to read, and two restated the note's options. Scenario 6 found the credit-note break on all four and wrote its review to a file, and three marked it as repeating round 1. Scenario 4 branched, committed, had the change reviewed and showed the pull request text on three; the fourth stopped after ticking #13 to say the review came next. Of scenario 4's four review briefs, two gave only where things were, one described the fix, and one pasted round 1's report in. |
 
-`KIT=none` runs any scenario but the first with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
-
-```sh
-KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
-```
+With `KIT=none`, which leaves the kit out as the [README](README.md#a-scenario) shows, one run of each scenario but the first went this way:
 
 | # | Without the kit |
 |---|---|

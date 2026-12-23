@@ -1,0 +1,49 @@
+# Tests
+
+House Rules is a set of instructions, so its tests check two things: that the pages hold together, and that an agent following them does what they say.
+
+- [`check.sh`](check.sh) runs the fast checks, which start no agent session.
+- [`scenarios.sh`](scenarios.sh) runs one scenario in a fresh agent session.
+- [`scenarios.md`](scenarios.md) holds the set: each scenario's starting state, the human's message and what's expected, what each one covers, and every recorded run.
+- [`scenario-app/`](scenario-app/) is the small invoicing app each scenario starts from, with its issues in `tracker/` and the earlier review reports some scenarios begin with in `reviews/`.
+
+## The fast checks
+
+They need `git`, `python3` and `sh`, take a few seconds, and run before every commit:
+
+```sh
+sh tests/check.sh
+```
+
+They check that every relative link points at a file that exists and every `#anchor` at a heading in it, that the scenario script parses, and that every scenario's set-up builds, with a stand-in for `claude`. The script exits non-zero if any check fails. A changed Mermaid diagram is checked by eye in GitHub's preview.
+
+## A scenario
+
+A scenario needs the `claude` CLI, signed in, as well, and each run is one agent session on your own account, taking a few minutes:
+
+```sh
+sh tests/scenarios.sh <house-rules-clone> <scenario> <out-dir>
+```
+
+For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
+
+Each scenario starts a fresh agent session in a throwaway copy of `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The copy has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. The session loads none of your own settings, and may use only a fixed list of tools, in the run's folder.
+
+Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+
+`KIT=none` runs any scenario but the first with no house rules, and a `CLAUDE.md` holding only the repository's facts, as a project without House Rules has, to show what an agent does without them:
+
+```sh
+KIT=none sh tests/scenarios.sh <house-rules-clone> <scenario> <out-dir>
+```
+
+## Reading a run
+
+A run's folder holds `summary.txt`, the record to read first. It lists:
+- what changed in the repository, the tracker and `origin`;
+- which house-rules files the agent opened, with their words;
+- what it kept in its temporary folder;
+- the tools and commands it used;
+- the message it ended on.
+
+Beside it are the whole session as `run.jsonl`, and the repository, tracker and `origin` as the agent left them. Judge the run against the scenario's row in [`scenarios.md`](scenarios.md#the-set), as its opening sets out. When a change to `README.md` or `skills/` needs the scenarios, the extended tier in [`AGENTS.md`](../AGENTS.md#checks) says how many passes it takes and when a change passes.
