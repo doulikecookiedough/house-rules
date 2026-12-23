@@ -33,9 +33,10 @@ case $n in
 esac
 
 # With none in place of a clone, the repository keeps only its facts, as a
-# project with no house rules has them, and nothing outside the arguments can
-# change a run. Scenario 1 is about a project whose facts aren't written down
-# yet, so it needs the house rules. A folder called none is given as ./none.
+# project with no house rules has them. The command shows which house rules a
+# run had, since no setting outside it chooses them. Scenario 1 is about a
+# project whose facts aren't written down yet, so it needs the house rules. A
+# folder called none is given as ./none.
 if [ "$1" = none ]; then
   house_rules_mode=none
   [ "$n" != 1 ] || {
