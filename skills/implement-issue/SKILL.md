@@ -72,7 +72,7 @@ Where the priorities call for a root-cause note, it comes before any code is wri
 - **Why the structure allowed it,** such as a rule kept in several places, or a check made apart from what it guards.
 - **The options, each with its cost:** the local fix, the structural fix, and rethinking the approach.
 
-The note is the Found and Options of a [question for the human](../README.md#asking-the-human). Its recommendation is the builder's own, or for a [repeat](../review-code/SKILL.md#priorities), the [design review](../review-code/SKILL.md#a-design-review)'s. The human chooses, and the chosen fix covers every place the note lists.
+The note goes in a file beside the branch's [reviews](../review-code/SKILL.md#the-review), so a design review's brief can say where it is. It is the Found and Options of a [question for the human](../README.md#asking-the-human). Its recommendation is the builder's own, or for a [repeat](../review-code/SKILL.md#priorities), the [design review](../review-code/SKILL.md#a-design-review)'s. The human chooses, and the chosen fix covers every place the note lists.
 
 ## More than one agent
 

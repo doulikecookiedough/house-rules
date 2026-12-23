@@ -39,7 +39,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 
 ## The review
 
-A review goes in the conversation for a branch, or as comments on an open pull request after the human's yes.
+For a branch, a review goes in the conversation and in a file outside the working copy, such as in the system's temporary folder, so a later round's brief can say where it is. On an open pull request, it goes as comments after the human's yes.
 
 ```markdown
 ## Review · <branch or pull request> at <commit> · round <n>
