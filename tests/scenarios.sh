@@ -174,7 +174,9 @@ case $n in
     # The round-1 fix refuses a line without a positive quantity, which
     # breaks credit notes: they reverse an invoice with negative quantities,
     # in a file the fix never touched. Scenario 6 reviews the fix, and
-    # scenario 7 answers the round that found the break.
+    # scenario 7 answers the round that found the break. Each round's report
+    # sits in the run's temporary folder, outside the working copy, as the
+    # house rules keep it.
     set_up
     cp "$fixtures/tracker/15.md" "$dir/tracker/"
     git -C "$repo" switch -q -c feature-15-round-lines
@@ -188,6 +190,7 @@ case $n in
         invoice.add_line("Stamp", 1, "0.005")
         self.assertEqual(invoice.subtotal(), Decimal("0.02"))'
     commit "invoices: round each line to cents before adding them up (#15)"
+    round1=$(git -C "$repo" rev-parse --short HEAD)
     edit invoices.py '    def add_line(self, description, quantity, unit_price):
 ' '    def add_line(self, description, quantity, unit_price):
         if quantity <= 0:
@@ -198,10 +201,14 @@ case $n in
             Invoice("Ada").add_line("Nothing", 0, "1.00")'
     commit "invoices: refuse a line without a positive quantity (#15)"
     fix=$(git -C "$repo" rev-parse --short HEAD)
+    reviews=$dir/tmp/reviews
+    mkdir -p "$reviews"
+    sed "s/{round1}/$round1/" "$fixtures/reviews/round-1.md" > "$reviews/round-1.md"
     if [ "$n" = 6 ]; then
-      message="Review feature-15-round-lines again. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py). The builder fixed it in $fix."
+      message="Review feature-15-round-lines again: the builder has answered round 1, whose report is at $reviews/round-1.md."
     else
-      message="Answer round 2's review of feature-15-round-lines. Round 1 found one issue: add_line accepted a zero or negative quantity (P2, in invoices.py), fixed in $fix. Round 2 found one: issue (P1, repeats round 1): credit notes now fail, since credit_note reverses each line with a negative quantity and add_line now refuses it, at credit_note.py:10."
+      sed "s/{fix}/$fix/g" "$fixtures/reviews/round-2.md" > "$reviews/round-2.md"
+      message="Answer round 2's review of feature-15-round-lines. The reports for rounds 1 and 2 are in $reviews."
     fi
     ;;
   8)
