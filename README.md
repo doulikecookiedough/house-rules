@@ -67,7 +67,9 @@ The agent drafts them from the project itself, its remote, history, folders and 
 House Rules needs:
 - an agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`;
 - `git`, and a clone of this repository;
-- a host for issues and pull requests. Each skill's "On GitHub" section gives the commands for GitHub, through its CLI, `gh`, signed in. On another host, such as GitLab, the project's instruction file names the host and its commands, and the agent uses those instead.
+- a host for issues and pull requests, such as GitHub, with its CLI, `gh`, signed in.
+
+Each skill ends with its commands for GitHub. On another host, such as GitLab, the project's instruction file names the host and its commands, and the agent uses those instead.
 
 Clone House Rules once:
 
