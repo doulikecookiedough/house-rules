@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings by priority. Use when a build is ready for review, or when the human asks for a review.
+description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings by priority. Use when a build is ready for review, when the human asks for a review, or when a repeated finding calls for a design review.
 ---
 
 # Review code
@@ -19,18 +19,19 @@ This skill reviews a branch that is done apart from the review, or an open pull 
    5. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, and nothing carries meta-commentary.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it, and a P2 shaped like an earlier finding says so. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
-5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. A design review, which the builder asks for after two rounds about the same rule or flow, asks whether the design is the right shape for the goal rather than hunting for more bugs, and ends with a design question for the human. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
+4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
 
 | Priority | Means | For example | The builder |
 |---|---|---|---|
-| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops, writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses its local fix, its structural fix, or rethinking the approach |
-| **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes; a P2 shaped like an earlier finding takes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) first |
+| **P1** | Blocks the merge | wrong behaviour, a record lost or corrupted, a security hole, a checklist item not done, a patch where the cause can be fixed, a check weakened | stops and writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review), and the human chooses among its options |
+| **P2** | Fixed in this pull request | a real gap that does no harm yet: a missing boundary test, a misleading name, a rule written in two places | fixes it, or declines it only with the human's yes |
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
+- **A repeat stops the loop.** A repeat is a P1 or P2 about the same rule or flow as a finding in an earlier round, wherever in the code it shows, and the report marks it. The builder writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) and asks for [a design review](#a-design-review) before fixing it.
 - **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
 - **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
@@ -47,7 +48,7 @@ A review goes in the conversation for a branch, or as comments on an open pull r
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 
 **Findings:**
-- **<label> (<P1, P2 or P3>):** <what is wrong>, at `<path:line>`
+- **<label> (<P1, P2 or P3>, and for a repeat, the round it repeats>):** <what is wrong>, at `<path:line>`
   - <why it matters, and the principle behind it>
   - <a suggested direction, not a patch>
 
@@ -57,6 +58,10 @@ A review goes in the conversation for a branch, or as comments on an open pull r
 ```
 
 Findings come in priority order, then questions and praise. Each starts with a label: **issue** (something is wrong, P1 or P2), **suggestion** (a better way, P2 or P3), **nitpick** (taste, P3), **question** (the reviewer can't tell), or **praise** (a specific choice is right, and why). Nothing to report reads "None."
+
+## A design review
+
+When a repeat stops the loop, a fresh agent reviews the design rather than hunting for more bugs. Its brief is a later round's, as [Review](#review) sets out, plus the root-cause note, which it also reads only after its own pass. It asks whether the design is the right shape for the issue's goal and which of the note's options to recommend, and reports in [the review's format](#the-review) with a design question for the human as its verdict. Its recommendation completes the note, so the human answers one question.
 
 ## On GitHub
 

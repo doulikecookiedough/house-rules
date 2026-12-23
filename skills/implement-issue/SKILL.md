@@ -65,16 +65,14 @@ Work is ready to merge when:
 
 Findings are answered on the same branch, under the same rules, as [the priorities](../review-code/SKILL.md#priorities) set out for each. A question is answered, and an answer that shows a problem becomes a finding. A problem outside the change is proposed as an issue, through [`plan-work`](../plan-work/SKILL.md). Then check Done again and hand the fixes back to `review-code`. On an open pull request, push the fixes, and show any reply to a review comment to the human before posting it.
 
-A P1, or a P2 shaped like an earlier finding, takes a root-cause note before any code is written, because fixing the one place a rule broke leaves the others for the next round to find:
+Where the priorities call for a root-cause note, it comes before any code is written, because fixing the one place a rule broke leaves the others for the next round to find:
 
 - **The rule that broke,** stated as what must always hold, such as "a cancelled invoice is never downloaded".
 - **Every place that rule is enforced or assumed,** found by searching the code rather than recalled: its callers, its pages, and the paths beside the one that broke.
 - **Why the structure allowed it,** such as a rule kept in several places, or a check made apart from what it guards.
 - **The options, each with its cost:** the local fix, the structural fix, and rethinking the approach.
 
-The note is the Found and Options of a [question for the human](../README.md#asking-the-human), with a recommendation, and the human chooses. The chosen fix covers every place the note lists, and the pull request names them.
-
-When two review rounds in a row find a P1 or P2 about the same rule or flow, wherever in the code it shows, stop before fixing the second. Ask a fresh agent for a design review of the branch as it stands, given the issue, the branch, where the house rules are and the rounds' reports, and take its answer to the human with the root-cause note.
+The note is the Found and Options of a [question for the human](../README.md#asking-the-human). Its recommendation is the builder's own, or for a [repeat](../review-code/SKILL.md#priorities), the [design review](../review-code/SKILL.md#a-design-review)'s. The human chooses, and the chosen fix covers every place the note lists.
 
 ## More than one agent
 
