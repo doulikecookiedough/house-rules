@@ -64,6 +64,11 @@ The agent drafts them from the project itself, its remote, history, folders and 
 
 ## Getting started
 
+House Rules needs:
+- an agent that reads an instruction file, such as `AGENTS.md` or `CLAUDE.md`;
+- `git`, and a clone of this repository;
+- a host for issues and pull requests. Each skill's "On GitHub" section gives the commands for GitHub, through its CLI, `gh`, signed in. On another host, such as GitLab, the project's instruction file names the host and its commands, and the agent uses those instead.
+
 Clone House Rules once:
 
 ```sh
@@ -78,7 +83,7 @@ An agent told only to use the house rules skips them when a request looks simple
 
 The first time in a project, the agent offers to write down the project's facts, as [A project's facts](#a-projects-facts) lists, and you commit them. A teammate or a cloud agent without your clone still has those facts, and gets the house rules by cloning them too.
 
-Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `permissions.additionalDirectories` in Claude Code's settings. To update the house rules, run `git pull` in the clone. The agent's steps that read and write issues and pull requests use GitHub and its CLI, `gh`, signed in.
+Your agent reads the clone from outside the project, so give it read access when it first asks, or add the clone to the directories it may read, such as `permissions.additionalDirectories` in Claude Code's settings. To update the house rules, run `git pull` in the clone.
 
 ## Five principles
 
