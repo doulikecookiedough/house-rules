@@ -1,8 +1,9 @@
 #!/bin/sh
-# The fast checks in AGENTS.md: every relative link points at a file that
-# exists and every #anchor at a heading in it, the scenario script parses,
-# and every scenario builds. The builds use a stand-in `claude` that prints
-# one result and exits, so no agent session starts.
+# The fast checks in AGENTS.md: every relative link written as [text](path)
+# points at a file that exists and every #anchor at a heading in it, the
+# scenario script parses, and every scenario builds. The builds use a
+# stand-in `claude` that prints one result and exits, so no agent session
+# starts.
 #
 #   sh tests/check.sh
 #

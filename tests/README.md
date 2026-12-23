@@ -15,7 +15,7 @@ They need `git`, `python3` and `sh`, take a few seconds, and run before every co
 sh tests/check.sh
 ```
 
-They check that every relative link points at a file that exists and every `#anchor` at a heading in it, that the scenario script parses, and that every scenario's set-up builds, with the house rules and without them, using a stand-in for `claude`. The script exits non-zero if any check fails. A changed Mermaid diagram is checked by eye in GitHub's preview.
+They check that every relative link written as `[text](path)` points at a file that exists and every `#anchor` at a heading in it, that the scenario script parses, and that every scenario's set-up builds, with the house rules and without them, using a stand-in for `claude`. The script exits non-zero if any check fails. Mermaid diagrams aren't parsed, and [`AGENTS.md`](../AGENTS.md#checks) says when one is looked at.
 
 ## A scenario
 
@@ -34,6 +34,7 @@ From the clone's root:
 ```sh
 sh tests/scenarios.sh . 4 ../runs                    # this working copy's house rules on scenario 4, into ../runs/4
 sh tests/scenarios.sh none 4 ../runs-without         # the same scenario without house rules, into ../runs-without/4
+sh tests/scenarios.sh . 4 ../runs/second             # another pass of scenario 4, kept apart from the first, in ../runs/second/4
 AGENT_MODEL=opus sh tests/scenarios.sh . 6 ../runs   # scenario 6 on another model
 cat ../runs/4/summary.txt                            # the run's record
 ```
@@ -47,10 +48,11 @@ With `none`, a scenario runs with no house rules, and a `CLAUDE.md` holding only
 ## Reading a run
 
 A run's folder holds `summary.txt`, the record to read first. It lists:
+- how long the session ran and how it ended, and which house rules it had, by their commit or `none`;
 - what changed in the repository, the tracker and `origin`;
 - which house-rules files the agent opened, and how many words each holds;
 - what it kept in its temporary folder;
-- the tools and commands it used;
+- the tools and commands it used, and any it was refused;
 - the message it ended on.
 
 Beside it are the whole session as `run.jsonl`, and the repository, tracker and `origin` as the agent left them. Judge the run against the scenario's row in [`scenarios.md`](scenarios.md#the-set), as its opening sets out. After a change to `README.md` or `skills/`, the extended tier in [`AGENTS.md`](../AGENTS.md#checks) says when the scenarios run, how many passes they take and when a change passes.
