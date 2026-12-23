@@ -1,6 +1,6 @@
 ---
 name: implement-issue
-description: Build a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then hand over to review. Use when the human says to start work on an issue, or when review findings need answering.
+description: Builds a ready issue on its own branch, one planned commit at a time, with tests and checks at each commit, working as closely with the human as the issue's zone requires, then hands over to review. Use when the human says to start work on an issue, or when review findings need answering.
 ---
 
 # Implement issue

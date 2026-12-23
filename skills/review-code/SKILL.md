@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Review a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then report findings by priority. Use when a build is ready for review, when the human asks for a review, or when a repeated finding calls for a design review.
+description: Reviews a change independently against its issue and the house rules (a branch ready for its pull request, or an open pull request the human names) at the depth its risk zone calls for, then reports findings by priority. Use when a build is ready for review, when the human asks for a review, or when a repeated finding calls for a design review.
 ---
 
 # Review code

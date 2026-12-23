@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Take a reviewed branch to an open pull request (check Done, update from the base, and draft the text for the human to approve), then push, open it and watch its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
+description: Takes a reviewed branch to an open pull request (checks Done, updates from the base, and drafts the text for the human to approve), then pushes, opens it and watches its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
 ---
 
 # Open PR

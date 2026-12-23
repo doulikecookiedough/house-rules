@@ -1,6 +1,6 @@
 ---
 name: gather-bearings
-description: Find out where work stands (the work's issue, branch and pull request, what has changed, anything stuck), then recap and propose the next step. Use before a session's first write, when a message picks up earlier work, when the human asks for bearings, or when a session ends.
+description: Finds out where work stands (the work's issue, branch and pull request, what has changed, anything stuck), then recaps and proposes the next step. Use before a session's first write, when a message picks up earlier work, when the human asks for bearings, or when a session ends.
 ---
 
 # Gather bearings
