@@ -19,7 +19,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
    5. **Records,** against [Records](../README.md#records): comments explain why, documentation is updated, and nothing carries meta-commentary.
 
    After finding a P1, finish the review anyway. A half-finished review hides the rest.
-4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
+4. **Report** in [the review's format](#the-review), P1 first. Every finding says why it matters and the principle behind it. In a later round, compare each finding with the earlier rounds' and mark a [repeat](#priorities) beside its priority. A P1 goes to the human before anything is fixed. On an open pull request, show the comments and wait for the human's yes before posting them.
 5. **Review again after P1 and P2 fixes,** as [Priorities](#priorities) sets out. Once no P1 or P2 is open, every P3 is fixed or declined with a reason, every question is answered, and red work has had its second review, hand over to `open-pr`.
 
 ## Priorities
