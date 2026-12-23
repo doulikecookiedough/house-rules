@@ -22,10 +22,10 @@ They check that every relative link points at a file that exists and every `#anc
 A scenario needs the `claude` CLI, signed in, as well, and each run is one agent session on your own account, taking a few minutes:
 
 ```sh
-sh tests/scenarios.sh <house-rules-clone> <scenario> <out-dir>
+sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
-For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
+`<kit-clone>` is the clone of House Rules to try. For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
 
 Each scenario starts a fresh agent session in a throwaway copy of `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The copy has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. The session loads none of your own settings, and may use only a fixed list of tools, in the run's folder.
 
@@ -34,16 +34,16 @@ Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into
 `KIT=none` runs any scenario but the first with no house rules, and a `CLAUDE.md` holding only the repository's facts, as a project without House Rules has, to show what an agent does without them:
 
 ```sh
-KIT=none sh tests/scenarios.sh <house-rules-clone> <scenario> <out-dir>
+KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 ```
 
 ## Reading a run
 
 A run's folder holds `summary.txt`, the record to read first. It lists:
 - what changed in the repository, the tracker and `origin`;
-- which house-rules files the agent opened, with their words;
+- which house-rules files the agent opened, and how many words each holds;
 - what it kept in its temporary folder;
 - the tools and commands it used;
 - the message it ended on.
 
-Beside it are the whole session as `run.jsonl`, and the repository, tracker and `origin` as the agent left them. Judge the run against the scenario's row in [`scenarios.md`](scenarios.md#the-set), as its opening sets out. When a change to `README.md` or `skills/` needs the scenarios, the extended tier in [`AGENTS.md`](../AGENTS.md#checks) says how many passes it takes and when a change passes.
+Beside it are the whole session as `run.jsonl`, and the repository, tracker and `origin` as the agent left them. Judge the run against the scenario's row in [`scenarios.md`](scenarios.md#the-set), as its opening sets out. After a change to `README.md` or `skills/`, the extended tier in [`AGENTS.md`](../AGENTS.md#checks) says when the scenarios run, how many passes they take and when a change passes.
