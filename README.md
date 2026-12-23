@@ -14,10 +14,10 @@ A request that only reads, such as explaining a rule, reviewing a file or answer
 
 ## A working session
 
-The session runs left to right, each box a skill:
+The session runs top to bottom, each box a skill:
 
 ```mermaid
-flowchart LR
+flowchart TD
     morning(["Good morning"]) --> bearings["gather-bearings"]
     bearings --> plan["plan-work"]
     plan -- "human says start" --> build["implement-issue"]
