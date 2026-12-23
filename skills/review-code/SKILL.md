@@ -31,7 +31,7 @@ This skill reviews a branch that is done apart from the review, or an open pull 
 | **P3** | Optional | a small simplification, or a matter of taste | fixes it, or declines it with a reason |
 
 - **A P1 is never quietly fixed.** The review runs to the end, the report leads with the P1, and the pull request records how it was resolved.
-- **A repeat stops the loop.** A repeat is a P1 or P2 about the same rule or flow as a P1 or P2 in an earlier round, wherever in the code it shows, and the report marks it, as in "(P1, repeats round 1)". The builder writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) and asks for [a design review](#a-design-review) before fixing it.
+- **A repeat stops the loop.** A repeat is a P1 or P2 about the same rule or flow as a P1 or P2 in an earlier round, wherever in the code it shows, and the report marks it, as in "(P1, repeats round 1)". The builder writes a [root-cause note](../implement-issue/SKILL.md#answering-a-review) and, before fixing anything or asking the human, has a fresh agent carry out [a design review](#a-design-review).
 - **After P1 and P2 fixes, the whole branch is reviewed again at its new commit,** and only then are the earlier findings checked off, since a fix can break what a round already passed. A P3 is fixed or declined with no further round.
 - **Red work gets a second independent review,** ideally on a different model from the first, and keeps it when the human lowers its zone.
 - **A problem that predates the change** becomes an issue, not a fix here. One that could lose a record or misdirect money goes to the human straight away.
