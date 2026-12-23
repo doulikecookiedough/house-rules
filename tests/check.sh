@@ -75,8 +75,7 @@ fi
 
 # Every scenario's set-up runs in full, so a fixture that has drifted from
 # the app stops here rather than in a paid session. The set is whatever
-# scenarios.sh accepts, so a new scenario is built without changing this, and
-# each is built with the kit, whatever KIT the caller has set.
+# scenarios.sh accepts, so a new scenario is built without changing this.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/bin"
@@ -96,7 +95,7 @@ fi
 n=1
 built=0
 while [ "$n" -lt 100 ]; do
-  if PATH="$tmp/bin:$PATH" KIT=clone sh tests/scenarios.sh . "$n" "$tmp/runs" > "$tmp/log" 2>&1; then
+  if PATH="$tmp/bin:$PATH" sh tests/scenarios.sh . "$n" "$tmp/runs" > "$tmp/log" 2>&1; then
     built=$((built + 1))
   elif grep -q '^unknown scenario' "$tmp/log"; then
     break

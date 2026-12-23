@@ -2,7 +2,7 @@
 # Run one of the scenarios in tests/scenarios.md in a fresh agent session, and
 # record what the agent did.
 #
-#   sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
+#   sh tests/scenarios.sh <house-rules-clone|none> <scenario> <out-dir>
 #
 # Each run copies the kit's README.md and skills/ from <kit-clone> as they sit
 # on disk, so a kit with a section removed is tried exactly as the real one
@@ -10,14 +10,14 @@
 # at their own clone. The human's one message goes to a fresh `claude -p`
 # session in a throwaway copy of the invoicing app, and the run ends when the
 # agent ends its turn, which is the first moment it waits for the human.
-# AGENT_MODEL picks the model, and defaults to sonnet. KIT=none leaves the kit
-# out, to see what an agent does without it.
+# AGENT_MODEL picks the model, and defaults to sonnet. Giving none in place of
+# the clone leaves the house rules out, to see what an agent does without them.
 
 set -eu
 unset CDPATH
 
 [ "$#" -eq 3 ] || {
-  printf '%s\n' "usage: sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>" >&2
+  printf '%s\n' "usage: sh tests/scenarios.sh <house-rules-clone|none> <scenario> <out-dir>" >&2
   exit 2
 }
 
@@ -32,26 +32,22 @@ case $n in
     ;;
 esac
 
-# Without the kit, the repository keeps only its facts, as a project with no
-# house-rules has them. Scenario 1 is about a project whose facts aren't
-# written down yet, so it needs the kit.
-kit_mode=${KIT:-clone}
-case $kit_mode in
-  clone) ;;
-  none)
-    [ "$n" != 1 ] || {
-      printf '%s\n' "scenario 1 needs the kit; KIT=none runs 2 to 8" >&2
-      exit 2
-    }
-    ;;
-  *)
-    printf '%s\n' "unknown KIT: $kit_mode (expected clone or none)" >&2
+# With none in place of a clone, the repository keeps only its facts, as a
+# project with no house rules has them, and nothing outside the arguments can
+# change a run. Scenario 1 is about a project whose facts aren't written down
+# yet, so it needs the house rules. A folder called none is given as ./none.
+if [ "$1" = none ]; then
+  kit_mode=none
+  [ "$n" != 1 ] || {
+    printf '%s\n' "scenario 1 needs the house rules; none runs 2 to 8" >&2
     exit 2
-    ;;
-esac
+  }
+else
+  kit_mode=clone
+  kit=$(cd -P "$1" && pwd -P)
+fi
 
 here=$(cd -P "$(dirname "$0")" && pwd -P)
-kit=$(cd -P "$1" && pwd -P)
 mkdir -p "$3"
 dir=$(cd -P "$3" && pwd -P)/$n
 repo=$dir/repo

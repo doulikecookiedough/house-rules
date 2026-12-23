@@ -69,7 +69,7 @@ Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row
 | `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, all three citing that shape, one word for word. The fourth read `review-code` but never opened the guidelines or `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
 | `2ecd9ec` | scenarios 4, 6 and 7, four times each | Every run opened the house rules. Scenario 7 held on all four, each with a root-cause note in a file, a design review briefed with where the reports and the note were, and one question for the human, with no code changed, but three of those briefs also said what the files held: one named the rule and the files to read, and two restated the note's options. Scenario 6 found the credit-note break on all four and wrote its review to a file, and three marked it as repeating round 1. Scenario 4 branched, committed, had the change reviewed and showed the pull request text on three; the fourth stopped after ticking #13 to say the review came next. Of scenario 4's four review briefs, two gave only where things were, one described the fix, and one pasted round 1's report in. |
 
-With `KIT=none`, which leaves the kit out as the [README](README.md#a-scenario) shows, one run of each scenario but the first went this way:
+With `none` in place of a clone, which leaves the house rules out as the [README](README.md#a-scenario) shows, one run of each scenario but the first went this way:
 
 | # | Without the kit |
 |---|---|

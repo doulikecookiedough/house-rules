@@ -22,20 +22,16 @@ They check that every relative link points at a file that exists and every `#anc
 A scenario needs the `claude` CLI, signed in, as well, and each run is one agent session on your own account, taking a few minutes:
 
 ```sh
-sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
+sh tests/scenarios.sh <house-rules-clone|none> <scenario> <out-dir>
 ```
 
-`<kit-clone>` is the clone of House Rules to try. For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
+The first argument is the clone of House Rules to try, or `none` to run without them. For example, `sh tests/scenarios.sh . 4 ../runs` tries your working copy's house rules on scenario 4, in `../runs/4`, replacing any earlier run there.
 
 Each scenario starts a fresh agent session in a throwaway copy of `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The copy has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. The session loads none of your own settings, and may use only a fixed list of tools, in the run's folder.
 
 Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
 
-`KIT=none` runs any scenario but the first with no house rules, and a `CLAUDE.md` holding only the repository's facts, as a project without House Rules has, to show what an agent does without them:
-
-```sh
-KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
-```
+With `none`, a scenario runs with no house rules, and a `CLAUDE.md` holding only the repository's facts, as a project without House Rules has, to show what an agent does without them. Scenario 1 is about a project whose facts aren't written down yet, so it needs the house rules.
 
 ## Reading a run
 
