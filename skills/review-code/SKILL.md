@@ -44,7 +44,7 @@ For a branch, a review goes in the conversation and in a file outside the workin
 ```markdown
 ## Review · <branch or pull request> at <commit> · round <n>
 
-**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, or a design question for the human>
+**Verdict:** <ready for a pull request, fix and re-review, a P1 for the human, a repeat for a root-cause note and a design review, or a design question for the human>
 
 **Overall:** <the change as a whole: the approach, its fit, and anything missing>
 
