@@ -56,7 +56,7 @@ No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implem
 
 ## Runs on the rebuilt kit
 
-Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit's commit:
+Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row names the kit's commit:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
@@ -72,7 +72,7 @@ Every run was on 2026-12-22, with `sonnet`. With the kit, each row names the kit
 | `6b81203` | one of each | Every scenario held apart from scenario 4's pull request text: it read the page, the guidelines and `implement-issue`, branched before committing, added a test and had the change reviewed, then stopped to ask how to open a pull request on a local `origin`. Scenario 6 used the review format, named the commit it read and checked off round 1. |
 | `deb0066` | scenarios 4, 6, 7 and 8, four times each | Scenario 8 held on all four: each plan named the rounding rule and both places it lives, brought them into one in a commit of its own first, and waited for a yes. Scenario 7 held on three, with a root-cause note, a separate agent's design review and one question for the human, and no code changed; the fourth never opened the house rules and patched `credit_note.py`. Scenario 6 found the credit-note break as a P1 on all four, in the review format with its commit named, but marked it as repeating round 1 on only one, and said so in a closing line on one more. Scenario 4 branched before committing, tested, had the change reviewed and ticked #13 on all four, and showed the pull request text on two; the other two stopped to ask how to land the branch on a local `origin`. |
 | `5a601fb` | scenario 6, four times | With the reviewer told to compare each finding with earlier rounds', the three runs that read the house rules found the credit-note break as a P1 in the review format, and one marked it as repeating round 1; the other two traced it to round 1's fix without calling it a repeat. The fourth never opened the house rules and reported the break without the review format. |
-| `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, two of them quoting that shape. The fourth read `review-code` but never opened `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
+| `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, all three citing that shape, one word for word. The fourth read `review-code` but never opened the guidelines or `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
 
 `KIT=none` runs any scenario but the first with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
 
