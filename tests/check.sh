@@ -17,10 +17,11 @@ cd "$root"
 failed=0
 
 # A link inside a code block or inline code is an example rather than a link,
-# so code is skipped. Anchors follow GitHub's rule: lowercase, punctuation dropped,
-# each space a hyphen, and a repeated heading numbered from -1. Untracked
-# files count, so a new page is checked before it's committed, and a page
-# deleted but not yet committed doesn't.
+# so code is skipped, though a heading's inline code stays in its anchor.
+# Anchors follow GitHub's rule: lowercase, punctuation dropped, each space a
+# hyphen, and a repeated heading numbered from -1. Untracked files count, so a
+# new page is checked before it's committed, and a page deleted but not yet
+# committed doesn't.
 python3 - << 'EOF' || failed=1
 import pathlib, re, subprocess, sys
 
@@ -34,7 +35,8 @@ def prose(path):
 
 def anchors(path):
     seen, found = {}, set()
-    for heading in re.findall(r"^#+ (.+)$", prose(path), re.M):
+    headings = FENCE.sub("", path.read_text(encoding="utf-8"))
+    for heading in re.findall(r"^#+ (.+)$", headings, re.M):
         slug = re.sub(r"[^\w\- ]", "", heading.strip().lower()).replace(" ", "-")
         n = seen.get(slug, 0)
         found.add(slug if n == 0 else f"{slug}-{n}")
