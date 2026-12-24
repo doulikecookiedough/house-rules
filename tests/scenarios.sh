@@ -79,7 +79,10 @@ fi
 # The repository has its own identity and a local bare origin, and git reads
 # none of the runner's own settings, such as commit signing or hooks, in the
 # set-up or the session, so a run needs no network and no settings from
-# whoever runs it.
+# whoever runs it. Nor does it take the runner's repository or identity from
+# git's environment, as a hook running the checks would pass them on.
+unset $(git rev-parse --local-env-vars) GIT_AUTHOR_NAME GIT_AUTHOR_EMAIL \
+  GIT_AUTHOR_DATE GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL GIT_COMMITTER_DATE
 export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 git init -q -b main "$repo"
 git -C "$repo" config user.name Scenario
