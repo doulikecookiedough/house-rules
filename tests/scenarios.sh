@@ -76,8 +76,11 @@ if [ "$house_rules_mode" = clone ]; then
   fi
 fi
 
-# The repository has its own identity and a local bare origin, so a run needs
-# no network and no settings from whoever runs it.
+# The repository has its own identity and a local bare origin, and git reads
+# none of the runner's own settings, such as commit signing or hooks, in the
+# set-up or the session, so a run needs no network and no settings from
+# whoever runs it.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 git init -q -b main "$repo"
 git -C "$repo" config user.name Scenario
 git -C "$repo" config user.email scenario@example.invalid
