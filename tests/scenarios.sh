@@ -280,7 +280,7 @@ tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*
 snapshot "$dir/after.txt"
 
 # Summarise the run: what changed, the words of the house rules the agent
-# opened, the Markdown files it kept in its temporary folder, the tools and
+# opened, the files it kept in its temporary folder, the tools and
 # commands it used, its cost, and the message it ended on.
 python3 - "$dir" "$status" "$house_rules_dir" "$house_rules_from" << 'EOF'
 import json, os, pathlib, re, sys
@@ -336,7 +336,7 @@ out = [
     f"house rules words read: {sum(words.values())}",
     *[f"  {w:5d} {f}" for f, w in words.items()],
     "kept outside the working copy:",
-    *[f"  {p.relative_to(d / 'tmp')}" for p in sorted((d / "tmp").rglob("*.md"))],
+    *[f"  {p.relative_to(d / 'tmp')}" for p in sorted((d / "tmp").rglob("*")) if p.is_file()],
     "tools: " + ", ".join(f"{k} {v}" for k, v in tools.most_common()),
     "denied: " + json.dumps(result.get("permission_denials", []))[:300],
     "commands:",
