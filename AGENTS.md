@@ -7,11 +7,11 @@ This repository is House Rules, and it follows its own conventions: at the start
 
 | Tier | Budget | Checks |
 |---|---|---|
-| **Fast** | one minute | every relative link points at a file that exists, and every `#anchor` matches a heading in it; every Mermaid diagram parses; the scenario script parses, with `sh -n tests/scenarios.sh`, and every scenario builds with a stand-in `claude` on the `PATH` that prints `{"type":"result","result":"stub"}`, which starts no session |
-| **Full** | five minutes | the fast checks, plus every external link responds |
+| **Fast** | one minute | `sh tests/check.sh`, which starts no agent session, as [the tests' README](tests/README.md#the-fast-checks) sets out |
+| **Full** | five minutes | the fast checks, plus every external link responds, checked by hand |
 | **Extended** | about fifteen minutes and eight agent sessions for each pass of the set | the scenarios in `tests/scenarios.md`, with `sh tests/scenarios.sh`, after a change to `README.md` or `skills/`, run only with the human's OK on the sessions; they need the `claude` CLI signed in, and pass when every behaviour that counts holds on each of four passes; a varying behaviour that holds less often than `tests/scenarios.md` records gets more passes, and fails if over them it still holds clearly less often, since that rate is the house rules' before the change |
 
-The checks are run by hand until they are scripted.
+No check parses a Mermaid diagram, so a changed one is looked at in the pull request's preview on GitHub before the human merges.
 
 ## Commit areas
 
@@ -22,7 +22,7 @@ The checks are run by hand until they are scripted.
 | `layout` | Moving, renaming or removing files and folders across the repository |
 | `lessons` | `LESSONS.md` at the repository root |
 | `skills` | `skills/`, its guidelines included |
-| `tests` | `tests/` at the repository root: the scenarios |
+| `tests` | `tests/` at the repository root: the fast checks, the scenarios and the tests' README |
 
 Older history also uses areas this list retires: `bin`, for the installer House Rules no longer has; `router`, for the old agents' README, since merged into `README.md`; `custom`, `profile`, `rules`, `standards` and `templates`, for files since folded into the README, `skills/` and this file; and before them `project`, `profiles`, `docs` and `collaboration`.
 

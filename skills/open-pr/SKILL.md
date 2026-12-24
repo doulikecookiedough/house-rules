@@ -1,6 +1,6 @@
 ---
 name: open-pr
-description: Take a reviewed branch to an open pull request (check Done, update from the base, and draft the text for the human to approve), then push, open it and watch its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
+description: Takes a reviewed branch to an open pull request (checks Done, updates from the base, and drafts the text for the human to approve), then pushes, opens it and watches its checks, reporting either that it is ready to merge or what failed and how to fix it. Use when review-code leaves nothing blocking.
 ---
 
 # Open PR
@@ -27,7 +27,7 @@ The test: someone a year from now, with only the pull request and its issue, can
 - <A code change, verb first, like a commit line: four or five bullets at most>
 
 ## What this does and why it matters
-<The problem and the change as a reader who wasn't there meets them, then why it is built this way and what was left out. One connected explanation rather than a walk through the commits, plain enough for someone outside the code and with the reasoning a developer needs.>
+<The problem and the change as a reader who wasn't there meets them, then why it is built this way and what was left out. One connected explanation of the change as it stands, rather than a walk through the commits or how the work got there, plain enough for someone outside the code and with the reasoning a developer needs.>
 
 ## After deploy
 - [ ] <A step someone must take once it ships, and how to check it worked. Left out when nothing needs doing.>
@@ -35,7 +35,7 @@ The test: someone a year from now, with only the pull request and its issue, can
 Closes #<issue>.
 ```
 
-What surfaced while building and changed the work, a finding from review that took a root-cause note, naming the places its fix covers, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
+Where the change departs from its issue, a finding from review that took a root-cause note, naming the places its fix covers, a commit over five files and a new commit area each get a sentence with the reason, and so does what was seen working where a test can't show it. Work without an issue drops the number and the `Closes` line.
 
 ```markdown
 Feature-31: Add Invoice PDF Downloads

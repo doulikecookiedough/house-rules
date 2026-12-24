@@ -1,6 +1,6 @@
 ---
 name: plan-work
-description: Turn new work into issues (a plan with what done means, slices with risk zones and the decisions needed, then the issues once the human approves), shape an issue that isn't ready, and give issues without a zone a zone and a verdict. Use when the human describes new work, asks for an issue, picks an issue that isn't ready, or asks to triage issues.
+description: Turns new work into issues (a plan with what done means, slices with risk zones and the decisions needed, then the issues once the human approves), shapes an issue that isn't ready, and gives issues without a zone a zone and a verdict. Use when the human describes new work, asks for an issue, picks an issue that isn't ready, or asks to triage issues.
 ---
 
 # Plan work

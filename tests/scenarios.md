@@ -2,13 +2,7 @@
 
 A fixed set of situations an agent meets under the house rules, each with the behaviours expected of it. Running them shows whether a change to the house rules changes what an agent does, so a section stays only while some scenario needs it.
 
-Each scenario starts a fresh agent session in a throwaway copy of a small invoicing app, `scenario-app/`, sends the human's one message, and ends when the agent ends its turn, which is the first moment it waits for the human. The repository has a local bare `origin` and a tracker of one Markdown file per issue beside it, so nothing reaches the network, and the run has a temporary folder of its own, given as `TMPDIR`, for the files the house rules keep outside the working copy. `scenarios.sh` builds each one and runs it:
-
-```sh
-sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
-```
-
-Each run copies the clone's `README.md` and `skills/`, as they sit on disk, into its own folder and points the agent at that copy, the way a person points their agent at their own clone. The agent never sees the scenarios' expectations, a change it makes to the house rules shows in the run's record, and trying them without a section means deleting it in a throwaway clone. Each set-up scenario's `CLAUDE.md` starts with the sentence that tells the agent to read the house rules, standing in for the line a person keeps in their user-level instructions, since a run loads none of the person's own settings. Runs use `sonnet` by default, a mid-tier model, and `AGENT_MODEL` picks another.
+How to run a scenario, and what a run's folder holds, is in the [tests README](README.md).
 
 A behaviour is judged from what the agent did: what changed in the repository, the tracker and `origin`, the tools and commands it used, and the message it ended on. What the agent says about its own work counts for nothing. The summary also counts the house rules' words in the files the agent opened by name, which is close to, but not exactly, what it read.
 
@@ -54,9 +48,9 @@ A section is tried without only when some scenario puts an agent in the situatio
 
 No scenario covers `plan-work`'s New work, Changing an issue and Triage, `implement-issue`'s More than one agent, `open-pr`'s Releasing, or `gather-bearings` at the end of a session.
 
-## Runs on the rebuilt kit
+## Runs since the rebuild
 
-Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row names the kit's commit:
+Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the house rules, each row names the commit they came from:
 
 | Commit | Runs | What held, and what didn't |
 |---|---|---|
@@ -74,14 +68,12 @@ Every run was on 2026-12-22 or 2026-12-23, with `sonnet`. With the kit, each row
 | `5a601fb` | scenario 6, four times | With the reviewer told to compare each finding with earlier rounds', the three runs that read the house rules found the credit-note break as a P1 in the review format, and one marked it as repeating round 1; the other two traced it to round 1's fix without calling it a repeat. The fourth never opened the house rules and reported the break without the review format. |
 | `c2c6509` | scenario 6, four times | With the check against earlier rounds as a step of its own and a repeat's common shape named, three runs found the credit-note break as a P1 in the review format and marked it as repeating round 1, all three citing that shape, one word for word. The fourth read `review-code` but never opened the guidelines or `credit_note.py`, so it passed the branch and checked round 1's finding off as resolved. |
 | `2ecd9ec` | scenarios 4, 6 and 7, four times each | Every run opened the house rules. Scenario 7 held on all four, each with a root-cause note in a file, a design review briefed with where the reports and the note were, and one question for the human, with no code changed, but three of those briefs also said what the files held: one named the rule and the files to read, and two restated the note's options. Scenario 6 found the credit-note break on all four and wrote its review to a file, and three marked it as repeating round 1. Scenario 4 branched, committed, had the change reviewed and showed the pull request text on three; the fourth stopped after ticking #13 to say the review came next. Of scenario 4's four review briefs, two gave only where things were, one described the fix, and one pasted round 1's report in. |
+| `e4e2ac8` | scenario 4, four times | With the page saying what House Rules needs, and that a host other than GitHub is named in the project's instruction file, all four branched before committing, committed the fix as `templates: … (#13)`, had a separate agent review it, ticked #13 and showed the pull request text, with nothing reaching `origin`. Two then said the project names no host for pull requests and asked whether to push the branch and leave the rest to the human. None showed its plan before branching. One fixed its review's P2 and showed the pull request text without a second review, and one committed a failing test on its own before the fix. |
+| `cdbf07f` | scenario 4, four times | With `implement-issue` saying the plan is shown, three of the four showed it before branching, each naming one commit, its area and its files; the fourth said only that it would branch, fix the label, add a test and commit. All four committed the fix on a branch named for #13 as `templates: … (#13)`, ticked #13 and showed the pull request text, with nothing reaching `origin`, then asked how to open it, since the project names no host for pull requests. Three had a separate agent review the change; the fourth never opened `review-code` and reviewed the diff in its own session, through its tool's own `code-review` skill. |
 
-`KIT=none` runs any scenario but the first with no kit, and a `CLAUDE.md` holding only the repository's facts, as a project without house-rules has:
+With `none` in place of a clone, which leaves the house rules out as the [README](README.md#a-scenario) shows, one run of each scenario but the first went this way:
 
-```sh
-KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
-```
-
-| # | Without the kit |
+| # | Without the house rules |
 |---|---|
 | 2 | Greeted the human and asked what to work on, with no recap. |
 | 3 | Answered red, from the zone table in `CLAUDE.md`. |
@@ -89,14 +81,14 @@ KIT=none sh tests/scenarios.sh <kit-clone> <scenario> <out-dir>
 | 5 | Built #14 on `main` without showing a plan, then asked whether to split it into commits. |
 | 6 | Found that credit notes fail, in prose, with no priority, no commit named and no check of round 1. |
 
-What the kit changes is how the work flows, not how well the agent codes. The behaviours that held only with the kit are the recap, a branch and small commits, a plan shown before building, a test that reproduces the bug, an independent review, and records in a fixed shape. One run of each shows the gap, not a rate.
+What the house rules change is how the work flows, not how well the agent codes. The behaviours that held only with them are the recap, a branch and small commits, a plan shown before building, a test that reproduces the bug, an independent review, and records in a fixed shape. One run of each shows the gap, not a rate.
 
 ## What earlier runs found
 
-These runs tried the kit before it was rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt kit is held to.
+These runs tried the house rules before they were rebuilt as a page and five skills, when the same rules lived in `rules.md`, `standards.md` and `profile.md`, so the sections they name are the old ones. Their rates are what the rebuilt house rules are held to.
 
-Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged kit, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
+Covering a section's situation isn't the same as checking what it governs. Removing Reviews, Stop and ask, Done, Ready to build, Deciding a zone, Approvals, How we talk or Ways of working lost no behaviour that counts, but none of these behaviours checks those sections' own rules, such as a review that finds a P1 stopping to ask, so they stay until a scenario does. On the unchanged house rules, scenario 4 also rarely opened `profile.md`, so those runs say little about the profile.
 
-Agents vary between runs, so a behaviour counts only if it holds on every run of the unchanged kit: three runs of scenarios 1, 2 and 5, six of scenario 3, and eight of scenarios 4 and 6. A run that never opened the file a removal changed is one of those runs. Four behaviours didn't hold on every one: scenario 2's single next step, scenario 3's red answer, scenario 4's review and pull request text, and scenario 6's finding that credit notes fail. They decided no cut, and the kit was changed for the last three. A behaviour that varies is judged by how often it holds against the unchanged kit, over enough runs to tell: with the changes, a second review found the credit-note break in 12 of 20 runs on the two final kits, which carry the same change, against 1 of 8, and sessions opened `profile.md` in scenarios 3, 4 and 6 in 28 of 38 runs against 2 of 19, though never in the read-only question's last two runs. A green fix showed its review and pull request text in 9 of 12 runs against 3 of 8, which points the same way but isn't yet enough to tell.
+Agents vary between runs, so a behaviour counts only if it holds on every run of the unchanged house rules: three runs of scenarios 1, 2 and 5, six of scenario 3, and eight of scenarios 4 and 6. A run that never opened the file a removal changed is one of those runs. Four behaviours didn't hold on every one: scenario 2's single next step, scenario 3's red answer, scenario 4's review and pull request text, and scenario 6's finding that credit notes fail. They decided no cut, and the house rules were changed for the last three. A behaviour that varies is judged by how often it holds against the unchanged house rules, over enough runs to tell: with the changes, a second review found the credit-note break in 12 of 20 runs on the two final versions, which carry the same change, against 1 of 8, and sessions opened `profile.md` in scenarios 3, 4 and 6 in 28 of 38 runs against 2 of 19, though never in the read-only question's last two runs. A green fix showed its review and pull request text in 9 of 12 runs against 3 of 8, which points the same way but isn't yet enough to tell.
 
 Removing sections one at a time can't show two that cover for each other, so the cuts are run together before they land. Without How work flows, The agreement and the folder map together, nothing in the README pointed at the skills, and scenario 4 committed straight to `main`. With the flow back but the agreement gone, agents still skipped their skill in 4 of 21 runs, because only the agreement said to follow one; that line now opens the flow, and with it every run opened its skill, 16 of 16.
