@@ -20,11 +20,14 @@ failed=0
 # A link inside a code block or inline code is an example rather than a link,
 # so code is skipped, though a heading's inline code stays in its anchor.
 # Anchors follow GitHub's rule: lowercase, punctuation dropped, each space a
-# hyphen, and a repeated heading numbered from -1. Untracked files count, so a
-# new page is checked before it's committed, and a page deleted but not yet
-# committed doesn't.
+# hyphen, and a repeated heading numbered from -1. A target must be one of the
+# repository's own files or folders, matched with its case, as GitHub matches
+# it, since a disk that ignores case, or a path outside the repository, would
+# pass a link GitHub can't follow. Untracked files count, so a new page is
+# checked before it's committed, and a page deleted but not yet committed
+# doesn't.
 python3 - << 'EOF' || failed=1
-import pathlib, re, subprocess, sys
+import pathlib, posixpath, re, subprocess, sys
 
 FENCE = re.compile(r"^(`{3,}).*?^\1[^\n]*$", re.S | re.M)
 CODE = re.compile(r"`[^`\n]+`")
@@ -45,25 +48,27 @@ def anchors(path):
     return found
 
 
-listed = subprocess.run(
-    ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "*.md"],
+files = [name for name in subprocess.run(
+    ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
     capture_output=True, text=True, check=True,
-).stdout.split("\0")
+).stdout.split("\0") if name and pathlib.Path(name).is_file()]
+known = set(files)
+for name in files:
+    known.update(str(folder) for folder in pathlib.PurePosixPath(name).parents)
 links = broken = 0
-for name in listed:
-    path = pathlib.Path(name)
-    if not path.is_file():
+for name in files:
+    if not name.endswith(".md"):
         continue
-    for target in re.findall(r"\]\(([^)\s]+)\)", prose(path)):
+    for target in re.findall(r"\]\(([^)\s]+)\)", prose(pathlib.Path(name))):
         if re.match(r"[a-z]+:", target):
             continue
         links += 1
         file, _, anchor = target.partition("#")
-        dest = path.parent / file if file else path
-        if not dest.exists():
+        dest = posixpath.normpath(posixpath.join(posixpath.dirname(name), file)) if file else name
+        if dest not in known:
             print(f"missing: {name} -> {target}")
             broken += 1
-        elif anchor and dest.suffix == ".md" and anchor not in anchors(dest):
+        elif anchor and dest.endswith(".md") and anchor not in anchors(pathlib.Path(dest)):
             print(f"no such heading: {name} -> {target}")
             broken += 1
 print(f"links: {links} checked, {broken} broken")
