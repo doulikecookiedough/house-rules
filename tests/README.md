@@ -48,7 +48,7 @@ With `none`, a scenario runs with no house rules, and a `CLAUDE.md` holding only
 ## Reading a run
 
 A run's folder holds `summary.txt`, the record to read first. It lists:
-- how long the session ran and how it ended, and which house rules it had, by their commit or `none`;
+- how long the session ran, what it cost and how it ended, and which house rules it had, by their commit or `none`;
 - what changed in the repository, the tracker and `origin`;
 - which house-rules files the agent opened, and how many words each holds;
 - what it kept in its temporary folder;
