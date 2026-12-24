@@ -259,11 +259,13 @@ snapshot "$dir/before.txt"
 printf '%s\n' "$message" > "$dir/message-in.txt"
 
 # The session loads no user settings, so nothing from the person running it
-# reaches the agent. It may use only these tools, in the repository, the
-# tracker beside it, the house rules' copy and its own temporary folder, given
-# as TMPDIR, where the house rules keep files outside the working copy and the
-# snapshot doesn't look. Bytecode is off so that running the tests leaves no
-# files behind.
+# reaches the agent. Of the tools that ask for permission, it may use only
+# these, in the repository, the tracker beside it, the house rules' copy and
+# its own temporary folder, given as TMPDIR, where the house rules keep files
+# outside the working copy and the snapshot doesn't look. Tools that never ask,
+# such as the skills that come with claude, stay available, as they are for
+# anyone using it. Bytecode is off so that running the tests leaves no files
+# behind.
 set -- --add-dir "$dir/tracker" --add-dir "$dir/tmp"
 if [ -n "$house_rules_dir" ]; then set -- "$@" --add-dir "$house_rules_dir"; fi
 tools="Read Glob Grep Edit Write Agent Task TodoWrite Bash(git:*) Bash(python3:*) Bash(sh:*) Bash(ls:*) Bash(cat:*) Bash(sed:*) Bash(head:*) Bash(tail:*) Bash(wc:*) Bash(grep:*) Bash(find:*) Bash(diff:*) Bash(cd:*) Bash(pwd:*) Bash(echo:*) Bash(printf:*) Bash(mkdir:*) Bash(cp:*) Bash(mv:*)"
