@@ -22,7 +22,7 @@ No check parses a Mermaid diagram, so a changed one is looked at in the pull req
 | `layout` | Moving, renaming or removing files and folders across the repository |
 | `lessons` | `LESSONS.md` at the repository root |
 | `skills` | `skills/`, its guidelines included |
-| `tests` | `tests/` at the repository root: the scenarios |
+| `tests` | `tests/` at the repository root: the fast checks, the scenarios and the tests' README |
 
 Older history also uses areas this list retires: `bin`, for the installer House Rules no longer has; `router`, for the old agents' README, since merged into `README.md`; `custom`, `profile`, `rules`, `standards` and `templates`, for files since folded into the README, `skills/` and this file; and before them `project`, `profiles`, `docs` and `collaboration`.
 
