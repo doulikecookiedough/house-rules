@@ -7,8 +7,8 @@
 #
 #   sh tests/check.sh
 #
-# A Mermaid diagram has no checker without Node, so it's checked in GitHub's
-# preview of the page instead.
+# A Mermaid diagram has no checker without Node, so AGENTS.md says when one
+# is looked at instead.
 
 set -eu
 unset CDPATH
