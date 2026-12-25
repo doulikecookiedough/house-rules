@@ -4,6 +4,12 @@ Each rule in house-rules exists because something went wrong without it. This lo
 
 *Known as: a [blameless postmortem](https://sre.google/sre-book/postmortem-culture/).*
 
+## 2026-12-24 · Reviews rated findings that did no harm as P1s
+
+- **What happened:** A review following the house rules rated findings that harmed nothing yet, such as wording that read wrong, as P1s. Priorities gave a P1 its meaning, blocking the merge, and a list of examples, but no test that separated it from a P2, so almost any flaw could be argued into "wrong behaviour".
+- **Why it mattered:** A P1 stops the work for a root-cause note and the human's choice, so an inflated one stalls delegated work for nothing, and a real one gets lost among the false ones.
+- **What changed:** A P1 names its failure: it is one of the examples, and it says what goes wrong because of it, how that happens and for whom. A finding that can't is a P2 at most. See [Priorities](skills/review-code/SKILL.md#priorities).
+
 ## 2026-12-22 · Review rounds fixed symptoms of one design problem
 
 - **What happened:** On a red branch, about ten rounds of review each found another place where one rule failed. The rule was checked in several places, and one check was made apart from what it guarded, so each fix closed the place it was found and the next round found another. The guidelines said to stop when new findings keep surfacing in later rounds, but nothing said when that was. A second finding of the same shape, early on, was the moment to step back and look at the design. The first draft of the fix then restated its own triggers in the guidelines and two skills, and two review rounds each found a copy out of step. In the scenarios, reviewers found where a fix broke another path but seldom marked it as a repeat, while the check against earlier rounds sat inside the report step. And with the reviews kept only in the conversation, builders pasted them and the root-cause note into a reviewer's brief, so the rule to read them after its own pass couldn't be followed.
